@@ -12,6 +12,7 @@
 - [安装与更新](zh-CN-Installation)：部署要求、目录挂载、更新与卸载
 - [配置说明](zh-CN-Configuration)：环境变量、端口、目录和邮件配置
 - [用户指南](zh-CN-User-Guide)：导入、整理、阅读、收听、Kindle 与 PWA
+- [图书导入指南](zh-CN-Import-Guide)：上传、文件导入、偏好设置、命名与重新导入
 - [支持格式](zh-CN-Supported-Formats)：电子书、PDF、漫画和有声书格式
 - [备份与恢复](zh-CN-Backup-and-Recovery)：数据范围、备份策略和恢复注意事项
 - [故障排查](zh-CN-Troubleshooting)：启动、权限、导入、转换和访问问题
@@ -29,6 +30,7 @@
 - [Installation and Updates](en-US-Installation)
 - [Configuration](en-US-Configuration)
 - [User Guide](en-US-User-Guide)
+- [Import Guide](en-US-Import-Guide)
 - [Supported Formats](en-US-Supported-Formats)
 - [Backup and Recovery](en-US-Backup-and-Recovery)
 - [Troubleshooting](en-US-Troubleshooting)

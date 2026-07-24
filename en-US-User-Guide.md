@@ -14,22 +14,13 @@ There is no default account. Use a unique, sufficiently long administrator passw
 
 ## Import reading files
 
-### Upload
+Reading files can be uploaded from a browser or imported automatically from watched NAS/server directories. The standalone [Import Guide](en-US-Import-Guide) covers:
 
-Upload a supported ebook, PDF, comic, or audiobook from **All Books**. The selected destination must stay within `MONITOR_ROOT`.
-
-### Watched folders
-
-Add `/monitor` or a subdirectory under **Settings → Library Sources and Import**. The worker discovers and imports new files placed in the corresponding host directory.
-
-### Import tasks
-
-The import task view provides:
-
-- queued, processing, completed, and failed states;
-- parsing and conversion progress;
-- failure details;
-- search, filtering, retry, rescan, and bulk cleanup actions.
+- complete upload and file-import procedures;
+- watched-folder and file-manager configuration;
+- every import preference;
+- naming conventions for ebooks/documents, comics, and audiobooks;
+- failures, incorrect grouping, deletion, and re-import.
 
 Text-based ebooks may be converted to EPUB before becoming readable. The source file is retained.
 
