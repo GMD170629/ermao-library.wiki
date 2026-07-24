@@ -51,12 +51,17 @@ Reading progress is saved and synchronized across devices using the same server.
 
 The audio player supports:
 
-- single-file and multi-track books;
+- single-file, multi-track, and multi-volume books;
+- a volume dropdown on the work page and in the mini player;
 - chapter navigation;
 - play/pause, seeking, forward, and rewind;
 - speed and volume controls;
 - a sleep timer;
 - a cross-page mini player and listening progress.
+
+Each volume of a multi-volume audiobook has its own tracks, chapters, and progress. The dropdown shows the current volume and opens an equal-width, scrollable list whose scrollbar is hidden. Reopening the audiobook restores the most recently played volume when possible, otherwise the first volume is selected.
+
+At the end of a volume, the player saves that volume as complete and stops instead of automatically starting the next volume. Overall audiobook progress is duration-weighted across volumes, and the book is marked complete only after every volume is complete.
 
 ## Send to Kindle
 

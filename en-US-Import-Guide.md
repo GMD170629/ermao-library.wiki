@@ -49,6 +49,25 @@ volumes:
 
 Enter container paths such as `/monitor/ebooks` in the application, not host paths such as `/volume1/books`.
 
+### Which path to enter
+
+Every path in the application is an absolute path visible to the application runtime:
+
+| Deployment | Actual storage directory | Path entered in the application |
+| --- | --- | --- |
+| Docker / NAS | `/volume1/books` mounted at `/monitor` | `/monitor` or a child path |
+| Docker Compose relative directory | `./monitor` mounted at `/monitor` | `/monitor` |
+| Non-container local deployment | `MONITOR_ROOT=/home/user/books` | `/home/user/books` or a child path |
+
+Important:
+
+- Do not enter a host path in a Docker deployment; that path is not directly visible inside the container.
+- A watched folder must stay inside `MONITOR_ROOT` and remain enabled.
+- Scans are recursive, so there is no need to configure one watched folder per book.
+- A directory selected in **File Management** must be inside an enabled watched folder and uses that folder's recognition rules.
+- Do not move or delete a source after it has been queued. If the path is missing when the worker processes it, the task ends as failed; recognize the corrected path again.
+- Successfully imported paths are skipped. If any track of a multi-volume audiobook is already in the library, the importer will not regroup the old work or migrate its progress automatically.
+
 ### Add a watched folder
 
 Open **Settings → Library Sources and Import → Watched Folders**, then configure:
@@ -188,7 +207,7 @@ Single file:
 [Book Title][Author].m4b
 ```
 
-Split book:
+Single-volume split book:
 
 ```text
 [Book Title][Author]/
@@ -197,15 +216,66 @@ Split book:
 └── 003 - Chapter Three.mp3
 ```
 
-An `Author/Book/Disc 1/01 - Chapter.mp3` layout is also supported when it is exactly two levels below a configured monitor root. Disc folders such as `CD 1` and `Disc 2` participate in ordering.
+`Disc`, `CD`, and `Disk` directories are physical track-grouping layers, not business volumes:
+
+```text
+[Book Title][Author]/
+├── Disc 1/
+│   ├── 01 - Chapter One.mp3
+│   └── 02 - Chapter Two.mp3
+└── Disc 2/
+    └── 01 - Chapter Three.mp3
+```
+
+Multi-volume audiobook:
+
+```text
+[Book Title][Author]/
+├── Book Title Vol.1/
+│   ├── 001 - Chapter One.mp3
+│   └── 002 - Chapter Two.mp3
+├── Book Title Vol.2/
+│   └── ...
+└── Book Title Vol.3/
+    ├── Disc 1/
+    │   └── 001 - Chapter One.mp3
+    └── Disc 2/
+        └── ...
+```
+
+Each matching child directory becomes a separate library volume. Display titles preserve directory names. Parsed identifiers such as `Vol.1`, `Volume 1`, `V1`, or their supported Chinese equivalents determine volume order; otherwise natural directory order is used.
+
+Child directories are classified in this order:
+
+1. A child with a recognized volume number is a volume.
+2. After embedded author and volume markers are removed, a child title containing the normalized parent book title is a volume.
+3. A child matching neither rule is recursively recognized as an independent audiobook.
+
+Do not mix direct tracks and explicit volume directories under one book directory. The whole import fails safely instead of silently assigning the direct tracks to the wrong volume.
+
+### Title and author recognition
+
+Before matching path levels, the importer applies the existing identity rules to the same directory name. Names such as `[Book Title][Author]`, `Book Title - Author`, and `Book Title Vol.1` are parsed before title containment is evaluated.
+
+Author precedence is:
+
+1. an explicit author entered during browser upload;
+2. an author embedded in the book directory;
+3. one consistent author embedded across volume directories;
+4. one consistent author from audio tags;
+5. unknown author.
+
+A separate `Author/Book/Tracks` hierarchy no longer assigns the parent directory as the author. The `Book` child is recognized independently. Embed the author in the book directory, keep audio tags consistent, or enter it explicitly during upload.
 
 Important rules:
 
-- One user-created book directory is the strongest grouping boundary.
+- The book directory is the work boundary and each matching volume directory is a volume boundary.
+- One multi-volume directory creates one import task and one audiobook edition with separate library volumes.
 - Keep different audiobooks in separate directories.
 - Keep album/title and author tags consistent.
 - In a mixed-media directory, prefix tracks with `01 -`, `Track 01`, `Chapter 01`, or an explicit episode label.
-- Byte-identical duplicate tracks cause bundle import to fail.
+- Distinct paths containing byte-identical audio are allowed as separate chapters.
+- If any track already belongs to other library content, a multi-volume import fails without creating partial volumes or changing existing progress.
 - Ordering uses disc number, complete unique embedded track numbers, filename episode numbers, then natural filename order.
 
 Strict flat naming can merge files directly under the monitor root:
@@ -217,6 +287,8 @@ Strict flat naming can merge files directly under the monitor root:
 ```
 
 A per-book directory remains the safer choice.
+
+Browser multi-file upload continues to create a single-volume audiobook. To import multiple volumes, place the complete organized directory in a watched folder and use automatic scanning or **File Management → Recognize This Directory**.
 
 ## Fix and re-import
 
