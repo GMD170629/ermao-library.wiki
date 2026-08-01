@@ -4,10 +4,8 @@
 
 | Media type | Formats | Processing |
 | --- | --- | --- |
-| Ebooks | EPUB | Imported and read directly |
-| Kindle/text ebooks | MOBI, AZW, AZW3, PRC | Converted to EPUB with libmobi; source retained |
-| Text ebooks | FB2, TXT | Converted to EPUB with the built-in converter; source retained |
-| Documents | PDF | Imported and read directly |
+| Ebooks | EPUB, MOBI, AZW, AZW3, PRC, FB2, TXT | Imported and read directly |
+| Ebook documents | PDF | Imported and read directly as e-book media |
 | Comics | CBZ, ZIP image archives | Read as ordered image pages |
 | Audiobooks | M4B, M4A, MP3 | Audio and chapter/track metadata are imported |
 
@@ -15,14 +13,22 @@
 
 DRM-protected Kindle and other protected files are not supported. The project does not remove or bypass DRM.
 
+## Media versions and volumes
+
+- A work has at most one e-book, one comic, and one audiobook media version.
+- Each independent file is a volume; split-track audiobook directories form volumes as described in the import guide.
+- Volume numbers are optional and repeatable labels. Explicit library order controls display and continue reading.
+- Format, publisher, language, ISBN, narrator, cover, and reading progress belong to a volume.
+- EPUB, PDF, and other format volumes may coexist in one e-book media version without sharing progress.
+
 ## Automatic conversion
 
-The persistent Python worker handles conversion:
+Every format in the table is directly readable. Automatic conversion is an optional derived-resource workflow handled by the persistent Python worker:
 
 - MOBI, AZW, AZW3, and PRC require `mobitool`;
 - FB2 and TXT use the built-in converter;
-- generated EPUB files are validated before publication;
-- source files are retained and conversion provenance is recorded.
+- generated EPUB files are validated and published as separate derived volumes;
+- source and derived EPUB volumes are linked by provenance and retain independent files, fingerprints, and progress.
 
 Configuration:
 

@@ -20,7 +20,7 @@ flowchart LR
 
 ### Next.js Web
 
-- Next.js 14、React 18、TypeScript 和 Tailwind CSS
+- Next.js 16、React 19、TypeScript 和 Tailwind CSS
 - 提供桌面、移动端与 PWA 界面
 - 负责书库、详情、设置、阅读器和播放器页面
 - 将 `/api/*` 转发到容器内 FastAPI
@@ -38,7 +38,7 @@ flowchart LR
 - 使用 Watchdog 发现监控目录变化
 - 解析元数据、封面、章节、音频信息和漫画页面
 - 使用 libmobi、EbookLib、lxml 和 Mutagen 等组件
-- 将支持的文本电子书转换为 EPUB
+- 可选地将支持的文本电子书转换为独立的派生 EPUB 卷册
 
 ### SQLite
 
@@ -48,7 +48,9 @@ SQLite 是当前唯一支持的数据库，默认位于：
 STORAGE_ROOT/database/shuku.sqlite3
 ```
 
-数据库保存账户、作品、版本、导入任务、阅读进度和系统设置等结构化数据。原始读物不存入数据库。
+数据库保存账户、作品、媒介版本、卷册资源、导入任务、逐卷阅读进度和系统设置等结构化数据。原始读物不存入数据库。
+
+书库聚合固定为 `LibraryWork → LibraryMediaVersion → LibraryVolume → LibraryFile`。`LibraryMediaVersion` 只表示 `EBOOK / COMIC / AUDIOBOOK`，并以 `(workId, mediaKind)` 保证每个作品每种媒介最多一个。格式、出版信息、朗读者、封面、统计、进度和书签均以 `volumeId` 为资源边界。
 
 ## 文件边界
 
@@ -60,11 +62,14 @@ STORAGE_ROOT/database/shuku.sqlite3
 ## 阅读器与播放器
 
 - EPUB：通过官方 EPUB.js npm 依赖及项目自身适配层集成
+- MOBI、AZW、AZW3、PRC、FB2、TXT：通过 Foliate 适配层直接阅读
 - PDF：PDF.js
 - 漫画：项目自研的漫画阅读适配器
 - 有声书：HTML5 Audio 与项目播放器状态管理
 
 EPUB.js 被视为不可修改的第三方依赖；阅读器行为由项目自己的控制器、输入处理和展示层通过其公共 API 实现。
+
+Reader 公共合同使用 v3 卷册接口：`/api/reader/v3/volumes/{volumeId}/bootstrap`、`progress` 和 `bookmarks`。媒体文件使用 `/api/volumes/{volumeId}/file`。Reader v2 与旧 Edition 资源接口仅返回 HTTP 410，不再维护第二套业务实现。
 
 ## 国际化
 

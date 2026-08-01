@@ -7,10 +7,19 @@ This guide covers the two import methods, watched-folder configuration, every im
 ## Import model
 
 - Original files remain under `MONITOR_ROOT`, normally `/monitor` in Docker.
-- The database stores works, editions, volumes, tasks, and progress.
+- The database stores works, media versions, volumes, tasks, and per-volume progress.
 - MOBI, AZW, AZW3, PRC, FB2, and TXT can produce a derived EPUB while retaining the source.
 - Watched-folder scans are recursive.
 - A successfully imported known path is normally skipped to prevent duplicates.
+
+### Works, media versions, and volumes
+
+- A work has at most one e-book, one comic, and one audiobook media version. PDF belongs to e-book.
+- Each independent resource is a volume. Two EPUB files, EPUB plus PDF, or repeated volume numbers become separate volumes under the same e-book media version.
+- Volume numbers are optional and repeatable; they do not define identity or duplication. Rescanning the same path refreshes its volume, while actual duplicate content still follows fingerprint checks.
+- Initial order combines parsed volume number, natural filename order, creation time, and ID. Explicit order may be changed later.
+- Format, publisher, language, ISBN, narrator, abridgement, cover, statistics, progress, and bookmarks belong to volumes.
+- Works and media versions store no aggregate percentage. Completion is projected only when every visible, authorized volume reaches 100 percent.
 
 Test one item of each media type before starting a large import.
 
@@ -109,7 +118,7 @@ The worker waits until file size and modification time stop changing.
 
 ### Automatic EPUB conversion
 
-When enabled, MOBI, AZW, AZW3, PRC, FB2, and TXT generate a validated EPUB while retaining the source. When disabled, the source is still imported, but the current reader cannot open it until it is converted later.
+When enabled, MOBI, AZW, AZW3, PRC, FB2, and TXT generate a validated, separate derived EPUB volume linked by `derivedFromVolumeId`. Every source format remains directly readable. Source and derived volumes keep independent progress and bookmarks. When conversion is disabled, the source still imports and opens normally and may be converted later from its volume actions.
 
 ### Allowed extensions
 
@@ -243,7 +252,7 @@ Multi-volume audiobook:
         └── ...
 ```
 
-Each matching child directory becomes a separate library volume. Display titles preserve directory names. Parsed identifiers such as `Vol.1`, `Volume 1`, `V1`, or their supported Chinese equivalents determine volume order; otherwise natural directory order is used.
+Each matching child directory becomes a separate library volume in the work's single audiobook media version. Display titles preserve directory names. Parsed identifiers such as `Vol.1`, `Volume 1`, `V1`, or their supported Chinese equivalents help determine initial order; otherwise natural directory order is used. Repeated or missing volume numbers are valid.
 
 Child directories are classified in this order:
 
@@ -270,7 +279,7 @@ A separate `Author/Book/Tracks` hierarchy no longer assigns the parent directory
 Important rules:
 
 - The book directory is the work boundary and each matching volume directory is a volume boundary.
-- One multi-volume directory creates one import task and one audiobook edition with separate library volumes.
+- One multi-volume directory creates one import task in the work's single audiobook media version, with a separate library volume for each volume directory.
 - Keep different audiobooks in separate directories.
 - Keep album/title and author tags consistent.
 - In a mixed-media directory, prefix tracks with `01 -`, `Track 01`, `Chapter 01`, or an explicit episode label.
@@ -305,23 +314,23 @@ Open the failed import task, fix the reported permission, conversion, or file-in
 1. Back up the source.
 2. Open the relevant import task and select **Delete**.
 3. Choose **Delete import record only**, or **Delete converted file too** when a bad derived EPUB exists.
-4. Enable **Delete linked volume or edition**.
+4. Enable **Delete linked volume**.
 5. Confirm deletion.
 6. Rename/restructure the source on the NAS.
 7. Run **Recognize This Directory** or rescan all watched folders.
 8. Confirm the new task and resulting work structure.
 
-Deleting a linked volume/edition removes only the directly associated structure, progress, and generated files. Other editions and volumes remain.
+Deleting a linked volume removes only that resource, its progress, and generated files. Other volumes remain. Removing the last volume deletes its media version; a work is deleted only after it has no media versions.
 
 ### Remove a bad upload completely
 
-Choose **Delete source file too** and **Delete linked volume or edition**, confirm the exact target, and upload a correctly named replacement. Source deletion cannot be undone. For automatically converted text formats, retaining the source, deleting the derived file, renaming the source, and rescanning is usually safer.
+Choose **Delete source file too** and **Delete linked volume**, confirm the exact target, and upload a correctly named replacement. Source deletion cannot be undone. For automatically converted text formats, retaining the source, deleting the derived volume, renaming the source, and rescanning is usually safer.
 
 ### History cleanup is not undo
 
-**Delete import record only** and **Clean Finished History** preserve source files, converted files, works, editions, and progress. They do not undo an import.
+**Delete import record only** and **Clean Finished History** preserve source files, derived volumes, works, media versions, volumes, and progress. They do not undo an import.
 
-If a rescan still skips the item, check for an existing completed task or edition, duplicate content, a disabled extension, ignore-rule match, minimum-size filter, or a file that is still changing.
+If a rescan still skips the item, check for an existing completed task or volume, duplicate content, a disabled extension, ignore-rule match, minimum-size filter, or a file that is still changing.
 
 ## Recommended first bulk import
 

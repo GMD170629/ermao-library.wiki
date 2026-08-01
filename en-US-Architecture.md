@@ -20,7 +20,7 @@ flowchart LR
 
 ### Next.js Web
 
-- Next.js 14, React 18, TypeScript, and Tailwind CSS
+- Next.js 16, React 19, TypeScript, and Tailwind CSS
 - Desktop, mobile, and PWA interfaces
 - Library, detail, settings, reader, and player views
 - Proxies `/api/*` to FastAPI inside the container
@@ -38,7 +38,7 @@ flowchart LR
 - Uses Watchdog to observe configured folders
 - Extracts metadata, covers, chapters, audio data, and comic pages
 - Uses libmobi, EbookLib, lxml, Mutagen, and related components
-- Converts supported text ebooks to EPUB
+- Optionally converts supported text ebooks into separate derived EPUB volumes
 
 ### SQLite
 
@@ -48,7 +48,9 @@ SQLite is the only currently supported database:
 STORAGE_ROOT/database/shuku.sqlite3
 ```
 
-It stores accounts, works, editions, import tasks, progress, and settings. Original reading files are not stored in the database.
+It stores accounts, works, media versions, volume resources, import tasks, per-volume progress, and settings. Original reading files are not stored in the database.
+
+The library aggregate is `LibraryWork → LibraryMediaVersion → LibraryVolume → LibraryFile`. `LibraryMediaVersion` only represents `EBOOK / COMIC / AUDIOBOOK`, with `(workId, mediaKind)` enforcing at most one version of each medium per work. Format, publication details, narrator, cover, statistics, progress, and bookmarks are scoped to `volumeId`.
 
 ## File boundaries
 
@@ -60,11 +62,14 @@ It stores accounts, works, editions, import tasks, progress, and settings. Origi
 ## Readers and players
 
 - EPUB: official EPUB.js npm dependency plus the application's adapter layer
+- MOBI, AZW, AZW3, PRC, FB2, and TXT: directly readable through the Foliate adapter
 - PDF: PDF.js
 - Comics: project-owned comic reader adapter
 - Audiobooks: HTML5 Audio and application playback state
 
 EPUB.js is treated as an immutable third-party dependency. Reader behavior is implemented through its public APIs in project-owned controller, presentation, and input code.
+
+The public reader contract uses the volume-scoped v3 endpoints: `/api/reader/v3/volumes/{volumeId}/bootstrap`, `progress`, and `bookmarks`. Media files use `/api/volumes/{volumeId}/file`. Reader v2 and legacy Edition resource endpoints return HTTP 410 only; no second business implementation is maintained.
 
 ## Internationalization
 

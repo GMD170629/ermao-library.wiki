@@ -16,6 +16,8 @@ Ermao Books separates application data from original reading files. A reliable b
 
 Database backups can be created and restored from Settings. `POST /api/backups` can also create a backup archive.
 
+The current application backup format is v3 and includes media versions, volume resources, per-volume progress, and bookmarks. The new application does not convert or directly restore old-schema v2 application backups. Restore preflight returns `BACKUP_REVISION_UNSUPPORTED` before clearing any existing data. Restore an old backup with the old application first, then upgrade the application and database.
+
 An application backup includes database data and system settings, but excludes:
 
 - original reading files;
@@ -63,6 +65,10 @@ docker compose up -d
 docker compose logs --tail=100 web
 curl http://127.0.0.1:3000/api/health
 ```
+
+## Database upgrades and rollback
+
+When an existing Alembic database is behind head, the application creates a raw SQLite snapshot before running migrations. The media-version/volume change is a coordinated database, API, Web, and Mobile upgrade; mixed old and new services are not supported. To roll back, stop the new release, restore the pre-migration snapshot, and start the old release. Never connect old code to the contracted new schema.
 
 ## Common post-restore issues
 
