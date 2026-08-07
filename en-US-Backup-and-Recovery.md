@@ -10,7 +10,7 @@ Ermao Books separates application data from original reading files. A reliable b
 | --- | --- | --- |
 | SQLite database | `STORAGE_ROOT/database/shuku.sqlite3` | Accounts, library records, progress, and settings |
 | Application storage | Host `STORAGE_PATH` | Database, derived files, cache, logs, and session keys |
-| Original reading files | Default `MONITOR_HOST_PATH` plus every additional library mount in Compose | Source ebooks, PDFs, comics, and audiobooks |
+| Original reading files | Every library mount configured in Compose | Source ebooks, PDFs, comics, and audiobooks |
 
 ## In-application backup
 
@@ -33,7 +33,7 @@ Keep all of the following:
 
 1. An application-generated database backup archive.
 2. The complete `STORAGE_PATH`.
-3. The complete `MONITOR_HOST_PATH` and every other configured host library directory.
+3. Every configured host library directory.
 4. `compose.yaml` and a securely stored `.env`.
 
 Apply the `3-2-1` principle where possible: three copies, two media types, and one off-site or offline copy.
@@ -55,7 +55,7 @@ An atomic storage snapshot is also suitable after writes are briefly stopped. Av
 1. Stop the container.
 2. Preserve the current damaged or replaced data for rollback.
 3. Restore the complete `STORAGE_PATH`.
-4. Restore `MONITOR_HOST_PATH` and every other library directory at its previous container mount target.
+4. Restore every library directory at its previous container mount target.
 5. Correct UID/GID ownership and permissions.
 6. Start the container.
 7. Verify health, sign-in, work counts, progress, and file access.
@@ -73,7 +73,7 @@ When an existing Alembic database is behind head, the application creates a raw 
 ## Common post-restore issues
 
 - **Cannot sign in:** make sure the database and session keys came from the same backup set.
-- **Works exist but files fail to open:** confirm every source directory is restored at the absolute container path stored by the database. That path may be `/monitor`, `/libraries/books`, or another location.
+- **Works exist but files fail to open:** confirm every source directory is restored at the absolute container path stored by the database.
 - **Permission errors:** align `PUID`/`PGID` with restored directory ownership.
 - **Covers are temporarily missing:** caches may need to be regenerated.
 - **Duplicate imports:** do not immediately rescan an unverified duplicate directory tree.

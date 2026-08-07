@@ -9,11 +9,11 @@
 在 NAS 或服务器上建立一个部署目录：
 
 ```bash
-mkdir -p ermao-library/monitor ermao-library/data/storage
+mkdir -p ermao-library/library ermao-library/data/storage
 cd ermao-library
 ```
 
-- `monitor`：保存原始电子书、PDF、漫画和有声书
+- `library`：保存原始电子书、PDF、漫画和有声书
 - `data/storage`：保存 SQLite 数据库、派生 EPUB、封面缓存、日志和会话密钥
 
 ## 2. 创建 `compose.yaml`
@@ -36,7 +36,7 @@ services:
       - "${WEB_PORT:-3000}:3000"
     volumes:
       - ${STORAGE_PATH:-./data/storage}:/app/storage
-      - ${MONITOR_HOST_PATH:-./monitor}:/monitor
+      - ./library:/libraries/books
       # 可继续增加任意宿主机目录，例如：
       # - /srv/comics:/libraries/comics
     command: ["./scripts/start-unified-app.sh"]
@@ -64,8 +64,8 @@ http://服务器地址:3000
 ## 4. 完成首次设置
 
 1. 根据向导创建初始管理员账户。
-2. 从路径树选择 `/monitor`，或选择其他已经挂载且可读取的任意目录作为监控文件夹。
-3. 将读物放进宿主机的 `monitor` 目录，或在“全部图书”页面上传文件。
+2. 从路径树选择已挂载且可读取的书库目录作为监控文件夹。
+3. 将读物放进对应的宿主机书库目录，或在“全部图书”页面上传文件。
 4. 在导入任务中查看解析或转换进度。
 5. 按需配置元数据来源、SMTP 和 Kindle 邮箱。
 

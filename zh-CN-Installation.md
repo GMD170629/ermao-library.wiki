@@ -15,10 +15,10 @@
 
 | 宿主机目录 | 容器目录 | 用途 |
 | --- | --- | --- |
-| `${MONITOR_HOST_PATH:-./monitor}` | `/monitor` | 原始读物及监控文件夹 |
+| 你的书库目录 | `/libraries/books`（示例） | 原始读物及监控文件夹 |
 | `${STORAGE_PATH:-./data/storage}` | `/app/storage` | SQLite、缓存、日志、会话密钥及派生文件 |
 
-`/monitor` 是默认示例，不是系统规定的书库根目录。可以增加任意数量的挂载，例如 `/srv/books:/libraries/books` 和 `/srv/comics:/libraries/comics`，再从应用路径树中选择这些容器路径。
+可以增加任意数量的书库挂载，例如 `/srv/books:/libraries/books` 和 `/srv/comics:/libraries/comics`，再从应用路径树中选择这些容器路径。
 
 容器默认以 `1000:1000` 运行。可以通过 `PUID` 和 `PGID` 调整；对应用户必须能读写应用存储和上传目标，对仅用于扫描与阅读的现有书库至少需要读取权限。
 
@@ -26,8 +26,8 @@ Linux 示例：
 
 ```bash
 id
-sudo chown -R 1000:1000 ./monitor ./data/storage
-sudo chmod -R u+rwX ./monitor ./data/storage
+sudo chown -R 1000:1000 ./library ./data/storage
+sudo chmod -R u+rwX ./library ./data/storage
 ```
 
 不要为了省事将数据目录设置为全员可写。NAS 上应使用其文件管理器或权限面板，将目录授权给容器所使用的 UID/GID。
@@ -40,7 +40,6 @@ sudo chmod -R u+rwX ./monitor ./data/storage
 WEB_PORT=3000
 PUID=1000
 PGID=1000
-MONITOR_HOST_PATH=./monitor
 STORAGE_PATH=./data/storage
 ```
 
@@ -80,8 +79,8 @@ docker compose ps
 ## 迁移到另一台设备
 
 1. 停止旧设备上的容器。
-2. 复制完整的 `STORAGE_PATH` 和所有已配置的书库宿主机目录，不只复制默认的 `MONITOR_HOST_PATH`。
-3. 在新设备上保持 `/app/storage` 以及每个书库目录原有的容器挂载目标路径；数据库记录的是这些容器绝对路径，不要求它们位于 `/monitor`。
+2. 复制完整的 `STORAGE_PATH` 和所有已配置的书库宿主机目录。
+3. 在新设备上保持 `/app/storage` 以及每个书库目录原有的容器挂载目标路径；数据库记录的是这些容器绝对路径。
 4. 修正新设备上的 UID/GID 与目录权限。
 5. 启动容器并验证数据库、封面和读物访问。
 
@@ -96,4 +95,4 @@ docker compose ps
 
 ## 卸载
 
-`docker compose down` 只删除容器和网络，不删除宿主机挂载目录。确认不再需要数据后，再手动处理 `STORAGE_PATH`、默认 `MONITOR_HOST_PATH` 和其他书库挂载。删除存储目录前务必先备份。
+`docker compose down` 只删除容器和网络，不删除宿主机挂载目录。确认不再需要数据后，再手动处理 `STORAGE_PATH` 和各个书库挂载。删除存储目录前务必先备份。

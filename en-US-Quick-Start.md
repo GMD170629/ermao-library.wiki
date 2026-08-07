@@ -7,11 +7,11 @@ Docker Compose is the recommended deployment method. The production image suppor
 ## 1. Prepare directories
 
 ```bash
-mkdir -p ermao-library/monitor ermao-library/data/storage
+mkdir -p ermao-library/library ermao-library/data/storage
 cd ermao-library
 ```
 
-- `monitor` stores original ebooks, PDFs, comics, and audiobooks.
+- `library` stores original ebooks, PDFs, comics, and audiobooks.
 - `data/storage` stores the SQLite database, derived EPUB files, cover cache, logs, and session keys.
 
 ## 2. Create `compose.yaml`
@@ -34,7 +34,7 @@ services:
       - "${WEB_PORT:-3000}:3000"
     volumes:
       - ${STORAGE_PATH:-./data/storage}:/app/storage
-      - ${MONITOR_HOST_PATH:-./monitor}:/monitor
+      - ./library:/libraries/books
       # Add any other host directories as needed, for example:
       # - /srv/comics:/libraries/comics
     command: ["./scripts/start-unified-app.sh"]
@@ -62,8 +62,8 @@ http://your-server-address:3000
 ## 4. Complete first-time setup
 
 1. Follow the setup wizard to create the initial administrator.
-2. Select `/monitor` from the path tree, or select any other mounted, readable directory as a watched folder.
-3. Put reading files in the host `monitor` directory, or upload them from **All Books**.
+2. Select a mounted, readable library directory from the path tree as a watched folder.
+3. Put reading files in the corresponding host library directory, or upload them from **All Books**.
 4. Track parsing and conversion in the import task list.
 5. Configure metadata providers, SMTP, and a Kindle address as needed.
 

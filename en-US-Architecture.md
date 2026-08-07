@@ -55,8 +55,7 @@ The library aggregate is `LibraryWork → LibraryMediaVersion → LibraryVolume 
 
 ## File boundaries
 
-- `/monitor`: the default Compose library-mount example, not a fixed root
-- Other mounted directories: any existing, readable absolute path exposed in the filesystem tree may be a watched folder; upload destinations must also be writable and remain inside an enabled watched folder
+- Library mounts: any existing, readable absolute path exposed in the filesystem tree may be a watched folder; upload destinations must also be writable and remain inside an enabled watched folder
 - `/app/storage`: database, session keys, cache, logs, and derived files
 - source files remain after conversion and import
 - directory backups must cover `/app/storage` and every configured library mount

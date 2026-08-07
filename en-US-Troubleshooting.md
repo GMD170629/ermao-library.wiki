@@ -40,13 +40,13 @@ The unified container runs Next.js, FastAPI, and the worker together. Check logs
 
 ## Watched directory cannot be added or read
 
-- The path does not need to be below `/monitor`, but it must be an existing absolute directory visible to the application runtime.
+- The path must be an existing absolute directory visible to the application runtime.
 - Under Docker, first map the host directory to any container path, such as `/srv/books:/libraries/books`, then select `/libraries/books` in the application.
 - Watching and scanning require read access; browser uploads to that directory also require write access.
 - NAS permissions, ACLs, and network-share mounts can each impose restrictions.
 
 ```bash
-docker compose exec web sh -lc 'id && ls -ld /monitor /libraries/books /app/storage'
+docker compose exec web sh -lc 'id && ls -ld /libraries/books /app/storage'
 ```
 
 Replace `/libraries/books` with the configured container path. Do not test a host-only path from inside the container.
@@ -111,7 +111,7 @@ mobitool --help
 
 ## Forgotten password
 
-After requesting a reset, find `STORAGE_ROOT/password-reset/reset-password.html`. It always stays in application storage and is not written to `/monitor` or another watched folder.
+After requesting a reset, find `STORAGE_ROOT/password-reset/reset-password.html`. It always stays in application storage and is not written to a watched folder.
 
 The token expires after 30 minutes and can be used only once.
 

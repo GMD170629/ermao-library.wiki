@@ -6,7 +6,7 @@ This guide covers the two import methods, watched-folder configuration, every im
 
 ## Import model
 
-- Original files remain in directories you select and expose to the application runtime. `/monitor` is only the default Docker Compose example, not a required root.
+- Original files remain in the library directories you select and expose to the application runtime.
 - The database stores works, media versions, volumes, tasks, and per-volume progress.
 - MOBI, AZW, AZW3, PRC, FB2, and TXT can produce a derived EPUB while retaining the source.
 - Watched-folder scans are recursive.
@@ -51,11 +51,12 @@ If upload fails, check the enabled extension, global ignore rules, destination p
 
 ```yaml
 volumes:
-  - ${MONITOR_HOST_PATH:-./monitor}:/monitor
+  - /volume1/books:/libraries/books
+  - /volume2/comics:/libraries/comics
   - ${STORAGE_PATH:-./data/storage}:/app/storage
 ```
 
-Enter container paths such as `/monitor/ebooks` or `/libraries/books` in the application, not host paths such as `/volume1/books`. There is no fixed watched-folder root.
+Enter container paths such as `/libraries/books` in the application, not host paths such as `/volume1/books`.
 
 ### Which path to enter
 
@@ -63,8 +64,8 @@ Every path in the application is an absolute path visible to the application run
 
 | Deployment | Actual storage directory | Path entered in the application |
 | --- | --- | --- |
-| Docker / NAS | `/volume1/books` mounted at `/monitor` | `/monitor` or a child path |
-| Docker Compose relative directory | `./monitor` mounted at `/monitor` | `/monitor` |
+| Docker / NAS | `/volume1/books` mounted at `/libraries/books` | `/libraries/books` or a child path |
+| Docker Compose relative directory | `./library` mounted at `/libraries/books` | `/libraries/books` |
 | Additional Docker / NAS mount | `/volume2/comics` mounted at `/libraries/comics` | `/libraries/comics` or a child path |
 | Non-container local deployment | Application-readable `/home/user/books` | `/home/user/books` or a child path |
 
@@ -72,7 +73,7 @@ Important:
 
 - Do not enter a host path in a Docker deployment; that path is not directly visible inside the container.
 - A watched folder may be any absolute path. Under Docker, expose it through `volumes` and grant the container user read access.
-- Upload destinations and directories recognized through **File Management** must remain inside an enabled watched folder. This is the source-permission and scan-policy boundary, not a `/monitor` restriction.
+- Upload destinations and directories recognized through **File Management** must remain inside an enabled watched folder. This is the source-permission and scan-policy boundary.
 - Scans are recursive, so there is no need to configure one watched folder per book.
 - Do not move or delete a source after it has been queued. If the path is missing when the worker processes it, the task ends as failed; recognize the corrected path again.
 - Successfully imported paths are skipped. If any track of a multi-volume audiobook is already in the library, the importer will not regroup the old work or migrate its progress automatically.
@@ -84,7 +85,7 @@ Open **Settings → Library Sources and Import → Watched Folders**, then confi
 | Setting | Meaning |
 | --- | --- |
 | Name | Display name for the source; it does not rename the directory |
-| Watched folder path | Any existing, readable absolute path in the application runtime, such as `/monitor/ebooks`, `/libraries/comics`, or `/books` |
+| Watched folder path | Any existing, readable absolute path in the application runtime, such as `/libraries/books`, `/libraries/comics`, or `/books` |
 | Custom ignore patterns | One glob rule per line, scoped to this folder |
 | Minimum file size (KB) | Files smaller than this are skipped; `0` disables the limit |
 | Ignore hidden files | Skips content with a path component beginning with `.` |

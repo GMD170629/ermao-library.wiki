@@ -8,7 +8,7 @@
 
 二毛图书采用“保留原文件”的方式管理书库：
 
-- 原始文件保存在你选择并已挂载到应用运行环境的目录中；`/monitor` 只是 Docker Compose 的默认示例，不是强制根目录
+- 原始文件保存在你选择并已挂载到应用运行环境的书库目录中
 - 数据库保存作品、媒介版本、卷册、导入记录和逐卷阅读进度
 - MOBI、AZW、AZW3、PRC、FB2、TXT 可以生成派生 EPUB，原文件仍会保留
 - 监控文件夹扫描是递归的，子目录中的支持格式也会被检查
@@ -78,7 +78,8 @@
 
 ```yaml
 volumes:
-  - ${MONITOR_HOST_PATH:-./monitor}:/monitor
+  - /volume1/books:/libraries/books
+  - /volume2/comics:/libraries/comics
   - ${STORAGE_PATH:-./data/storage}:/app/storage
 ```
 
@@ -88,7 +89,7 @@ volumes:
 /volume1/books
 ```
 
-如果它被映射到容器 `/monitor`，应用中应填写 `/monitor` 或 `/monitor/子目录`，不要填写 NAS 的宿主机路径 `/volume1/books`。也可以映射到任意其他容器路径，例如 `/libraries/books`；系统没有固定监控根目录。
+如果它被映射到容器 `/libraries/books`，应用中应填写 `/libraries/books` 或其子目录，不要填写 NAS 的宿主机路径 `/volume1/books`。
 
 ### 文件导入路径如何填写
 
@@ -96,8 +97,8 @@ volumes:
 
 | 部署方式 | 磁盘上的实际目录 | 应用中填写 |
 | --- | --- | --- |
-| Docker / NAS | `/volume1/books` 映射到容器 `/monitor` | `/monitor` 或 `/monitor/子目录` |
-| Docker Compose 相对目录 | `./monitor` 映射到容器 `/monitor` | `/monitor` |
+| Docker / NAS | `/volume1/books` 映射到容器 `/libraries/books` | `/libraries/books` 或其子目录 |
+| Docker Compose 相对目录 | `./library` 映射到容器 `/libraries/books` | `/libraries/books` |
 | Docker / NAS 额外挂载 | `/volume2/comics` 映射到容器 `/libraries/comics` | `/libraries/comics` 或其子目录 |
 | 非容器本地部署 | 应用进程可读取的 `/home/user/books` | `/home/user/books` 或其子目录 |
 
@@ -105,7 +106,7 @@ volumes:
 
 - 不要在 Docker 部署中填写宿主机路径；容器无法通过该路径读取文件
 - 监控文件夹本身可以是任意绝对路径，但在 Docker 中必须先通过 `volumes` 映射到容器，并允许容器用户读取
-- 上传保存目录和“文件管理”识别目录必须位于某个已启用的监控文件夹内；这是来源权限与扫描规则边界，不是 `/monitor` 路径限制
+- 上传保存目录和“文件管理”识别目录必须位于某个已启用的监控文件夹内；这是来源权限与扫描规则边界
 - 扫描会递归处理子目录，不需要为每一本书单独添加监控文件夹
 - 任务进入队列后不要移动或删除源文件；Worker 处理时路径不存在会直接将任务结束为失败，修正路径后需要重新识别
 - 已经成功入库的路径会被跳过；多卷有声书只要有任意音轨已经入库，就不会自动重组旧作品或迁移旧进度
@@ -120,7 +121,7 @@ volumes:
 | 设置项 | 含义 |
 | --- | --- |
 | 名称 | 界面中显示的来源名称，例如“小说”“漫画”“有声书”；不改变磁盘目录名 |
-| 监控文件夹路径 | 应用运行环境内真实存在且可读的绝对路径，例如 `/monitor/小说`、`/libraries/comics` 或 `/books`；没有固定根目录限制 |
+| 监控文件夹路径 | 应用运行环境内真实存在且可读的绝对路径，例如 `/libraries/books`、`/libraries/comics` 或 `/books` |
 | 自定义忽略规则 | 仅用于这个监控文件夹，每行一条 glob 规则 |
 | 最小文件大小 KB | 小于该大小的文件会被跳过；`0` 表示不限制 |
 | 忽略隐藏文件 | 开启后，文件名或任一路径段以 `.` 开头的内容不会导入 |

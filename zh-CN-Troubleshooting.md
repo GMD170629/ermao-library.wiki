@@ -40,7 +40,7 @@ docker inspect shuku-prod-web --format '{{.State.Status}} {{.State.Health.Status
 
 ## 无法添加或读取监控目录
 
-- 路径不需要位于 `/monitor` 下，但必须是应用运行环境中真实存在的绝对目录
+- 路径必须是应用运行环境中真实存在的绝对目录
 - Docker 中应先把宿主机目录映射到任意容器路径，例如 `/srv/books:/libraries/books`，然后在应用中选择 `/libraries/books`
 - 监控扫描至少需要读取权限；浏览器上传到该目录还需要写入权限
 - NAS 权限、ACL 和网络共享挂载可能同时限制访问
@@ -48,7 +48,7 @@ docker inspect shuku-prod-web --format '{{.State.Status}} {{.State.Health.Status
 进入容器检查：
 
 ```bash
-docker compose exec web sh -lc 'id && ls -ld /monitor /libraries/books /app/storage'
+docker compose exec web sh -lc 'id && ls -ld /libraries/books /app/storage'
 ```
 
 请把示例中的 `/libraries/books` 换成实际配置的容器路径。不要用宿主机路径测试容器内访问。
@@ -113,7 +113,7 @@ mobitool --help
 
 ## 忘记密码
 
-发起密码重置后，在 `STORAGE_ROOT/password-reset/reset-password.html` 查找文件。它始终位于应用存储中，不会写入 `/monitor` 或其他监控文件夹。
+发起密码重置后，在 `STORAGE_ROOT/password-reset/reset-password.html` 查找文件。它始终位于应用存储中，不会写入监控文件夹。
 
 重置令牌 30 分钟后失效，并且只能使用一次。
 

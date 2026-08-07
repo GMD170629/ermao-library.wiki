@@ -15,10 +15,10 @@ For production, use [`docker-compose.prod.yml`](https://github.com/GMD170629/erm
 
 | Host directory | Container directory | Purpose |
 | --- | --- | --- |
-| `${MONITOR_HOST_PATH:-./monitor}` | `/monitor` | Original reading files and watched folders |
+| Your library directory | `/libraries/books` (example) | Original reading files and watched folders |
 | `${STORAGE_PATH:-./data/storage}` | `/app/storage` | SQLite, cache, logs, session keys, and derived files |
 
-`/monitor` is a default example, not a required library root. Add any number of mounts, such as `/srv/books:/libraries/books` and `/srv/comics:/libraries/comics`, then select those container paths from the application path tree.
+Add any number of library mounts, such as `/srv/books:/libraries/books` and `/srv/comics:/libraries/comics`, then select those container paths from the application path tree.
 
 The container runs as `1000:1000` by default. `PUID` and `PGID` can change this identity. The selected user needs read/write access to application storage and upload destinations; read-only access is sufficient for an existing library that is only scanned and read.
 
@@ -26,8 +26,8 @@ Linux example:
 
 ```bash
 id
-sudo chown -R 1000:1000 ./monitor ./data/storage
-sudo chmod -R u+rwX ./monitor ./data/storage
+sudo chown -R 1000:1000 ./library ./data/storage
+sudo chmod -R u+rwX ./library ./data/storage
 ```
 
 Avoid making the data directories world-writable. On a NAS, grant access to the selected UID/GID through the NAS permission manager.
@@ -40,7 +40,6 @@ Create `.env` next to `compose.yaml`:
 WEB_PORT=3000
 PUID=1000
 PGID=1000
-MONITOR_HOST_PATH=./monitor
 STORAGE_PATH=./data/storage
 ```
 
@@ -80,8 +79,8 @@ After updating, verify that:
 ## Move to another host
 
 1. Stop the container on the old host.
-2. Copy the complete `STORAGE_PATH` and every configured host library directory, not only the default `MONITOR_HOST_PATH`.
-3. Keep `/app/storage` and every library's original container mount target on the new host. The database stores these absolute container paths; they do not need to be below `/monitor`.
+2. Copy the complete `STORAGE_PATH` and every configured host library directory.
+3. Keep `/app/storage` and every library's original container mount target on the new host. The database stores these absolute container paths.
 4. Correct UID/GID ownership and permissions.
 5. Start the container and verify the database, covers, and reading files.
 
@@ -96,4 +95,4 @@ For a domain with HTTPS:
 
 ## Uninstall
 
-`docker compose down` removes containers and networks but does not remove mounted host directories. Back up and explicitly confirm the data is no longer needed before deleting `STORAGE_PATH`, the default `MONITOR_HOST_PATH`, or any additional library mount.
+`docker compose down` removes containers and networks but does not remove mounted host directories. Back up and explicitly confirm the data is no longer needed before deleting `STORAGE_PATH` or any library mount.

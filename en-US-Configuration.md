@@ -11,7 +11,6 @@ Docker Compose reads variables from a colocated `.env` file and the service `env
 | `WEB_PORT` | `3000` | Host web port |
 | `PUID` | `1000` | Host user ID used by the container |
 | `PGID` | `1000` | Host group ID used by the container |
-| `MONITOR_HOST_PATH` | `./monitor` | Default example library directory mounted at `/monitor` by Compose |
 | `STORAGE_PATH` | `./data/storage` | Host application data directory |
 
 ## Application variables
@@ -33,12 +32,11 @@ Docker Compose reads variables from a colocated `.env` file and the service `env
 
 ```yaml
 volumes:
-  - ${MONITOR_HOST_PATH:-./monitor}:/monitor
   - /srv/books:/libraries/books
   - /srv/comics:/libraries/comics
 ```
 
-You can then select `/monitor`, `/libraries/books`, or `/libraries/comics` in the application. Do not enter a host-only path that does not exist inside the container.
+You can then select `/libraries/books` or `/libraries/comics` in the application. Do not enter a host-only path that does not exist inside the container.
 
 ## Session secret
 

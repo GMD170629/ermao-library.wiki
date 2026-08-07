@@ -11,7 +11,6 @@ Docker Compose 可以通过同目录的 `.env` 文件或 `environment` 配置应
 | `WEB_PORT` | `3000` | 宿主机 Web 端口 |
 | `PUID` | `1000` | 容器进程使用的宿主机用户 ID |
 | `PGID` | `1000` | 容器进程使用的宿主机组 ID |
-| `MONITOR_HOST_PATH` | `./monitor` | 默认示例书库目录；Compose 将它挂载到 `/monitor` |
 | `STORAGE_PATH` | `./data/storage` | 宿主机应用数据目录 |
 
 ## 应用变量
@@ -33,12 +32,11 @@ Docker Compose 可以通过同目录的 `.env` 文件或 `environment` 配置应
 
 ```yaml
 volumes:
-  - ${MONITOR_HOST_PATH:-./monitor}:/monitor
   - /srv/books:/libraries/books
   - /srv/comics:/libraries/comics
 ```
 
-随后可在应用中分别选择 `/monitor`、`/libraries/books` 或 `/libraries/comics`。不要填写仅在宿主机存在、容器内不可见的路径。
+随后可在应用中选择 `/libraries/books` 或 `/libraries/comics`。不要填写仅在宿主机存在、容器内不可见的路径。
 
 ## 会话密钥
 
