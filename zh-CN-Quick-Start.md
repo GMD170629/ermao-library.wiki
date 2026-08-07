@@ -30,7 +30,6 @@ services:
     user: "${PUID:-1000}:${PGID:-1000}"
     environment:
       STORAGE_ROOT: /app/storage
-      MONITOR_ROOT: /monitor
       PORT: 3000
       HOSTNAME: 0.0.0.0
     ports:
@@ -38,6 +37,8 @@ services:
     volumes:
       - ${STORAGE_PATH:-./data/storage}:/app/storage
       - ${MONITOR_HOST_PATH:-./monitor}:/monitor
+      # 可继续增加任意宿主机目录，例如：
+      # - /srv/comics:/libraries/comics
     command: ["./scripts/start-unified-app.sh"]
     healthcheck:
       test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
@@ -63,7 +64,7 @@ http://服务器地址:3000
 ## 4. 完成首次设置
 
 1. 根据向导创建初始管理员账户。
-2. 添加 `/monitor` 或其子目录作为监控文件夹。
+2. 从路径树选择 `/monitor`，或选择其他已经挂载且可读取的任意目录作为监控文件夹。
 3. 将读物放进宿主机的 `monitor` 目录，或在“全部图书”页面上传文件。
 4. 在导入任务中查看解析或转换进度。
 5. 按需配置元数据来源、SMTP 和 Kindle 邮箱。
@@ -86,4 +87,4 @@ docker compose pull
 docker compose up -d
 ```
 
-只要目录挂载保持不变，更新或重建容器不会清空书库与数据库。
+只要数据目录和所有书库目录继续挂载到原来的容器路径，更新或重建容器不会清空书库与数据库。

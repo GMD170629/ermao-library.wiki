@@ -11,7 +11,7 @@ Docker Compose reads variables from a colocated `.env` file and the service `env
 | `WEB_PORT` | `3000` | Host web port |
 | `PUID` | `1000` | Host user ID used by the container |
 | `PGID` | `1000` | Host group ID used by the container |
-| `MONITOR_HOST_PATH` | `./monitor` | Host directory containing original reading files |
+| `MONITOR_HOST_PATH` | `./monitor` | Default example library directory mounted at `/monitor` by Compose |
 | `STORAGE_PATH` | `./data/storage` | Host application data directory |
 
 ## Application variables
@@ -19,7 +19,6 @@ Docker Compose reads variables from a colocated `.env` file and the service `env
 | Variable | Example/default | Description |
 | --- | --- | --- |
 | `STORAGE_ROOT` | `/app/storage` | Application data root inside the container |
-| `MONITOR_ROOT` | `/monitor` | Browsable and watchable root inside the container |
 | `PUBLIC_APP_URL` | `https://books.example.com` | External application URL |
 | `SESSION_SECRET` | 32+ characters | Session signing secret; use a random production value |
 | `EBOOK_CONVERSION_ENABLED` | `true` | Enables automatic text-ebook conversion |
@@ -30,7 +29,16 @@ Docker Compose reads variables from a colocated `.env` file and the service `env
 | `KINDLE_SEND_QUEUE_ENABLED` | `true` | Enables the Kindle delivery queue |
 | `KINDLE_SEND_QUEUE_INTERVAL_SECONDS` | `5` | Kindle queue polling interval |
 
-`STORAGE_ROOT` and `MONITOR_ROOT` are container paths. In a normal Docker deployment, do not replace them with host paths.
+`STORAGE_ROOT` is the application-data path inside the container. The current release has no `MONITOR_ROOT` restriction: the path tree browses the container filesystem, and a watched folder may be any existing, readable absolute path. Under Docker, first expose host or NAS directories through `volumes`, for example:
+
+```yaml
+volumes:
+  - ${MONITOR_HOST_PATH:-./monitor}:/monitor
+  - /srv/books:/libraries/books
+  - /srv/comics:/libraries/comics
+```
+
+You can then select `/monitor`, `/libraries/books`, or `/libraries/comics` in the application. Do not enter a host-only path that does not exist inside the container.
 
 ## Session secret
 

@@ -91,7 +91,7 @@ For failures, check SMTP credentials, TLS mode, sender verification, attachment 
 
 The settings center covers profiles, passwords, user permissions, database backup and recovery, system health, and logs. Exact administrator capabilities depend on the installed application version.
 
-For a forgotten password, the server creates a local `reset-password.html` file. It is written to the watched library root when available, otherwise to the `password-reset` directory under application storage. The token expires after 30 minutes and can be used only once.
+For a forgotten password, the server creates `STORAGE_ROOT/password-reset/reset-password.html`. It does not write the reset file into any watched folder. The token expires after 30 minutes and can be used only once.
 
 ## PWA
 

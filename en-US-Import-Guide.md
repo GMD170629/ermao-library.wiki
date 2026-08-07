@@ -6,7 +6,7 @@ This guide covers the two import methods, watched-folder configuration, every im
 
 ## Import model
 
-- Original files remain under `MONITOR_ROOT`, normally `/monitor` in Docker.
+- Original files remain in directories you select and expose to the application runtime. `/monitor` is only the default Docker Compose example, not a required root.
 - The database stores works, media versions, volumes, tasks, and per-volume progress.
 - MOBI, AZW, AZW3, PRC, FB2, and TXT can produce a derived EPUB while retaining the source.
 - Watched-folder scans are recursive.
@@ -27,7 +27,7 @@ Test one item of each media type before starting a large import.
 
 | Method | Best for | Behavior |
 | --- | --- | --- |
-| Browser upload | A few files, mobile use, manually combining audio tracks | Saves to a selected directory and immediately queues the file |
+| Browser upload | A few files or browser-based batch saving | Atomically saves to an enabled watched folder, then the worker discovers and queues the files |
 | File import | Existing NAS libraries, bulk import, continuous discovery | Scans enabled watched folders and detects later additions |
 
 Both methods apply the global extension and ignore settings. File import also applies the selected watched folder's hidden-file, minimum-size, and local ignore rules.
@@ -36,13 +36,12 @@ Both methods apply the global extension and ignore settings. File import also ap
 
 1. Open **All Books**.
 2. Select **Import Book**.
-3. Choose one ebook, PDF, or comic; or choose one or more MP3/M4A/M4B files.
-4. For audio, optionally enter a book title and author. Explicit values take precedence over tags and filenames.
-5. Select a destination inside `MONITOR_ROOT`.
-6. Select **Start Import**.
-7. Follow progress under **Settings → Library Sources and Import → Import History**.
+3. Choose one or more ebook, PDF, comic, or audiobook files whose extensions are enabled.
+4. Select a destination inside an enabled watched folder. The watched folder may use any mounted path visible to the application.
+5. Select **Save to Selected Folder**.
+6. After the files are saved, wait for the monitoring worker to recognize them and follow progress under **Settings → Library Sources and Import → Import History**.
 
-Uploads are first written to a temporary `.part` path. Multiple audio files are placed in a separate `Title-Audiobook` directory and queued as one audiobook. Non-audio files must be uploaded one book at a time.
+The whole batch is first written to hidden temporary `.part` paths and published with atomic renames. A failed batch is cleaned up, and an existing filename is never overwritten. Browser upload only saves files into the selected directory: it does not ask for title/author metadata or create an audiobook subdirectory. Work identity and grouping still come from the destination directory, filenames, and embedded metadata.
 
 If upload fails, check the enabled extension, global ignore rules, destination permission, reverse-proxy body-size limit, and whether every selected multi-file asset is audio.
 
@@ -56,7 +55,7 @@ volumes:
   - ${STORAGE_PATH:-./data/storage}:/app/storage
 ```
 
-Enter container paths such as `/monitor/ebooks` in the application, not host paths such as `/volume1/books`.
+Enter container paths such as `/monitor/ebooks` or `/libraries/books` in the application, not host paths such as `/volume1/books`. There is no fixed watched-folder root.
 
 ### Which path to enter
 
@@ -66,14 +65,15 @@ Every path in the application is an absolute path visible to the application run
 | --- | --- | --- |
 | Docker / NAS | `/volume1/books` mounted at `/monitor` | `/monitor` or a child path |
 | Docker Compose relative directory | `./monitor` mounted at `/monitor` | `/monitor` |
-| Non-container local deployment | `MONITOR_ROOT=/home/user/books` | `/home/user/books` or a child path |
+| Additional Docker / NAS mount | `/volume2/comics` mounted at `/libraries/comics` | `/libraries/comics` or a child path |
+| Non-container local deployment | Application-readable `/home/user/books` | `/home/user/books` or a child path |
 
 Important:
 
 - Do not enter a host path in a Docker deployment; that path is not directly visible inside the container.
-- A watched folder must stay inside `MONITOR_ROOT` and remain enabled.
+- A watched folder may be any absolute path. Under Docker, expose it through `volumes` and grant the container user read access.
+- Upload destinations and directories recognized through **File Management** must remain inside an enabled watched folder. This is the source-permission and scan-policy boundary, not a `/monitor` restriction.
 - Scans are recursive, so there is no need to configure one watched folder per book.
-- A directory selected in **File Management** must be inside an enabled watched folder and uses that folder's recognition rules.
 - Do not move or delete a source after it has been queued. If the path is missing when the worker processes it, the task ends as failed; recognize the corrected path again.
 - Successfully imported paths are skipped. If any track of a multi-volume audiobook is already in the library, the importer will not regroup the old work or migrate its progress automatically.
 
@@ -84,7 +84,7 @@ Open **Settings → Library Sources and Import → Watched Folders**, then confi
 | Setting | Meaning |
 | --- | --- |
 | Name | Display name for the source; it does not rename the directory |
-| Watched folder path | Absolute container path inside the monitor root |
+| Watched folder path | Any existing, readable absolute path in the application runtime, such as `/monitor/ebooks`, `/libraries/comics`, or `/books` |
 | Custom ignore patterns | One glob rule per line, scoped to this folder |
 | Minimum file size (KB) | Files smaller than this are skipped; `0` disables the limit |
 | Ignore hidden files | Skips content with a path component beginning with `.` |
@@ -272,13 +272,12 @@ Before matching path levels, the importer applies the existing identity rules to
 
 Author precedence is:
 
-1. an explicit author entered during browser upload;
-2. an author embedded in the book directory;
-3. one consistent author embedded across volume directories;
-4. one consistent author from audio tags;
-5. unknown author.
+1. an author embedded in the book directory;
+2. one consistent author embedded across volume directories;
+3. one consistent author from audio tags;
+4. unknown author.
 
-A separate `Author/Book/Tracks` hierarchy no longer assigns the parent directory as the author. The `Book` child is recognized independently. Embed the author in the book directory, keep audio tags consistent, or enter it explicitly during upload.
+A separate `Author/Book/Tracks` hierarchy no longer assigns the parent directory as the author. The `Book` child is recognized independently. Embed the author in the book directory or keep audio tags consistent.
 
 Important rules:
 
@@ -291,7 +290,7 @@ Important rules:
 - If any track already belongs to other library content, a multi-volume import fails without creating partial volumes or changing existing progress.
 - Ordering uses disc number, complete unique embedded track numbers, filename episode numbers, then natural filename order.
 
-Strict flat naming can merge files directly under the monitor root:
+Strict flat naming can merge files directly under a watched-folder root:
 
 ```text
 01- Flat Book - Chapter 01.mp3
@@ -301,7 +300,7 @@ Strict flat naming can merge files directly under the monitor root:
 
 A per-book directory remains the safer choice.
 
-Browser multi-file upload continues to create a single-volume audiobook. To import multiple volumes, place the complete organized directory in a watched folder and use automatic scanning or **File Management → Recognize This Directory**.
+Browser upload can save multiple supported files at once, but it does not create a book directory or supply author metadata. For a split-track audiobook, first create a correctly named book directory inside an enabled watched folder and save all tracks there. For multiple volumes, create the complete volume-directory hierarchy before using automatic scanning or **File Management → Recognize This Directory**.
 
 ## Fix and re-import
 

@@ -28,7 +28,6 @@ services:
     user: "${PUID:-1000}:${PGID:-1000}"
     environment:
       STORAGE_ROOT: /app/storage
-      MONITOR_ROOT: /monitor
       PORT: 3000
       HOSTNAME: 0.0.0.0
     ports:
@@ -36,6 +35,8 @@ services:
     volumes:
       - ${STORAGE_PATH:-./data/storage}:/app/storage
       - ${MONITOR_HOST_PATH:-./monitor}:/monitor
+      # Add any other host directories as needed, for example:
+      # - /srv/comics:/libraries/comics
     command: ["./scripts/start-unified-app.sh"]
     healthcheck:
       test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
@@ -61,7 +62,7 @@ http://your-server-address:3000
 ## 4. Complete first-time setup
 
 1. Follow the setup wizard to create the initial administrator.
-2. Add `/monitor` or one of its subdirectories as a watched folder.
+2. Select `/monitor` from the path tree, or select any other mounted, readable directory as a watched folder.
 3. Put reading files in the host `monitor` directory, or upload them from **All Books**.
 4. Track parsing and conversion in the import task list.
 5. Configure metadata providers, SMTP, and a Kindle address as needed.
@@ -84,4 +85,4 @@ docker compose pull
 docker compose up -d
 ```
 
-Updating or recreating the container does not erase data when the same host directories remain mounted.
+Updating or recreating the container does not erase data when application storage and every library directory remain mounted at their previous container paths.

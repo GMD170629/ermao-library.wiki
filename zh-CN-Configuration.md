@@ -11,7 +11,7 @@ Docker Compose 可以通过同目录的 `.env` 文件或 `environment` 配置应
 | `WEB_PORT` | `3000` | 宿主机 Web 端口 |
 | `PUID` | `1000` | 容器进程使用的宿主机用户 ID |
 | `PGID` | `1000` | 容器进程使用的宿主机组 ID |
-| `MONITOR_HOST_PATH` | `./monitor` | 宿主机原始读物目录 |
+| `MONITOR_HOST_PATH` | `./monitor` | 默认示例书库目录；Compose 将它挂载到 `/monitor` |
 | `STORAGE_PATH` | `./data/storage` | 宿主机应用数据目录 |
 
 ## 应用变量
@@ -19,7 +19,6 @@ Docker Compose 可以通过同目录的 `.env` 文件或 `environment` 配置应
 | 变量 | 示例/默认值 | 说明 |
 | --- | --- | --- |
 | `STORAGE_ROOT` | `/app/storage` | 容器内应用数据根目录 |
-| `MONITOR_ROOT` | `/monitor` | 容器内允许浏览和监控的根目录 |
 | `PUBLIC_APP_URL` | `https://books.example.com` | 应用对外访问地址 |
 | `SESSION_SECRET` | 至少 32 个字符 | 会话签名密钥；生产环境必须使用随机值 |
 | `EBOOK_CONVERSION_ENABLED` | `true` | 是否启用文本电子书自动转换 |
@@ -30,7 +29,16 @@ Docker Compose 可以通过同目录的 `.env` 文件或 `environment` 配置应
 | `KINDLE_SEND_QUEUE_ENABLED` | `true` | 是否运行 Kindle 发送队列 |
 | `KINDLE_SEND_QUEUE_INTERVAL_SECONDS` | `5` | Kindle 队列轮询间隔 |
 
-`STORAGE_ROOT` 和 `MONITOR_ROOT` 是容器内部路径；正常 Docker 部署不应把它们改成宿主机路径。
+`STORAGE_ROOT` 是容器内部的应用数据路径。当前版本没有 `MONITOR_ROOT` 限制：路径树可浏览容器文件系统，监控文件夹可以是任意真实存在、可读的绝对路径。Docker 部署必须先用 `volumes` 将宿主机或 NAS 目录映射到容器，例如：
+
+```yaml
+volumes:
+  - ${MONITOR_HOST_PATH:-./monitor}:/monitor
+  - /srv/books:/libraries/books
+  - /srv/comics:/libraries/comics
+```
+
+随后可在应用中分别选择 `/monitor`、`/libraries/books` 或 `/libraries/comics`。不要填写仅在宿主机存在、容器内不可见的路径。
 
 ## 会话密钥
 

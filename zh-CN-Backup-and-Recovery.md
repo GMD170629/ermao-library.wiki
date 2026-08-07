@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | SQLite 数据库 | `STORAGE_ROOT/database/shuku.sqlite3` | 账户、书库记录、进度和设置 |
 | 应用存储 | 宿主机 `STORAGE_PATH` | 数据库、派生文件、缓存、日志和会话密钥 |
-| 原始读物 | 宿主机 `MONITOR_HOST_PATH` | EPUB、PDF、漫画、有声书等源文件 |
+| 原始读物 | 默认 `MONITOR_HOST_PATH`，以及 Compose 中增加的所有书库挂载 | EPUB、PDF、漫画、有声书等源文件 |
 
 ## 应用内备份
 
@@ -35,7 +35,7 @@
 
 1. 应用生成的数据库备份归档。
 2. 完整的 `STORAGE_PATH`。
-3. 完整的 `MONITOR_HOST_PATH`。
+3. 完整的 `MONITOR_HOST_PATH` 和所有其他已配置的书库挂载目录。
 4. `compose.yaml` 和不公开保存的 `.env`。
 
 建议使用 `3-2-1` 原则：三份数据、两种介质、至少一份异地或离线副本。
@@ -46,7 +46,7 @@
 
 ```bash
 docker compose stop web
-# 使用 NAS 快照、rsync 或其他备份工具复制 STORAGE_PATH 和 MONITOR_HOST_PATH
+# 使用 NAS 快照、rsync 或其他工具复制 STORAGE_PATH 和全部书库挂载目录
 docker compose start web
 ```
 
@@ -57,7 +57,7 @@ docker compose start web
 1. 停止容器。
 2. 备份当前损坏或待替换的数据，便于回退。
 3. 恢复完整 `STORAGE_PATH`。
-4. 恢复 `MONITOR_HOST_PATH`，并尽可能保持目录结构。
+4. 恢复 `MONITOR_HOST_PATH` 和其他书库目录，并保持各自原来的容器挂载目标路径。
 5. 修正 UID/GID 和目录权限。
 6. 启动容器。
 7. 检查健康状态、登录、作品数量、阅读进度和文件打开情况。
@@ -78,7 +78,7 @@ curl http://127.0.0.1:3000/api/health
 ## 恢复后的常见问题
 
 - **无法登录**：确认数据库和会话密钥来自同一套备份。
-- **作品存在但文件打不开**：确认原始目录已恢复且容器路径仍为 `/monitor`。
+- **作品存在但文件打不开**：确认所有原始目录均已恢复，并仍挂载到数据库记录的原容器绝对路径；该路径可能是 `/monitor`、`/libraries/books` 或其他位置。
 - **权限错误**：确认 `PUID`/`PGID` 与恢复目录所有权匹配。
 - **封面暂时缺失**：缓存可能需要重新生成。
 - **导入重复**：不要在恢复后立即重新扫描未确认的重复目录。

@@ -18,7 +18,9 @@ For production, use [`docker-compose.prod.yml`](https://github.com/GMD170629/erm
 | `${MONITOR_HOST_PATH:-./monitor}` | `/monitor` | Original reading files and watched folders |
 | `${STORAGE_PATH:-./data/storage}` | `/app/storage` | SQLite, cache, logs, session keys, and derived files |
 
-The container runs as `1000:1000` by default. `PUID` and `PGID` can change this identity, but the selected user must have read and write access to both mounted directories.
+`/monitor` is a default example, not a required library root. Add any number of mounts, such as `/srv/books:/libraries/books` and `/srv/comics:/libraries/comics`, then select those container paths from the application path tree.
+
+The container runs as `1000:1000` by default. `PUID` and `PGID` can change this identity. The selected user needs read/write access to application storage and upload destinations; read-only access is sufficient for an existing library that is only scanned and read.
 
 Linux example:
 
@@ -78,8 +80,8 @@ After updating, verify that:
 ## Move to another host
 
 1. Stop the container on the old host.
-2. Copy the complete `MONITOR_HOST_PATH` and `STORAGE_PATH`.
-3. Keep the container mount points `/monitor` and `/app/storage` on the new host.
+2. Copy the complete `STORAGE_PATH` and every configured host library directory, not only the default `MONITOR_HOST_PATH`.
+3. Keep `/app/storage` and every library's original container mount target on the new host. The database stores these absolute container paths; they do not need to be below `/monitor`.
 4. Correct UID/GID ownership and permissions.
 5. Start the container and verify the database, covers, and reading files.
 
@@ -94,4 +96,4 @@ For a domain with HTTPS:
 
 ## Uninstall
 
-`docker compose down` removes containers and networks but does not remove mounted host directories. Back up and explicitly confirm the data is no longer needed before deleting `MONITOR_HOST_PATH` or `STORAGE_PATH`.
+`docker compose down` removes containers and networks but does not remove mounted host directories. Back up and explicitly confirm the data is no longer needed before deleting `STORAGE_PATH`, the default `MONITOR_HOST_PATH`, or any additional library mount.

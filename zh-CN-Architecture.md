@@ -11,9 +11,9 @@ flowchart LR
     API --> DB["SQLite"]
     API --> Storage["应用存储<br/>/app/storage"]
     Worker["Python Import Worker"] --> DB
-    Worker --> Monitor["原始读物<br/>/monitor"]
+    Worker --> Libraries["原始读物<br/>任意已挂载目录"]
     Worker --> Storage
-    Web --> Monitor
+    Web --> Libraries
 ```
 
 ## 组件
@@ -55,10 +55,11 @@ STORAGE_ROOT/database/shuku.sqlite3
 
 ## 文件边界
 
-- `/monitor`：原始读物及允许监控/上传的目录
+- `/monitor`：Compose 提供的默认书库挂载示例，不是固定根目录
+- 其他已挂载目录：可从文件系统路径树选择任意真实存在、可读的绝对路径作为监控文件夹；上传目标还必须可写并位于已启用监控文件夹内
 - `/app/storage`：数据库、会话密钥、缓存、日志和派生文件
 - 原始文件在转换和导入后继续保留
-- 目录级备份必须覆盖上述两个挂载点
+- 目录级备份必须覆盖 `/app/storage` 和所有实际配置的书库挂载点
 
 ## 阅读器与播放器
 
