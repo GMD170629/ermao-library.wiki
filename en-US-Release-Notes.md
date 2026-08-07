@@ -4,6 +4,8 @@
 
 This page records the synchronization boundary between the Wiki and the project. The Wiki now reflects commits and releases after 2026-08-01 18:47 through **v0.5.1 (2026-08-07)**.
 
+> The entries below are historical summaries from each release, not current feature documentation. Use the topic pages in this Wiki and the current application UI for present behavior, configuration, and navigation.
+
 ## v0.5.1
 
 - Redesigned reader controls and mobile layouts, with expanded EPUB, comic, and PDF typography, width, paging, and display preferences. Preferences are now managed inside the reader.

@@ -6,11 +6,11 @@
 
 使用仓库声明的版本：
 
-- Node.js `20.20.2`
+- Node.js `22.23.1`
 - pnpm `9.12.2`
 - Python `3.11.15`
 
-Node 版本记录在 `.nvmrc`，Python 版本记录在 `apps/api-python/.python-version`。不要使用 Node.js 22 或 Python 3.12 运行项目测试。
+Node 版本记录在 `.nvmrc` 和根目录 `package.json`，Python 版本记录在 `apps/api-python/.python-version`。开发和验证应使用仓库锁定的版本。
 
 ## 获取代码
 
@@ -90,8 +90,8 @@ python -m app.worker.main
 
 ## 代码变更原则
 
-- 不要修改 `node_modules/epubjs`、供应商源码或为 EPUB.js 添加行为补丁
-- 阅读器集成只使用 EPUB.js 公共 API 和项目自己的适配层
+- 不要修改 `node_modules` 中的 `foliate-js`、`pdfjs-dist` 或其他第三方阅读引擎源码，也不要提交供应商行为补丁
+- 阅读器集成只使用依赖的公开接口和项目自己的适配层
 - 用户可见功能同时考虑桌面、移动端、PWA 和中英文
 - 修复交互缺陷时检查同一能力面的键盘、鼠标、触摸、焦点和状态恢复
 - 不提交 `.env`、数据库、会话密钥或真实书库内容

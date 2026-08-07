@@ -4,7 +4,7 @@
 
 | Media type | Formats | Processing |
 | --- | --- | --- |
-| Ebooks | EPUB, MOBI, AZW, AZW3, PRC, FB2, TXT | Imported and read directly |
+| Ebooks | EPUB, MOBI, AZW, AZW3, PRC, FB2, TXT | Imported unchanged and opened with the reflowable reader |
 | Ebook documents | PDF | Imported and read directly as e-book media |
 | Comics | CBZ, ZIP, CBR, RAR image archives | Read as ordered image pages |
 | Audiobooks (common) | M4B, M4A, M4R, MP3, MP2, AAC, FLAC, WAV, RF64, W64, OGG, OGA, OPUS, WEBA | Original encoding is retained; chapter/track metadata is imported |
@@ -22,24 +22,9 @@ DRM-protected Kindle and other protected files are not supported. The project do
 - Format, publisher, language, ISBN, narrator, cover, and reading progress belong to a volume.
 - EPUB, PDF, and other format volumes may coexist in one e-book media version without sharing progress.
 
-## Automatic conversion
+## No format conversion
 
-Every format in the table is directly readable. Automatic conversion is an optional derived-resource workflow handled by the persistent Python worker:
-
-- MOBI, AZW, AZW3, and PRC require `mobitool`;
-- FB2 and TXT use the built-in converter;
-- generated EPUB files are validated and published as separate derived volumes;
-- source and derived EPUB volumes are linked by provenance and retain independent files, fingerprints, and progress.
-
-Configuration:
-
-```dotenv
-EBOOK_CONVERSION_ENABLED=true
-LIBMOBI_BIN=mobitool
-EBOOK_CONVERSION_TIMEOUT_SECONDS=600
-```
-
-The production image contains the required libmobi tools. Install them separately for local development.
+Import keeps each file in its original format. It does not automatically convert MOBI, AZW, AZW3, PRC, FB2, or TXT into EPUB, and it does not create a derived EPUB volume for those files. The reader opens supported source formats directly. Renaming a file extension does not change or convert the content.
 
 ## Comic recommendations
 
@@ -59,4 +44,4 @@ The production image contains the required libmobi tools. Install them separatel
 
 ## Recognition failures
 
-Make sure the extension matches the real file content. Renaming an extension does not convert a file. Check the import task details and system logs for the exact failure.
+Make sure the extension matches the real file content. Check **Settings → Library Sources and Import → Import History** and **Settings → System Logs** for the exact failure.

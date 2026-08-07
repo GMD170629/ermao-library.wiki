@@ -36,9 +36,7 @@ flowchart LR
 
 - 持久化处理导入和监控队列
 - 使用 Watchdog 发现监控目录变化
-- 解析元数据、封面、章节、音频信息和漫画页面
-- 使用 libmobi、EbookLib、lxml 和 Mutagen 等组件
-- 可选地将支持的文本电子书转换为独立的派生 EPUB 卷册
+- 识别导入文件，提取元数据、封面、章节、音频信息和漫画页面
 - 异步处理元数据查询、旁车 OPF/封面回写和可恢复队列
 
 ### SQLite
@@ -56,21 +54,20 @@ STORAGE_ROOT/database/shuku.sqlite3
 ## 文件边界
 
 - 书库挂载目录：可从文件系统路径树选择任意真实存在、可读的绝对路径作为监控文件夹；上传目标还必须可写并位于已启用监控文件夹内
-- `/app/storage`：数据库、会话密钥、缓存、日志和派生文件
-- 原始文件在转换和导入后继续保留
+- `/app/storage`：数据库、会话密钥、缓存、日志和其他应用数据
+- 导入不会把源电子书自动转换为 EPUB；原始读物保留在所选书库目录
 - 目录级备份必须覆盖 `/app/storage` 和所有实际配置的书库挂载点
 
 ## 阅读器与播放器
 
-- EPUB：通过官方 EPUB.js npm 依赖及项目自身适配层集成
-- MOBI、AZW、AZW3、PRC、FB2、TXT：通过 Foliate 适配层直接阅读
+- EPUB、MOBI、AZW、AZW3、PRC、FB2、TXT：通过 `foliate-js` 和项目自身适配层直接阅读源文件
 - PDF：PDF.js
 - 漫画：项目自研的漫画阅读适配器
 - 有声书：HTML5 Audio 与项目播放器状态管理
 
 阅读偏好以卷册阅读器为入口统一管理。EPUB 支持分页或滚动；漫画支持分页或垂直连续阅读；PDF 在 v0.5.1 固定使用分页模式。
 
-EPUB.js 被视为不可修改的第三方依赖；阅读器行为由项目自己的控制器、输入处理和展示层通过其公共 API 实现。
+第三方阅读引擎保持为未修改的 npm 依赖；阅读器行为由项目自己的控制器、输入处理、缓存和展示层通过公开接口实现。
 
 Reader 公共合同使用 v3 卷册接口：`/api/reader/v3/volumes/{volumeId}/bootstrap`、`progress` 和 `bookmarks`。媒体文件使用 `/api/volumes/{volumeId}/file`。Reader v2 与旧 Edition 资源接口仅返回 HTTP 410，不再维护第二套业务实现。
 
@@ -86,6 +83,7 @@ Web 支持 `zh-CN` 和 `en-US`。界面消息由 `apps/web/i18n` 统一管理，
 uvicorn app.main:app
 python -m app.worker.main
 node apps/web/server.js
+node scripts/unified-http-gateway.mjs
 ```
 
 健康检查入口：

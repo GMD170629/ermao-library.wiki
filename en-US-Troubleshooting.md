@@ -31,7 +31,7 @@ docker inspect shuku-prod-web --format '{{.State.Status}} {{.State.Health.Status
 
 - Local access: check the port mapping in `docker compose ps`.
 - LAN access: allow `WEB_PORT` through the firewall.
-- Domain access: check the reverse proxy, certificate, and `PUBLIC_APP_URL`.
+- Domain access: check the reverse proxy, certificate, and the `Host`, `X-Forwarded-For`, and `X-Forwarded-Proto` headers.
 - One-browser failure: clear site data and check whether an installed PWA still points to an old URL.
 
 ## 502 or unavailable API
@@ -61,19 +61,13 @@ Replace `/libraries/books` with the configured container path. Do not test a hos
 
 If a configured watched directory is later unmounted, renamed, or removed, v0.5.1 and later skip the unavailable directory and continue starting. Restore the mount and rescan. If an older release cannot start for this reason, upgrade to the current version first.
 
-## MOBI/AZW/AZW3/PRC conversion fails
+## MOBI, AZW, AZW3, PRC, FB2, or TXT will not import/open
 
-- The production image should include `mobitool`.
-- Confirm `EBOOK_CONVERSION_ENABLED=true`.
-- Check the timeout and source-file integrity.
-- DRM files are unsupported.
-
-Local development:
-
-```bash
-command -v mobitool
-mobitool --help
-```
+- The current import flow does not convert these files to EPUB; do not troubleshoot a conversion queue or conversion switch.
+- Confirm that the extension is enabled under **Settings → Library Sources and Import → Preferences**.
+- Confirm that the extension matches the content and that the file is not corrupt, encrypted, or DRM-protected.
+- Check **Import History** for recognition errors. If the file imported but will not open, check the browser console and system logs.
+- Try another known-good file in the same format to distinguish a file problem from a reader problem.
 
 ## EPUB, PDF, or comic does not open
 

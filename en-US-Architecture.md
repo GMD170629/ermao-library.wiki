@@ -36,9 +36,7 @@ flowchart LR
 
 - Processes persistent import and watch queues
 - Uses Watchdog to observe configured folders
-- Extracts metadata, covers, chapters, audio data, and comic pages
-- Uses libmobi, EbookLib, lxml, Mutagen, and related components
-- Optionally converts supported text ebooks into separate derived EPUB volumes
+- Recognizes imported files and extracts metadata, covers, chapters, audio data, and comic pages
 - Processes metadata lookup, sidecar OPF/cover writeback, and recoverable queues asynchronously
 
 ### SQLite
@@ -56,21 +54,20 @@ The library aggregate is `LibraryWork → LibraryMediaVersion → LibraryVolume 
 ## File boundaries
 
 - Library mounts: any existing, readable absolute path exposed in the filesystem tree may be a watched folder; upload destinations must also be writable and remain inside an enabled watched folder
-- `/app/storage`: database, session keys, cache, logs, and derived files
-- source files remain after conversion and import
+- `/app/storage`: database, session keys, cache, logs, and other application data
+- import does not automatically convert source ebooks to EPUB; original reading files remain in the selected library directories
 - directory backups must cover `/app/storage` and every configured library mount
 
 ## Readers and players
 
-- EPUB: official EPUB.js npm dependency plus the application's adapter layer
-- MOBI, AZW, AZW3, PRC, FB2, and TXT: directly readable through the Foliate adapter
+- EPUB, MOBI, AZW, AZW3, PRC, FB2, and TXT: direct source-file reading through `foliate-js` and the application's adapter
 - PDF: PDF.js
 - Comics: project-owned comic reader adapter
 - Audiobooks: HTML5 Audio and application playback state
 
 Reader preferences are managed through the volume reader. EPUB supports paged or scrolled flow, comics support paged or vertical continuous flow, and PDF is fixed to paged mode in v0.5.1.
 
-EPUB.js is treated as an immutable third-party dependency. Reader behavior is implemented through its public APIs in project-owned controller, presentation, and input code.
+Third-party reading engines remain unmodified npm dependencies. Reader behavior is implemented through their public interfaces in project-owned controller, input, cache, and presentation code.
 
 The public reader contract uses the volume-scoped v3 endpoints: `/api/reader/v3/volumes/{volumeId}/bootstrap`, `progress`, and `bookmarks`. Media files use `/api/volumes/{volumeId}/file`. Reader v2 and legacy Edition resource endpoints return HTTP 410 only; no second business implementation is maintained.
 
@@ -86,6 +83,7 @@ The unified startup launches:
 uvicorn app.main:app
 python -m app.worker.main
 node apps/web/server.js
+node scripts/unified-http-gateway.mjs
 ```
 
 Health endpoints:

@@ -16,7 +16,7 @@ For production, use [`docker-compose.prod.yml`](https://github.com/GMD170629/erm
 | Host directory | Container directory | Purpose |
 | --- | --- | --- |
 | Your library directory | `/libraries/books` (example) | Original reading files and watched folders |
-| `${STORAGE_PATH:-./data/storage}` | `/app/storage` | SQLite, cache, logs, session keys, and derived files |
+| `${STORAGE_PATH:-./data/storage}` | `/app/storage` | SQLite, cache, logs, session keys, and other application data |
 
 Add any number of library mounts, such as `/srv/books:/libraries/books` and `/srv/comics:/libraries/comics`, then select those container paths from the application path tree.
 
@@ -42,8 +42,6 @@ PUID=1000
 PGID=1000
 STORAGE_PATH=./data/storage
 ```
-
-See [`.env.production.example`](https://github.com/GMD170629/ermao-library/blob/main/.env.production.example) for the complete example.
 
 ## Start and stop
 
@@ -89,7 +87,6 @@ After updating, verify that:
 For a domain with HTTPS:
 
 - proxy to `http://server-address:WEB_PORT`;
-- set `PUBLIC_APP_URL` to the external HTTPS URL;
 - forward `Host`, `X-Forwarded-For`, and `X-Forwarded-Proto`;
 - do not expose the internal FastAPI port `8000` directly to the internet.
 

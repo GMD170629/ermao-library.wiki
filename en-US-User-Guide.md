@@ -22,7 +22,7 @@ Reading files can be uploaded from a browser or imported automatically from watc
 - naming conventions for ebooks/documents, comics, and audiobooks;
 - failures, incorrect grouping, deletion, and re-import.
 
-EPUB, MOBI, AZW, AZW3, PRC, FB2, TXT, PDF, CBZ/ZIP, CBR/RAR, and supported audio formats are directly readable. A text ebook may also be converted into a separate derived EPUB volume; the source volume remains available with independent progress.
+EPUB, MOBI, AZW, AZW3, PRC, FB2, TXT, PDF, CBZ/ZIP, CBR/RAR, and supported audio formats are imported in their original format. Import does not automatically generate an EPUB. See [Supported Formats](en-US-Supported-Formats) for reader and client limitations.
 
 ## Organize the library
 

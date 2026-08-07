@@ -16,7 +16,7 @@
 | 宿主机目录 | 容器目录 | 用途 |
 | --- | --- | --- |
 | 你的书库目录 | `/libraries/books`（示例） | 原始读物及监控文件夹 |
-| `${STORAGE_PATH:-./data/storage}` | `/app/storage` | SQLite、缓存、日志、会话密钥及派生文件 |
+| `${STORAGE_PATH:-./data/storage}` | `/app/storage` | SQLite、缓存、日志、会话密钥及其他应用数据 |
 
 可以增加任意数量的书库挂载，例如 `/srv/books:/libraries/books` 和 `/srv/comics:/libraries/comics`，再从应用路径树中选择这些容器路径。
 
@@ -42,8 +42,6 @@ PUID=1000
 PGID=1000
 STORAGE_PATH=./data/storage
 ```
-
-更完整的示例见仓库的 [`.env.production.example`](https://github.com/GMD170629/ermao-library/blob/main/.env.production.example)。
 
 ## 启动和停止
 
@@ -89,7 +87,6 @@ docker compose ps
 如果通过域名和 HTTPS 访问：
 
 - 将反向代理目标指向 `http://服务器地址:WEB_PORT`
-- 将 `PUBLIC_APP_URL` 设为外部 HTTPS 地址
 - 转发常见的 `Host`、`X-Forwarded-For` 和 `X-Forwarded-Proto` 请求头
 - 不要把内部 FastAPI 端口 `8000` 直接暴露到公网
 

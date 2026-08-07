@@ -1,104 +1,68 @@
 # Configuration
 
-[Home](Home) · [简体中文](zh-CN-Configuration) · [Installation](en-US-Installation)
+[Home](Home) · [简体中文](zh-CN-Configuration) · [Installation and Updates](en-US-Installation)
 
-Docker Compose reads variables from a colocated `.env` file and the service `environment` section. Do not commit production secrets to a public repository.
+Production configuration is split between Compose mounts and the in-application **Settings** pages. Do not treat variables left in an older `.env` example as proof of a current feature. Only settings used by the current deployment flow are documented below.
 
-## Docker Compose variables
+## Compose variables
 
-| Variable | Default | Description |
+| Variable | Default | Purpose |
 | --- | --- | --- |
-| `WEB_PORT` | `3000` | Host web port |
-| `PUID` | `1000` | Host user ID used by the container |
-| `PGID` | `1000` | Host group ID used by the container |
-| `STORAGE_PATH` | `./data/storage` | Host application data directory |
+| `WEB_PORT` | `3000` | Host port for the Web application |
+| `PUID` | `1000` | User ID used by the container process |
+| `PGID` | `1000` | Group ID used by the container process |
+| `STORAGE_PATH` | `./data/storage` | Persistent application-data directory on the host |
 
-## Application variables
+An `.env` file next to `compose.yaml` can contain:
 
-| Variable | Example/default | Description |
-| --- | --- | --- |
-| `STORAGE_ROOT` | `/app/storage` | Application data root inside the container |
-| `PUBLIC_APP_URL` | `https://books.example.com` | External application URL |
-| `SESSION_SECRET` | 32+ characters | Session signing secret; use a random production value |
-| `EBOOK_CONVERSION_ENABLED` | `true` | Enables automatic text-ebook conversion |
-| `LIBMOBI_BIN` | `mobitool` | libmobi executable name or path |
-| `EBOOK_CONVERSION_TIMEOUT_SECONDS` | `600` | Per-conversion timeout in seconds |
-| `FILE_STREAMS_PER_USER` | `4` | Concurrent file streams per user |
-| `SLOW_FILE_REQUEST_MS` | `1500` | Slow file-request threshold |
-| `KINDLE_SEND_QUEUE_ENABLED` | `true` | Enables the Kindle delivery queue |
-| `KINDLE_SEND_QUEUE_INTERVAL_SECONDS` | `5` | Kindle queue polling interval |
+```dotenv
+WEB_PORT=3000
+PUID=1000
+PGID=1000
+STORAGE_PATH=./data/storage
+```
 
-`STORAGE_ROOT` is the application-data path inside the container. The current release has no `MONITOR_ROOT` restriction: the path tree browses the container filesystem, and a watched folder may be any existing, readable absolute path. Under Docker, first expose host or NAS directories through `volumes`, for example:
+The unified image creates and reuses a session secret in persistent application storage. Copy the complete `STORAGE_PATH`, not only the database file, when moving the application.
+
+## Application storage and library mounts
+
+`STORAGE_ROOT` defaults to `/app/storage` in the container and stores the database, session secret, caches, logs, and other application data. It is not a library directory.
+
+Expose every host library at a container-visible path, for example:
 
 ```yaml
 volumes:
+  - ${STORAGE_PATH:-./data/storage}:/app/storage
   - /srv/books:/libraries/books
   - /srv/comics:/libraries/comics
 ```
 
-You can then select `/libraries/books` or `/libraries/comics` in the application. Do not enter a host-only path that does not exist inside the container.
+Then select the matching container path in the path tree. A watched folder may be any existing, readable absolute directory visible to the application. A browser-upload destination must also be writable and inside an enabled watched folder. In Docker, do not enter a host-only path that has not been mounted into the container.
 
-## Session secret
+## In-application settings
 
-Generate a production secret:
+The current configuration surfaces are:
 
-```bash
-openssl rand -hex 32
-```
+- **Settings → Library Sources and Import**: watched folders, file manager, import history, file stability, allowed extensions, and ignore rules
+- **Settings → Smart Organization**: local metadata priority, external metadata providers, and sidecar OPF/cover writing
+- **Settings → Email and Kindle**: the current user's Kindle address and delivery history; system administrators can configure shared SMTP
+- **Settings → OPDS**: service toggle and the public URL reachable by third-party readers
+- **Settings → Data and System**: database backup and restore
+- **Settings → System Health / System Logs**: runtime status and diagnostics
 
-Add it to `.env`:
+Save SMTP, the Kindle recipient, and the OPDS public URL on those pages. They do not need to be repeated in the Compose example.
 
-```dotenv
-SESSION_SECRET=your-generated-random-value
-```
+## Reverse proxy
 
-When the application creates a session key automatically, it is kept in persistent storage. Copy the complete `STORAGE_PATH` when moving the service.
+Proxy to `http://server-address:WEB_PORT` and forward `Host`, `X-Forwarded-For`, and `X-Forwarded-Proto`. Only the Web port needs to be public; do not expose the internal FastAPI port `8000` directly to the internet.
 
-## SMTP and Kindle
-
-SMTP and the Kindle recipient are primarily managed under **Settings → Email and Kindle**. Deployment variables include:
-
-```dotenv
-SMTP_HOST=smtp.example.com
-SMTP_PORT=587
-SMTP_USERNAME=
-SMTP_PASSWORD=
-SMTP_FROM=books@example.com
-SMTP_STARTTLS=true
-SMTP_USE_SSL=false
-KINDLE_SEND_QUEUE_ENABLED=true
-KINDLE_SEND_QUEUE_INTERVAL_SECONDS=5
-```
-
-- Port `587` commonly uses `SMTP_STARTTLS=true`.
-- Port `465` commonly uses `SMTP_USE_SSL=true`.
-- Do not enable incompatible TLS modes together.
-- The sender must meet the mail provider's verification requirements.
-- Add the sender to the approved personal-document email list in the Kindle account.
-
-## Reverse-proxy URL
-
-For an HTTPS domain:
-
-```dotenv
-PUBLIC_APP_URL=https://books.example.com
-```
-
-The application uses this value for externally reachable links. The proxy must preserve the original host and protocol headers.
-
-## OPDS
-
-OPDS does not require a separate deployment environment variable. An administrator enables it under **Settings → OPDS** and enters the public URL that third-party readers can actually reach. Behind a reverse proxy, this is normally the same HTTPS origin as `PUBLIC_APP_URL`.
-
-The catalog uses Ermao Books accounts through HTTP Basic authentication. Do not expose catalog URLs or credentials in logs, screenshots, or public configuration. Disable the service in settings when it is no longer needed.
+For OPDS, enter the HTTPS URL that a third-party reader can actually reach under **Settings → OPDS**. OPDS uses an Ermao Books account with HTTP Basic authentication. Do not expose its URL or credentials in logs, screenshots, or public configuration.
 
 ## Apply changes
+
+In-application settings take effect immediately or through their documented background task. After changing Compose or `.env`, run:
 
 ```bash
 docker compose up -d
 docker compose logs --tail=100 web
 ```
-
-Compose recreates the service when the effective environment changes.
-
-Complete example: [`.env.production.example`](https://github.com/GMD170629/ermao-library/blob/main/.env.production.example)

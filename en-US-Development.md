@@ -6,11 +6,11 @@
 
 Use the repository-declared versions:
 
-- Node.js `20.20.2`
+- Node.js `22.23.1`
 - pnpm `9.12.2`
 - Python `3.11.15`
 
-Node is recorded in `.nvmrc`, and Python in `apps/api-python/.python-version`. Do not run the project tests with Node.js 22 or Python 3.12.
+Node is recorded in `.nvmrc` and the root `package.json`, and Python in `apps/api-python/.python-version`. Use the repository-pinned versions for development and validation.
 
 ## Get the source
 
@@ -90,8 +90,8 @@ python -m app.worker.main
 
 ## Change principles
 
-- Do not modify `node_modules/epubjs`, vendor its source, or add behavioral patches.
-- Integrate EPUB.js only through public APIs and project-owned adapters.
+- Do not modify `foliate-js`, `pdfjs-dist`, or other reader-engine sources under `node_modules`, and do not commit behavioral vendor patches.
+- Integrate reader engines only through their public interfaces and project-owned adapters.
 - Consider desktop, mobile, PWA, and both locales for user-visible features.
 - When fixing an interaction, inspect related keyboard, pointer, touch, focus, and state-recovery behavior.
 - Never commit `.env`, databases, session keys, or real library content.

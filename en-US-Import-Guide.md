@@ -8,7 +8,7 @@ This guide covers the two import methods, watched-folder configuration, every im
 
 - Original files remain in the library directories you select and expose to the application runtime.
 - The database stores works, media versions, volumes, tasks, and per-volume progress.
-- MOBI, AZW, AZW3, PRC, FB2, and TXT can produce a derived EPUB while retaining the source.
+- Supported files are imported in their original format; import does not automatically generate EPUB files.
 - Watched-folder scans are recursive.
 - A successfully imported known path is normally skipped to prevent duplicates.
 
@@ -43,7 +43,7 @@ Both methods apply the global extension and ignore settings. File import also ap
 
 The whole batch is first written to hidden temporary `.part` paths and published with atomic renames. A failed batch is cleaned up, and an existing filename is never overwritten. Browser upload only saves files into the selected directory: it does not ask for title/author metadata or create an audiobook subdirectory. Work identity and grouping still come from the destination directory, filenames, and embedded metadata.
 
-If upload fails, check the enabled extension, global ignore rules, destination permission, reverse-proxy body-size limit, and whether every selected multi-file asset is audio.
+If upload fails, check the enabled extension, global ignore rules, destination permission, reverse-proxy body-size limit, and whether every selected file uses a supported extension.
 
 ## File import
 
@@ -111,15 +111,15 @@ Open **Library Sources and Import → Preferences**.
 
 ### File stability check
 
-The worker waits until file size and modification time stop changing.
+When enabled, the worker waits until file size and modification time stop changing.
 
-- Recommended for NAS copies and downloads.
-- Range: `0.5`–`300` seconds; default `2`.
+- Disabled by default. Enable it for non-atomic NAS copies, downloads, or synchronization jobs.
+- Enabled range: `0.5`–`300` seconds; default interval `2`.
 - Use a longer interval for large archives, audiobooks, or slow shares.
 
-### Automatic EPUB conversion
+### Original-format import
 
-When enabled, MOBI, AZW, AZW3, PRC, FB2, and TXT generate a validated, separate derived EPUB volume linked by `derivedFromVolumeId`. Every source format remains directly readable. Source and derived volumes keep independent progress and bookmarks. When conversion is disabled, the source still imports and opens normally and may be converted later from its volume actions.
+EPUB, MOBI, AZW, AZW3, PRC, FB2, and TXT remain in their source format. Import does not automatically create a derived EPUB volume. If a file will not import or open, check its extension, integrity, and DRM status, then review **Import History** and **System Logs**.
 
 ### Allowed extensions
 
@@ -311,14 +311,14 @@ Edit title, author, cover, or tags from the work detail view. Re-import is unnec
 
 ### Transient failure
 
-Open the failed import task, fix the reported permission, conversion, or file-integrity problem, then select **Retry Import** or **Retry Automatic Conversion**.
+Open the failed import task, fix the reported permission, temporary network, or file-integrity problem, then select **Retry Import**.
 
 ### Wrong filename, volume, or audio grouping
 
 1. Back up the source.
 2. Open the relevant import task and select **Delete**.
-3. Choose **Delete import record only**, or **Delete converted file too** when a bad derived EPUB exists.
-4. Enable **Delete linked volume**.
+3. Choose **Delete import record only**. Enable **Delete linked volume** if the imported library entry must also be removed.
+4. Do not delete the source file unless it is backed up and no longer needed.
 5. Confirm deletion.
 6. Rename/restructure the source on the NAS.
 7. Run **Recognize This Directory** or rescan all watched folders.
@@ -328,11 +328,11 @@ Deleting a linked volume removes only that resource, its progress, and generated
 
 ### Remove a bad upload completely
 
-Choose **Delete source file too** and **Delete linked volume**, confirm the exact target, and upload a correctly named replacement. Source deletion cannot be undone. For automatically converted text formats, retaining the source, deleting the derived volume, renaming the source, and rescanning is usually safer.
+Choose **Delete source file too** and **Delete linked volume**, confirm the exact target, and upload a correctly named replacement. Source deletion cannot be undone; keep a backup first.
 
 ### History cleanup is not undo
 
-**Delete import record only** and **Clean Finished History** preserve source files, derived volumes, works, media versions, volumes, and progress. They do not undo an import.
+**Delete import record only** and **Clean Finished History** preserve source files, works, media versions, volumes, and progress. They do not undo an import.
 
 If a rescan still skips the item, check for an existing completed task or volume, duplicate content, a disabled extension, ignore-rule match, minimum-size filter, or a file that is still changing.
 

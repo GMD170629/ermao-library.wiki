@@ -9,7 +9,7 @@ Ermao Books separates application data from original reading files. A reliable b
 | Data | Default location | Purpose |
 | --- | --- | --- |
 | SQLite database | `STORAGE_ROOT/database/shuku.sqlite3` | Accounts, library records, progress, and settings |
-| Application storage | Host `STORAGE_PATH` | Database, derived files, cache, logs, and session keys |
+| Application storage | Host `STORAGE_PATH` | Database, cache, logs, session keys, and other application data |
 | Original reading files | Every library mount configured in Compose | Source ebooks, PDFs, comics, and audiobooks |
 
 ## In-application backup
@@ -68,7 +68,7 @@ curl http://127.0.0.1:3000/api/health
 
 ## Database upgrades and rollback
 
-When an existing Alembic database is behind head, the application creates a raw SQLite snapshot before running migrations. The media-version/volume change is a coordinated database, API, Web, and Mobile upgrade; mixed old and new services are not supported. To roll back, stop the new release, restore the pre-migration snapshot, and start the old release. Never connect old code to the contracted new schema.
+When an existing Alembic database is behind head, the application creates a raw SQLite snapshot before running migrations. The media-version/volume change is a coordinated database, API, Web, and worker upgrade; mixed old and new services are not supported. To roll back, stop the new release, restore the pre-migration snapshot, and start the old release. Never connect old code to the contracted new schema.
 
 ## Common post-restore issues
 

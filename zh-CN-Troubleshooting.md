@@ -31,7 +31,7 @@ docker inspect shuku-prod-web --format '{{.State.Status}} {{.State.Health.Status
 
 - 本机访问：检查 `docker compose ps` 中的端口映射
 - 局域网访问：确认防火墙允许 `WEB_PORT`
-- 域名访问：检查反向代理、证书和 `PUBLIC_APP_URL`
+- 域名访问：检查反向代理、证书以及 `Host`、`X-Forwarded-For`、`X-Forwarded-Proto` 请求头
 - 只在部分浏览器失败：清除该站点缓存并检查 PWA 是否仍指向旧地址
 
 ## 显示 502 或 API 不可用
@@ -63,19 +63,13 @@ docker compose exec web sh -lc 'id && ls -ld /libraries/books /app/storage'
 
 如果配置过的监控目录后来被卸载、改名或删除，v0.5.1 及以后版本会跳过不可用目录并继续启动。恢复挂载后重新扫描；若旧版本因此无法启动，请先升级到当前版本。
 
-## MOBI/AZW/AZW3/PRC 转换失败
+## MOBI、AZW、AZW3、PRC、FB2 或 TXT 无法导入/打开
 
-- 生产镜像应自带 `mobitool`
-- 确认 `EBOOK_CONVERSION_ENABLED=true`
-- 检查转换超时和源文件是否损坏
-- DRM 文件不受支持
-
-本地开发环境：
-
-```bash
-command -v mobitool
-mobitool --help
-```
+- 当前导入流程不会把这些文件转换为 EPUB；不要检查转换队列或转换开关
+- 确认文件后缀在“设置 → 书库来源和导入 → 偏好设置”中启用
+- 确认扩展名与真实内容一致，且文件未损坏、未加密、未受 DRM 保护
+- 在“导入记录”查看识别错误；已入库但无法打开时，再检查浏览器控制台和系统日志
+- 使用另一个已知正常的同格式文件，区分单文件问题与阅读器问题
 
 ## EPUB、PDF 或漫画打不开
 

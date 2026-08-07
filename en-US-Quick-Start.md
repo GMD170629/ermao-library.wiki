@@ -12,7 +12,7 @@ cd ermao-library
 ```
 
 - `library` stores original ebooks, PDFs, comics, and audiobooks.
-- `data/storage` stores the SQLite database, derived EPUB files, cover cache, logs, and session keys.
+- `data/storage` stores the SQLite database, cover cache, logs, session keys, and other application data.
 
 ## 2. Create `compose.yaml`
 
@@ -64,7 +64,7 @@ http://your-server-address:3000
 1. Follow the setup wizard to create the initial administrator.
 2. Select a mounted, readable library directory from the path tree as a watched folder.
 3. Put reading files in the corresponding host library directory, or upload them from **All Books**.
-4. Track parsing and conversion in the import task list.
+4. Check file recognition and import results in **Import History**.
 5. Configure metadata providers, SMTP, and a Kindle address as needed.
 
 There is no default username or password. An empty database must be initialized through the setup wizard.

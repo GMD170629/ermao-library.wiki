@@ -22,7 +22,7 @@
 - 电子书/文档、漫画和有声书的命名规范
 - 导入失败、错误分组、删除与重新导入
 
-EPUB、MOBI、AZW、AZW3、PRC、FB2、TXT、PDF、CBZ/ZIP、CBR/RAR 和支持的音频格式都可直接阅读。文本电子书也可以选择转换为独立的派生 EPUB 卷册；源卷册继续保留并拥有独立进度。
+EPUB、MOBI、AZW、AZW3、PRC、FB2、TXT、PDF、CBZ/ZIP、CBR/RAR 和支持的音频格式按原格式导入。系统不会在导入后自动生成 EPUB；可阅读格式和客户端限制见[支持格式](zh-CN-Supported-Formats)。
 
 ## 管理书库
 
