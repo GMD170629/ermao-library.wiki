@@ -57,6 +57,8 @@ docker compose exec web sh -lc 'id && ls -ld /monitor /app/storage'
 4. Review worker logs.
 5. Use the rescan action instead of repeatedly copying the same file.
 
+If a configured watched directory is later unmounted, renamed, or removed, v0.5.1 and later skip the unavailable directory and continue starting. Restore the mount and rescan. If an older release cannot start for this reason, upgrade to the current version first.
+
 ## MOBI/AZW/AZW3/PRC conversion fails
 
 - The production image should include `mobitool`.
@@ -78,6 +80,16 @@ mobitool --help
 - Review browser developer tools and server logs.
 - Compare with a known-good file to distinguish file and reader problems.
 - Make sure the reverse proxy supports streaming and range requests.
+- PDF continuous scrolling is temporarily disabled in v0.5.1; use paged mode.
+- RAR/CBR does not support encrypted archives or multi-volume RAR sets. Confirm that the archive is complete and contains at least one supported image.
+
+## OPDS cannot connect
+
+- Confirm that an administrator enabled the service under **Settings → OPDS**.
+- Confirm that the public URL is an HTTPS address reachable by the third-party reader, not a container-internal address.
+- Sign in using an Ermao Books account through HTTP Basic authentication.
+- Check that the reverse proxy forwards `/opds/*` requests to the Web service.
+- For repeated 401 responses, re-enter the account password and inspect OPDS authentication entries in system events.
 
 ## Reading/listening progress does not synchronize
 

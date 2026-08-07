@@ -4,6 +4,8 @@
 
 二毛图书（shuku-starship）是一套面向个人与家庭的自托管数字书库，用于管理 NAS、家庭服务器或本地硬盘中的电子书、PDF、漫画和有声书。数据、账户、阅读进度和设置均保存在自己的设备上。
 
+Wiki 已同步至 **v0.5.1（2026-08-07）**。近期新增 OPDS、作品合并、旁车 OPF 元数据回写、CBR/RAR 漫画导入和新版阅读器设置，详情见[版本更新](zh-CN-Release-Notes)。
+
 ## 简体中文
 
 ### 使用与部署
@@ -16,6 +18,7 @@
 - [支持格式](zh-CN-Supported-Formats)：电子书、PDF、漫画和有声书格式
 - [备份与恢复](zh-CN-Backup-and-Recovery)：数据范围、备份策略和恢复注意事项
 - [故障排查](zh-CN-Troubleshooting)：启动、权限、导入、转换和访问问题
+- [版本更新](zh-CN-Release-Notes)：Wiki 同步范围与近期版本变化
 
 ### 项目开发
 
@@ -34,6 +37,7 @@
 - [Supported Formats](en-US-Supported-Formats)
 - [Backup and Recovery](en-US-Backup-and-Recovery)
 - [Troubleshooting](en-US-Troubleshooting)
+- [Release Notes](en-US-Release-Notes)
 
 ### Development
 

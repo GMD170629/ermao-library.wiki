@@ -6,8 +6,9 @@
 | --- | --- | --- |
 | 电子书 | EPUB、MOBI、AZW、AZW3、PRC、FB2、TXT | 直接导入和在线阅读 |
 | 电子书文档 | PDF | 作为电子书媒介直接导入和在线阅读 |
-| 漫画 | CBZ、ZIP 图片包 | 按图片页读取 |
-| 有声书 | M4B、M4A、MP3 | 读取音频与章节/轨道信息 |
+| 漫画 | CBZ、ZIP、CBR、RAR 图片归档 | 按图片页读取 |
+| 有声书（常用） | M4B、M4A、M4R、MP3、MP2、AAC、FLAC、WAV、RF64、W64、OGG、OGA、OPUS、WEBA | 保持原编码并读取章节/轨道信息 |
+| 有声书（兼容导入） | AC3、E-AC-3、AIFF、AMR、APE、CAF、DTS、DSD、MKA、WMA、WavPack 等 | ffprobe 能识别时可导入；能否播放取决于浏览器 |
 
 ## DRM
 
@@ -42,7 +43,7 @@ EBOOK_CONVERSION_TIMEOUT_SECONDS=600
 
 ## 漫画文件建议
 
-- ZIP/CBZ 内使用 PNG、JPEG 或 WebP 等浏览器可读取图片
+- ZIP/CBZ 或 RAR/CBR 内使用 PNG、JPEG 或 WebP 等浏览器可读取图片
 - 文件名使用统一的零填充编号，例如 `001.jpg`、`002.jpg`
 - 避免多层无关目录、系统隐藏文件和损坏图片
 - 超大图片或压缩包会增加解压和首次加载时间
@@ -53,6 +54,8 @@ EBOOK_CONVERSION_TIMEOUT_SECONDS=600
 - M4B 的内嵌章节体验通常更完整
 - 统一标题、作者、专辑和轨道编号有利于识别
 - 浏览器实际可播放的编码仍取决于客户端平台
+- 服务器不会转码有声书；导入成功不代表每台设备都能解码
+- 通用视频容器和 DRM 音频容器不会作为有声书导入
 
 ## 文件识别失败
 

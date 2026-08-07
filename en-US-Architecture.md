@@ -28,7 +28,7 @@ flowchart LR
 ### FastAPI API
 
 - Python, FastAPI, and SQLAlchemy
-- Accounts, library data, settings, backups, health, and media APIs
+- Accounts, library data, settings, backups, health, OPDS, and media APIs
 - Initializes and upgrades the SQLite schema at startup
 - Listens on `127.0.0.1:8000` inside the unified container
 
@@ -39,6 +39,7 @@ flowchart LR
 - Extracts metadata, covers, chapters, audio data, and comic pages
 - Uses libmobi, EbookLib, lxml, Mutagen, and related components
 - Optionally converts supported text ebooks into separate derived EPUB volumes
+- Processes metadata lookup, sidecar OPF/cover writeback, and recoverable queues asynchronously
 
 ### SQLite
 
@@ -66,6 +67,8 @@ The library aggregate is `LibraryWork → LibraryMediaVersion → LibraryVolume 
 - PDF: PDF.js
 - Comics: project-owned comic reader adapter
 - Audiobooks: HTML5 Audio and application playback state
+
+Reader preferences are managed through the volume reader. EPUB supports paged or scrolled flow, comics support paged or vertical continuous flow, and PDF is fixed to paged mode in v0.5.1.
 
 EPUB.js is treated as an immutable third-party dependency. Reader behavior is implemented through its public APIs in project-owned controller, presentation, and input code.
 

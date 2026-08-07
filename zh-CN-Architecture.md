@@ -28,7 +28,7 @@ flowchart LR
 ### FastAPI API
 
 - Python、FastAPI 和 SQLAlchemy
-- 负责账户、书库数据、设置、备份、健康检查和媒体相关接口
+- 负责账户、书库数据、设置、备份、健康检查、OPDS 和媒体相关接口
 - 启动时初始化或升级 SQLite schema
 - 在统一容器内监听 `127.0.0.1:8000`
 
@@ -39,6 +39,7 @@ flowchart LR
 - 解析元数据、封面、章节、音频信息和漫画页面
 - 使用 libmobi、EbookLib、lxml 和 Mutagen 等组件
 - 可选地将支持的文本电子书转换为独立的派生 EPUB 卷册
+- 异步处理元数据查询、旁车 OPF/封面回写和可恢复队列
 
 ### SQLite
 
@@ -66,6 +67,8 @@ STORAGE_ROOT/database/shuku.sqlite3
 - PDF：PDF.js
 - 漫画：项目自研的漫画阅读适配器
 - 有声书：HTML5 Audio 与项目播放器状态管理
+
+阅读偏好以卷册阅读器为入口统一管理。EPUB 支持分页或滚动；漫画支持分页或垂直连续阅读；PDF 在 v0.5.1 固定使用分页模式。
 
 EPUB.js 被视为不可修改的第三方依赖；阅读器行为由项目自己的控制器、输入处理和展示层通过其公共 API 实现。
 

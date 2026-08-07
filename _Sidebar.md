@@ -12,6 +12,7 @@
 - [支持格式](zh-CN-Supported-Formats)
 - [备份与恢复](zh-CN-Backup-and-Recovery)
 - [故障排查](zh-CN-Troubleshooting)
+- [版本更新](zh-CN-Release-Notes)
 - [系统架构](zh-CN-Architecture)
 - [开发指南](zh-CN-Development)
 
@@ -25,6 +26,7 @@
 - [Supported Formats](en-US-Supported-Formats)
 - [Backup and Recovery](en-US-Backup-and-Recovery)
 - [Troubleshooting](en-US-Troubleshooting)
+- [Release Notes](en-US-Release-Notes)
 - [Architecture](en-US-Architecture)
 - [Development](en-US-Development)
 

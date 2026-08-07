@@ -80,6 +80,12 @@ PUBLIC_APP_URL=https://books.example.com
 
 The application uses this value for externally reachable links. The proxy must preserve the original host and protocol headers.
 
+## OPDS
+
+OPDS does not require a separate deployment environment variable. An administrator enables it under **Settings → OPDS** and enters the public URL that third-party readers can actually reach. Behind a reverse proxy, this is normally the same HTTPS origin as `PUBLIC_APP_URL`.
+
+The catalog uses Ermao Books accounts through HTTP Basic authentication. Do not expose catalog URLs or credentials in logs, screenshots, or public configuration. Disable the service in settings when it is no longer needed.
+
 ## Apply changes
 
 ```bash

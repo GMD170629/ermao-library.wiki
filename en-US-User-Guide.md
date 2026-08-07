@@ -22,7 +22,7 @@ Reading files can be uploaded from a browser or imported automatically from watc
 - naming conventions for ebooks/documents, comics, and audiobooks;
 - failures, incorrect grouping, deletion, and re-import.
 
-EPUB, MOBI, AZW, AZW3, PRC, FB2, TXT, PDF, CBZ/ZIP, and supported audio formats are directly readable. A text ebook may also be converted into a separate derived EPUB volume; the source volume remains available with independent progress.
+EPUB, MOBI, AZW, AZW3, PRC, FB2, TXT, PDF, CBZ/ZIP, CBR/RAR, and supported audio formats are directly readable. A text ebook may also be converted into a separate derived EPUB volume; the source volume remains available with independent progress.
 
 ## Organize the library
 
@@ -32,6 +32,7 @@ EPUB, MOBI, AZW, AZW3, PRC, FB2, TXT, PDF, CBZ/ZIP, and supported audio formats 
 - Edit titles, authors, covers, tags, series, and volume information.
 - Enrich metadata through Smart Organization.
 - Review duplicate files, cross-media works, and consecutive or repeated-number volumes.
+- In **All Books**, select at least two works, preview their volumes and metadata, and merge them into one new work. Volumes, progress, shelf relationships, and unresolved organization jobs are preserved.
 
 Metadata integrations can include supported Douban, Bangumi, and AI providers. Availability and terms are controlled by those external services.
 
@@ -44,8 +45,21 @@ The work detail page has fixed Ebook, Comic, and Audiobook media tabs, with at m
 - progress positioning;
 - font, theme, and display settings;
 - format-appropriate EPUB, PDF, or comic modes.
+- in-reader EPUB typography, weight, spacing, paragraphs, margins, width, spread, and paged/scrolled controls; comic single/double-page, direction, fit, width, gap, and continuous-reading controls.
 
 Progress and bookmarks are stored independently for every volume and synchronized across devices using the same server. Library cards show the continue-volume title and that volume's progress, not a work-wide percentage. A work is complete only when every visible, authorized volume is at 100%; adding a volume recalculates completion immediately. Browser privacy restrictions, offline state, or account changes can delay synchronization.
+
+PDF currently uses paged reading; continuous scrolling is temporarily disabled in v0.5.1. Reader preferences are adjusted directly in the reader controls, and the separate **This Device** settings page has been removed.
+
+## Access through OPDS
+
+An administrator can enable the OPDS 1.2 service under **Settings → OPDS** and confirm the public URL. Copy the generated catalog URL into a compatible OPDS reader, then sign in with an Ermao Books account using HTTP Basic authentication. Disabling the service immediately stops all OPDS access.
+
+OPDS exposes works and volumes and supports file acquisition, but format, cover, progress, and authentication behavior varies by third-party client. Ermao Books cross-device progress synchronization remains a Web/PWA reader capability.
+
+## Metadata sidecars
+
+Under **Settings → Smart Organization**, configure local metadata-source priority and optionally write later metadata changes asynchronously to sidecar OPF files and separate covers. Source EPUB, PDF, comic, and audio files are not modified. Disabling the feature stops new tasks; already queued tasks continue.
 
 ## Listen to audiobooks
 

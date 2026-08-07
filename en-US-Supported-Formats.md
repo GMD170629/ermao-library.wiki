@@ -6,8 +6,9 @@
 | --- | --- | --- |
 | Ebooks | EPUB, MOBI, AZW, AZW3, PRC, FB2, TXT | Imported and read directly |
 | Ebook documents | PDF | Imported and read directly as e-book media |
-| Comics | CBZ, ZIP image archives | Read as ordered image pages |
-| Audiobooks | M4B, M4A, MP3 | Audio and chapter/track metadata are imported |
+| Comics | CBZ, ZIP, CBR, RAR image archives | Read as ordered image pages |
+| Audiobooks (common) | M4B, M4A, M4R, MP3, MP2, AAC, FLAC, WAV, RF64, W64, OGG, OGA, OPUS, WEBA | Original encoding is retained; chapter/track metadata is imported |
+| Audiobooks (compatible import) | AC3, E-AC-3, AIFF, AMR, APE, CAF, DTS, DSD, MKA, WMA, WavPack, and others | Importable when recognized by ffprobe; playback depends on the browser |
 
 ## DRM
 
@@ -42,7 +43,7 @@ The production image contains the required libmobi tools. Install them separatel
 
 ## Comic recommendations
 
-- Use browser-readable PNG, JPEG, or WebP images inside ZIP/CBZ.
+- Use browser-readable PNG, JPEG, or WebP images inside ZIP/CBZ or RAR/CBR.
 - Use consistently zero-padded names such as `001.jpg`, `002.jpg`.
 - Avoid unnecessary nested directories, system files, and damaged images.
 - Very large images or archives increase extraction and initial load time.
@@ -53,6 +54,8 @@ The production image contains the required libmobi tools. Install them separatel
 - Embedded M4B chapters generally provide the best chapter experience.
 - Consistent title, author, album, and track numbers improve identification.
 - Actual codec playback depends on the client browser and operating system.
+- The server does not transcode audiobooks; successful import does not guarantee decoding on every device.
+- General video containers and DRM audio containers are not imported as audiobooks.
 
 ## Recognition failures
 

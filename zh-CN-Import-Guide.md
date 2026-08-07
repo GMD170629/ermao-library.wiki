@@ -221,8 +221,8 @@ volumes:
 分组如下：
 
 - 电子书：EPUB、MOBI、AZW、AZW3、PRC、FB2、TXT
-- 文档与漫画：PDF、CBZ、ZIP
-- 有声书：M4B、M4A、MP3
+- 文档与漫画：PDF、CBZ、ZIP、CBR、RAR
+- 有声书：M4B、M4A、M4R、MP3、MP2、AAC、FLAC、WAV、RF64、W64、OGG、OGA、OPUS、WEBA，以及 ffprobe 可识别的其他兼容音频格式
 
 关闭后缀不会删除已经导入的作品或磁盘文件。
 
@@ -256,7 +256,7 @@ volumes:
 - **忽略隐藏文件**：默认开启
 - **最小文件大小**：过滤封面缩略图、占位文件或下载残片
 
-系统还会默认忽略封面、缩略图、临时文件、说明文件和普通图片；漫画必须打包为 CBZ/ZIP，不能把散图目录直接当作漫画导入。
+系统还会默认忽略封面、缩略图、临时文件、说明文件和普通图片；漫画必须打包为 CBZ/ZIP 或 CBR/RAR，不能把散图目录直接当作漫画导入。
 
 ---
 
@@ -344,7 +344,7 @@ MOBI、AZW、AZW3、PRC 使用 libmobi；FB2、TXT 使用内置转换器。转�
 
 ## 第二类：漫画
 
-支持 CBZ 和包含图片的 ZIP。推荐“一卷一个压缩包”。
+支持 CBZ/ZIP 和 CBR/RAR 图片归档。推荐“一卷一个压缩包”。不支持加密归档和分卷 RAR。
 
 ### 推荐目录
 
@@ -385,7 +385,7 @@ MOBI、AZW、AZW3、PRC 使用 libmobi；FB2、TXT 使用内置转换器。转�
 - `ComicInfo.xml` 可提供系列名、卷号、作者、出版社、简介、标签和封面页
 - 没有 `ComicInfo.xml` 时，系统从目录和文件名识别作品与卷号
 - 封面优先使用 `ComicInfo.xml` 指定页，其次查找包含 `cover`、`folder`、`front` 或“封面”的文件，最后使用第一页
-- 普通散图目录不会直接作为漫画导入，应先打包为 CBZ/ZIP
+- 普通散图目录不会直接作为漫画导入，应先打包为 CBZ/ZIP 或 CBR/RAR
 
 ### 避免
 
@@ -409,7 +409,9 @@ MOBI、AZW、AZW3、PRC 使用 libmobi；FB2、TXT 使用内置转换器。转�
 
 ## 第三类：有声书
 
-支持 M4B、M4A 和 MP3。有声书可以是单文件，也可以由多个音轨组成。
+常用格式包括 M4B、M4A、M4R、MP3、MP2、AAC、FLAC、WAV、RF64、W64、OGG、OGA、OPUS 和 WEBA；另可兼容导入 ffprobe 能识别的 AC3、E-AC-3、AIFF、AMR、APE、CAF、DTS、DSD、MKA、WMA、WavPack 等音频。有声书可以是单文件，也可以由多个音轨组成。
+
+服务器保持原编码，不进行音频转码。浏览器会检查当前容器和编码是否可播放，因此兼容导入格式可能只能在部分设备播放；通用视频容器和 DRM 音频容器不会作为有声书导入。
 
 ### 单文件有声书
 

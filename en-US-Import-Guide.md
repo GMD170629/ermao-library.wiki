@@ -123,8 +123,8 @@ When enabled, MOBI, AZW, AZW3, PRC, FB2, and TXT generate a validated, separate 
 ### Allowed extensions
 
 - Ebooks: EPUB, MOBI, AZW, AZW3, PRC, FB2, TXT
-- Documents and comics: PDF, CBZ, ZIP
-- Audiobooks: M4B, M4A, MP3
+- Documents and comics: PDF, CBZ, ZIP, CBR, RAR
+- Audiobooks: M4B, M4A, M4R, MP3, MP2, AAC, FLAC, WAV, RF64, W64, OGG, OGA, OPUS, WEBA, plus other compatible audio formats recognized by ffprobe
 
 Disabling an extension affects uploads, watched scans, manual directory recognition, and background imports. It does not delete existing library items.
 
@@ -145,7 +145,7 @@ Patterns match filenames or normalized paths and are combined with folder-specif
 
 ### Folder-specific scan rules
 
-Each watched folder can add local ignore patterns, hidden-file behavior, and a minimum size. Built-in scanning also ignores covers, thumbnails, temporary files, documentation files, and ordinary loose images. Comics must be packaged as CBZ/ZIP.
+Each watched folder can add local ignore patterns, hidden-file behavior, and a minimum size. Built-in scanning also ignores covers, thumbnails, temporary files, documentation files, and ordinary loose images. Comics must be packaged as CBZ/ZIP or CBR/RAR.
 
 ## General naming
 
@@ -188,7 +188,7 @@ EPUB OPF and PDF metadata are read, but filenames and directories remain importa
 
 ## Comics
 
-Use one CBZ/ZIP per volume:
+Use one CBZ/ZIP or CBR/RAR per volume. Encrypted archives and multi-volume RAR sets are not supported:
 
 ```text
 [Comic Title][Author][Vol.01-Vol.20]/
@@ -209,6 +209,10 @@ Comic Title Vol.01.cbz
 Pages use natural filename order; zero-padding is still recommended. `ComicInfo.xml` can provide series, volume, creator, publisher, summary, tags, and cover selection. Otherwise, the directory and archive name identify the work and volume. Loose image directories are not imported as comics.
 
 ## Audiobooks
+
+Common formats include M4B, M4A, M4R, MP3, MP2, AAC, FLAC, WAV, RF64, W64, OGG, OGA, OPUS, and WEBA. Compatible ffprobe-recognized formats include AC3, E-AC-3, AIFF, AMR, APE, CAF, DTS, DSD, MKA, WMA, WavPack, and others.
+
+The server preserves the original audio encoding and does not transcode. The player checks whether the current browser can decode the container and codec, so compatible-import formats may play only on some devices. General video containers and DRM audio containers are not imported as audiobooks.
 
 Single file:
 
