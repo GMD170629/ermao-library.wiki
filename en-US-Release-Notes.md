@@ -2,7 +2,7 @@
 
 [Home](Home) · [简体中文](zh-CN-Release-Notes)
 
-Documentation tracks the v1.0.0 candidate (2026-09-13). GitHub Releases determines publication status.
+Documentation is synchronized with v1.0.0 (2026-09-13). [Stable release and APK downloads](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.0).
 
 ## v1.0.0
 
@@ -16,11 +16,11 @@ Ermao Library v1.0.0 improves native reading, library imports, progress synchron
 
 ### Installation and limitations
 
-The stable Android package is `com.ermao.library`, version `1.0.0` (versionCode `1`). The independent beta channel uses `com.ermao.library.beta` and requires a separate sign-in. Once published, obtain the APK from this Release's assets and verify it against the matching SHA-256 file.
+The stable Android package is `com.ermao.library`, version `1.0.0` (versionCode `1`). The independent beta channel uses `com.ermao.library.beta` and requires a separate sign-in. Obtain the APK from this Release's assets and verify it against the matching SHA-256 file.
 
 The v1.0 acceptance scope covers fresh installations, without a promise of direct upgrades from 0.x databases or clients. Back up old data and use a separate application data directory. Deploy the matching backend before the new clients, especially the volume source-file deletion endpoint. OPDS provides browsing, search, and original downloads without third-party progress synchronization. Audiobooks are not transcoded; decoding depends on the client. Synchronizing the iOS version does not mean an IPA is included in this delivery.
 
-See the [release evidence](https://github.com/GMD170629/ermao-library/blob/develop/docs/releases/1.0/release-evidence.md) for candidate build, signing, and runtime acceptance status. Applicable gates must pass before publication; these notes do not claim acceptance has passed.
+On September 13, 2026, the project owner confirmed acceptance was complete and approved the stable release. Earlier incomplete candidate acceptance records are obsolete and have been removed from the current documentation.
 
 ## v0.5.1
 

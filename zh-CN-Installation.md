@@ -4,7 +4,7 @@
 
 ## Android v1.0.0 安装
 
-正式包名为 `com.ermao.library`，版本 1.0.0（versionCode 1），最低 Android 8.0 / API 26。发布后从 [GitHub Releases](https://github.com/GMD170629/ermao-library/releases) 下载正式 APK 与同名 .sha256 文件并校验，再允许下载工具安装该 APK。连接同版本服务端并登录。
+正式包名为 `com.ermao.library`，版本 1.0.0（versionCode 1），最低 Android 8.0 / API 26。从 [GitHub Releases](https://github.com/GMD170629/ermao-library/releases) 下载正式 APK 与同名 .sha256 文件并校验，再允许下载工具安装该 APK。连接同版本服务端并登录。
 
 Beta 使用 `com.ermao.library.beta`，与正式版可共存，需独立登录。已有同包名开发版可能因签名不同无法覆盖安装；不要通过清数据或卸载绕过，先确认备份与所需保留数据。iOS 版本同步不代表此次交付 IPA。
 

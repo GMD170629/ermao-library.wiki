@@ -2,4 +2,4 @@
 
 文档同时提供简体中文与 English。Documentation is available in Simplified Chinese and English.
 
-Wiki 文档同步至 v1.0.0 发布候选（2026-09-13）。Documentation tracks the v1.0.0 candidate (2026-09-13).
+Wiki 文档同步至 v1.0.0 正式版（2026-09-13）。Documentation tracks the v1.0.0 release (2026-09-13).

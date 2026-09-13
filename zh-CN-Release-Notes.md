@@ -2,7 +2,7 @@
 
 [首页](Home) · [English](en-US-Release-Notes)
 
-文档同步至 v1.0.0 发布候选（2026-09-13），公开发布状态以 GitHub Releases 为准。
+文档已同步至 v1.0.0（2026-09-13）。[正式发布与 APK 下载](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.0)。
 
 ## v1.0.0
 
@@ -16,11 +16,11 @@
 
 ### 安装与边界
 
-Android 正式包名为 `com.ermao.library`，版本为 `1.0.0`（versionCode `1`）；独立测试渠道使用 `com.ermao.library.beta`，两者需分别登录。发布后请从本版本 Release 附件获取 APK，并核对同名 SHA-256 校验文件。
+Android 正式包名为 `com.ermao.library`，版本为 `1.0.0`（versionCode `1`）；独立测试渠道使用 `com.ermao.library.beta`，两者需分别登录。请从本版本 Release 附件获取 APK，并核对同名 SHA-256 校验文件。
 
 v1.0 的验收范围为全新安装，不承诺从 0.x 数据库或客户端直接升级；请保留旧数据备份并使用独立应用数据目录。新版客户端发布前，应先部署匹配的后端，特别是卷册源文件删除接口。OPDS 提供目录、搜索与原文件下载，不提供第三方阅读进度同步；有声书不转码，实际解码能力取决于客户端。iOS 版本号同步不代表本次提供 IPA。
 
-发布候选的构建、签名和实际验收状态见[发布证据](https://github.com/GMD170629/ermao-library/blob/develop/docs/releases/1.0/release-evidence.md)。正式发布前须完成适用门禁；本文不作为验收通过声明。
+2026-09-13，项目负责人确认已完成验收并批准正式发布。此前未完成的候选验收台账已过时并从当前文档中移除。
 
 ## v0.5.1
 

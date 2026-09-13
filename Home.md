@@ -4,9 +4,9 @@
 
 二毛图书（shuku-starship）是一套面向个人与家庭的自托管数字书库，用于管理 NAS、家庭服务器或本地硬盘中的电子书、PDF、漫画和有声书。数据、账户、阅读进度和设置均保存在自己的设备上。
 
-Wiki 已同步至 **v1.0.0 发布候选（2026-09-13）**，涵盖原生阅读、图书与资源组织、进度同步、下载与 Kindle 管理。公开发布状态及 APK 附件以 [GitHub Releases](https://github.com/GMD170629/ermao-library/releases) 为准，详情见[版本更新](zh-CN-Release-Notes)。
+Wiki 已同步至 **v1.0.0 正式版（2026-09-13）**，涵盖原生阅读、图书与资源组织、进度同步、下载与 Kindle 管理。前往 [v1.0.0 正式发布](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.0) 下载 Android APK，详情见[版本更新](zh-CN-Release-Notes)。
 
-Documentation now tracks the **v1.0.0 candidate (2026-09-13)**. See [Release Notes](en-US-Release-Notes) for changes and GitHub Releases for publication status.
+Documentation now tracks the **v1.0.0 release (2026-09-13)**. See [Release Notes](en-US-Release-Notes) for changes and GitHub Releases for publication status.
 
 ## 简体中文
 
@@ -53,4 +53,4 @@ Documentation now tracks the **v1.0.0 candidate (2026-09-13)**. See [Release Not
 - QQ 交流群：`154560969`
 - 本项目采用 [MIT License](https://github.com/GMD170629/ermao-library/blob/develop/LICENSE)。
 
-> 本次文档对应 develop 的 v1.0.0 发布候选；不代表发布门禁已经通过。正式版本行为以对应标签的 README、配置和发布附件为准。
+> 本次文档对应 v1.0.0 正式版本，项目负责人已完成验收并批准发布。正式版本行为以对应标签的 README、配置和发布附件为准。
