@@ -2,7 +2,14 @@
 
 [Home](Home) · [简体中文](zh-CN-Release-Notes)
 
-Documentation is synchronized with v1.0.0 (2026-09-13). [Stable release and APK downloads](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.0).
+Documentation is synchronized with v1.0.1 (2026-09-13). [Stable release and APK / FPK downloads](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.1).
+
+## v1.0.1
+
+- Fix the release pipeline that failed to produce the v1.0.0 fnOS package. Android APK, fnOS FPK, and the amd64/arm64 Docker image now share one stable release workflow.
+- Verify APK and FPK completeness and SHA-256 checksums before publication. Incomplete uploads cannot publish the Release or promote stable image tags.
+- Fix backend cover dependency wiring and batch creation of import tasks while preserving empty values for missing covers and the separate book identification step.
+- Update Android to 1.0.1 with the existing stable signing identity, allowing a data-preserving upgrade from v1.0.0. The iOS source version is synchronized; this release does not include an IPA.
 
 ## v1.0.0
 

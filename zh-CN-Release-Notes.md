@@ -2,7 +2,14 @@
 
 [首页](Home) · [English](en-US-Release-Notes)
 
-文档已同步至 v1.0.0（2026-09-13）。[正式发布与 APK 下载](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.0)。
+文档已同步至 v1.0.1（2026-09-13）。[正式发布与 APK / FPK 下载](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.1)。
+
+## v1.0.1
+
+- 修复 v1.0.0 发布流程未能生成 fnOS 安装包的问题，统一交付 Android APK、fnOS FPK 和支持 amd64/arm64 的 Docker 镜像。
+- 正式发布会核验 APK 与 FPK 的完整性和 SHA-256；附件上传不完整时不会公开 Release，也不会切换稳定镜像标签。
+- 修复后端封面能力的依赖接线和导入任务批量写入，保留缺失封面时的空值行为及独立图书识别流程。
+- Android 正式版升级到 1.0.1，沿用原正式签名，支持从 v1.0.0 保留数据覆盖升级。iOS 同步源码版本，本次不提供 IPA。
 
 ## v1.0.0
 
