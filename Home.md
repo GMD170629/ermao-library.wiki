@@ -4,7 +4,9 @@
 
 二毛图书（shuku-starship）是一套面向个人与家庭的自托管数字书库，用于管理 NAS、家庭服务器或本地硬盘中的电子书、PDF、漫画和有声书。数据、账户、阅读进度和设置均保存在自己的设备上。
 
-Wiki 已同步至 **v0.5.1（2026-08-07）**。近期新增 OPDS、作品合并、旁车 OPF 元数据回写、CBR/RAR 漫画导入和新版阅读器设置，详情见[版本更新](zh-CN-Release-Notes)。
+Wiki 已同步至 **v1.0.0 发布候选（2026-09-13）**，涵盖原生阅读、图书与资源组织、进度同步、下载与 Kindle 管理。公开发布状态及 APK 附件以 [GitHub Releases](https://github.com/GMD170629/ermao-library/releases) 为准，详情见[版本更新](zh-CN-Release-Notes)。
+
+Documentation now tracks the **v1.0.0 candidate (2026-09-13)**. See [Release Notes](en-US-Release-Notes) for changes and GitHub Releases for publication status.
 
 ## 简体中文
 
@@ -46,9 +48,9 @@ Wiki 已同步至 **v0.5.1（2026-08-07）**。近期新增 OPDS、作品合并�
 
 ## 项目信息 / Project information
 
-- 当前应用版本以系统“设置 → 关于”和仓库根目录 [`package.json`](https://github.com/GMD170629/ermao-library/blob/main/package.json) 为准。
+- 当前应用版本以系统“设置 → 关于”和仓库根目录 [`package.json`](https://github.com/GMD170629/ermao-library/blob/develop/package.json) 为准。
 - 问题反馈请使用 [GitHub Issues](https://github.com/GMD170629/ermao-library/issues)。
 - QQ 交流群：`154560969`
-- 本项目采用 [MIT License](https://github.com/GMD170629/ermao-library/blob/main/LICENSE)。
+- 本项目采用 [MIT License](https://github.com/GMD170629/ermao-library/blob/develop/LICENSE)。
 
-> Wiki 面向当前 `main` 分支维护。发布版本的行为如与 Wiki 不同，请以对应版本的 README、配置示例和应用内说明为准。
+> 本次文档对应 develop 的 v1.0.0 发布候选；不代表发布门禁已经通过。正式版本行为以对应标签的 README、配置和发布附件为准。

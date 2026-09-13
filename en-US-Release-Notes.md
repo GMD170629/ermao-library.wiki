@@ -1,10 +1,26 @@
 # Release Notes
 
-[Home](Home) · [简体中文](zh-CN-Release-Notes) · [GitHub Releases](https://github.com/GMD170629/ermao-library/releases)
+[Home](Home) · [简体中文](zh-CN-Release-Notes)
 
-This page records the synchronization boundary between the Wiki and the project. The Wiki now reflects commits and releases after 2026-08-01 18:47 through **v0.5.1 (2026-08-07)**.
+Documentation tracks the v1.0.0 candidate (2026-09-13). GitHub Releases determines publication status.
 
-> The entries below are historical summaries from each release, not current feature documentation. Use the topic pages in this Wiki and the current application UI for present behavior, configuration, and navigation.
+## v1.0.0
+
+Ermao Library v1.0.0 improves native reading, library imports, progress synchronization, and everyday management. The web app, server, Android app, iOS app, and shared reader packages use version 1.0.0.
+
+- **Reading and listening**: native clients provide ebook, PDF, comic, and audiobook entry points. Improvements cover TXT chapter and font-size position restoration, comic reading-direction changes, audio rotation, and chapter transitions. Readers retain originals without persisting converted EPUBs or unpacked copies.
+- **Cross-device progress**: first-party clients share position-saving and synchronization semantics, with improved resume information on home, detail, and player views. Active readers offer an explicit jump when a newer remote position is found. Completion status is stored separately from reading position.
+- **Libraries and metadata**: real directories determine books and readable resources, with flat and volume organization modes. Staged imports and metadata identification improve book titles, authors, volume titles, and missing-cover handling.
+- **Downloads and Kindle**: mobile download and Kindle lists share consistent management feedback. Book-level sending lets users select eligible resources, with EPUB/PDF attachment validation and a 50 MB limit before sending.
+- **Everyday management**: deleting a book or volume requires one confirmation without typing its name. User management, OPDS settings, avatars, logs, and bilingual operation feedback are improved.
+
+### Installation and limitations
+
+The stable Android package is `com.ermao.library`, version `1.0.0` (versionCode `1`). The independent beta channel uses `com.ermao.library.beta` and requires a separate sign-in. Once published, obtain the APK from this Release's assets and verify it against the matching SHA-256 file.
+
+The v1.0 acceptance scope covers fresh installations, without a promise of direct upgrades from 0.x databases or clients. Back up old data and use a separate application data directory. Deploy the matching backend before the new clients, especially the volume source-file deletion endpoint. OPDS provides browsing, search, and original downloads without third-party progress synchronization. Audiobooks are not transcoded; decoding depends on the client. Synchronizing the iOS version does not mean an IPA is included in this delivery.
+
+See the [release evidence](https://github.com/GMD170629/ermao-library/blob/develop/docs/releases/1.0/release-evidence.md) for candidate build, signing, and runtime acceptance status. Applicable gates must pass before publication; these notes do not claim acceptance has passed.
 
 ## v0.5.1
 

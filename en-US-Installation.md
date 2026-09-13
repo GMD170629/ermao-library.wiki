@@ -2,6 +2,14 @@
 
 [Home](Home) · [简体中文](zh-CN-Installation) · [Quick Start](en-US-Quick-Start)
 
+## Android v1.0.0 installation
+
+The stable package is `com.ermao.library`, version 1.0.0 (versionCode 1), requiring Android 8.0 / API 26 or later. Once published, download the APK and matching .sha256 file from [GitHub Releases](https://github.com/GMD170629/ermao-library/releases), verify the checksum, allow installation from your download app, then connect to the matching server and sign in.
+
+Beta uses `com.ermao.library.beta`, can coexist with stable, and requires a separate sign-in. A development build with the stable package name may have an incompatible signature. Preserve its data and establish a backup plan before uninstalling. The synchronized iOS version does not imply an IPA delivery.
+
+The 1.0 acceptance scope uses fresh application data and does not promise direct 0.x upgrades. Retain old storage and initialize a separate data directory. Deploy the matching backend before new clients, including the updated volume source-file deletion endpoint.
+
 ## Requirements
 
 - Docker Engine and Docker Compose v2

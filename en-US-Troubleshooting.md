@@ -59,7 +59,7 @@ Replace `/libraries/books` with the configured container path. Do not test a hos
 4. Review worker logs.
 5. Use the rescan action instead of repeatedly copying the same file.
 
-If a configured watched directory is later unmounted, renamed, or removed, v0.5.1 and later skip the unavailable directory and continue starting. Restore the mount and rescan. If an older release cannot start for this reason, upgrade to the current version first.
+If a library directory is unmounted, renamed, or removed, restore the original mount and permissions before rescanning through the existing import interface. Do not use v1.0.0 with an old database as a repair attempt; this acceptance scope uses fresh application data.
 
 ## MOBI, AZW, AZW3, PRC, FB2, or TXT will not import/open
 
@@ -76,7 +76,7 @@ If a configured watched directory is later unmounted, renamed, or removed, v0.5.
 - Review browser developer tools and server logs.
 - Compare with a known-good file to distinguish file and reader problems.
 - Make sure the reverse proxy supports streaming and range requests.
-- PDF continuous scrolling is temporarily disabled in v0.5.1; use paged mode.
+- Available PDF modes depend on the current client controls. Check that the file is complete and inspect the actual error message.
 - RAR/CBR does not support encrypted archives or multi-volume RAR sets. Confirm that the archive is complete and contains at least one supported image.
 
 ## OPDS cannot connect

@@ -4,6 +4,8 @@
 
 Docker Compose is the recommended deployment method. The production image supports both `linux/amd64` and `linux/arm64`.
 
+See [Installation](en-US-Installation) for v1.0.0 candidate APKs, fresh setup, and existing-data limitations.
+
 ## 1. Prepare directories
 
 ```bash

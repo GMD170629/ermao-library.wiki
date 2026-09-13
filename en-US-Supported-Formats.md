@@ -8,19 +8,15 @@
 | Ebook documents | PDF | Imported and read directly as e-book media |
 | Comics | CBZ, ZIP, CBR, RAR image archives | Read as ordered image pages |
 | Audiobooks (common) | M4B, M4A, M4R, MP3, MP2, AAC, FLAC, WAV, RF64, W64, OGG, OGA, OPUS, WEBA | Original encoding is retained; chapter/track metadata is imported |
-| Audiobooks (compatible import) | AC3, E-AC-3, AIFF, AMR, APE, CAF, DTS, DSD, MKA, WMA, WavPack, and others | Importable when recognized by ffprobe; playback depends on the browser |
+| Audiobooks (compatible import) | AC3, E-AC-3, AIFF, AMR, APE, CAF, DTS, DSD, MKA, WMA, WavPack, and others | Importable when recognized by ffprobe; playback depends on the client |
 
 ## DRM
 
 DRM-protected Kindle and other protected files are not supported. The project does not remove or bypass DRM.
 
-## Media versions and volumes
+## Books and resources
 
-- A work has at most one e-book, one comic, and one audiobook media version.
-- Each independent file is a volume; split-track audiobook directories form volumes as described in the import guide.
-- Volume numbers are optional and repeatable labels. Explicit library order controls display and continue reading.
-- Format, publisher, language, ISBN, narrator, cover, and reading progress belong to a volume.
-- EPUB, PDF, and other format volumes may coexist in one e-book media version without sharing progress.
+Directory structure determines books and their readable resources. Progress is independent per resource; there is no media-version layer. See the [Import Guide](en-US-Import-Guide) for flat and volume organization.
 
 ## No format conversion
 

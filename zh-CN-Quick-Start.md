@@ -4,6 +4,8 @@
 
 推荐使用 Docker Compose 部署。生产镜像同时支持 `linux/amd64` 和 `linux/arm64`。
 
+v1.0.0 发布候选的首次安装、APK 与旧数据边界见[安装说明](zh-CN-Installation)。
+
 ## 1. 准备目录
 
 在 NAS 或服务器上建立一个部署目录：
