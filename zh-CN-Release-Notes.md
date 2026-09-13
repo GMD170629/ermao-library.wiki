@@ -2,7 +2,16 @@
 
 [首页](Home) · [English](en-US-Release-Notes)
 
-文档已同步至 v1.0.1（2026-09-13）。[正式发布与 APK / FPK 下载](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.1)。
+文档已同步至 v1.0.2（2026-09-13）。[正式发布与 APK / FPK 下载](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.2)。
+
+## v1.0.2
+
+- 改进 SQLite 并发写入：锁等待与 SQL 执行预算分别计算，导入任务完成写入可重试，避免重复执行已完成的导入工作。
+- Docker 部署支持浏览挂载目录，目录选择器展示挂载位置，方便配置书库与目标目录。
+- 优化 Android 内容浏览与图书标签编辑，保留启动图标原有颜色；低于 1% 的阅读进度显示为“<1%”，正确保留继续阅读状态。
+- 优化 Android 全屏音频播放器的系统栏背景与图标显示。
+- 优化 Web 书库新建和编辑表单、中英文布局、扫描开关与识别源设置；移除导入设置中重复的文件管理入口。
+- 统一交付 Android APK、fnOS FPK、SHA-256 校验文件及 amd64/arm64 Docker 镜像。Android 沿用正式签名并支持保留数据升级；iOS 同步为 1.0.2（构建号 3），本次不提供 IPA。
 
 ## v1.0.1
 

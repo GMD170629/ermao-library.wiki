@@ -15,6 +15,8 @@ Audiobooks are not a third mode. Ordinary audiobook directories form separate re
 
 For “Three Body/Chinese/Proofread/02.epub”, VOLUMES places the resource under “Three Body” and preserves intermediate folders for navigation; FLAT makes it a separate book. There is no media-version hierarchy and no automatic title-similarity merging.
 
+In v1.0.2, Docker directory pickers browse mounted folders and identify mount locations. Web library creation and editing share the same form; new libraries show expanded scan rules with a 10 KB minimum file size. Import settings no longer include the duplicate file management tab.
+
 ## Import steps
 
 1. Add a library root and choose its organization mode.

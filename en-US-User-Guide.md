@@ -18,6 +18,8 @@ Open a resource from book details or resume from home. Ebooks, PDFs, comics, and
 
 Chapters, fonts, themes, and paged or continuous modes depend on format and client. Progress belongs to each resource and synchronizes across first-party clients using the same server and account. Active readers offer a choice to jump to a newer remote position. A first-time delayed offline save can become the latest server position; synchronization does not simply take the largest percentage. Completion marks are independent of position, and removing a completion mark does not erase position.
 
+Android displays positive reading progress below 1% as “<1%” and retains the continue-reading action. Book management includes tag editing, accessible from content browsing and book details.
+
 ## Audiobooks
 
 Controls include playback, pause, chapters, tracks, speed, seeking, and sleep timers. File and directory resources have independent progress. The server preserves the original encoding; successful import does not guarantee decoding on every device.

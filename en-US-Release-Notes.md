@@ -2,7 +2,16 @@
 
 [Home](Home) · [简体中文](zh-CN-Release-Notes)
 
-Documentation is synchronized with v1.0.1 (2026-09-13). [Stable release and APK / FPK downloads](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.1).
+Documentation is synchronized with v1.0.2 (2026-09-13). [Stable release and APK / FPK downloads](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.2).
+
+## v1.0.2
+
+- Improve concurrent SQLite writes by separating lock waits from SQL execution budgets. Retry import completion writes without repeating completed import work.
+- Browse mounted folders in Docker deployments and identify mount locations in library and destination directory pickers.
+- Refine Android content browsing and book tag editing, and preserve the launcher's original colors. Reading progress below 1% now displays as “<1%” and correctly retains the continue-reading state.
+- Improve system bar backgrounds and icon appearance in the Android full-screen audio player.
+- Refine Web library creation and editing forms, Chinese and English layouts, scan switches, and metadata provider settings. Remove the duplicate file management entry from import settings.
+- Deliver the Android APK, fnOS FPK, SHA-256 files, and amd64/arm64 Docker image together. Android retains its stable signing identity for data-preserving upgrades. The iOS source version is synchronized to 1.0.2 (build 3); this release does not include an IPA.
 
 ## v1.0.1
 
