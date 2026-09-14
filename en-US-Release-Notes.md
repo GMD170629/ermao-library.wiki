@@ -2,7 +2,13 @@
 
 [Home](Home) · [简体中文](zh-CN-Release-Notes)
 
-Documentation is synchronized with v1.0.2 (2026-09-13). [Stable release and APK / FPK downloads](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.2).
+Documentation is synchronized with v1.0.3 (2026-09-14). [Stable release](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.3).
+
+## v1.0.3
+
+- Image directories and PDFs without valid metadata artwork now use their first page as the cover. This applies automatically to new imports; existing resources can use Regenerate cover. Manually protected covers are preserved.
+- Fix original-file storage in the Web reader over plain HTTP. Reading starts after the download completes and passes integrity checks.
+- Cached originals reopen without another download. Upgrading clears the old reading cache, so files need to download again on first use.
 
 ## v1.0.2
 
@@ -11,7 +17,7 @@ Documentation is synchronized with v1.0.2 (2026-09-13). [Stable release and APK 
 - Refine Android content browsing and book tag editing, and preserve the launcher's original colors. Reading progress below 1% now displays as “<1%” and correctly retains the continue-reading state.
 - Improve system bar backgrounds and icon appearance in the Android full-screen audio player.
 - Refine Web library creation and editing forms, Chinese and English layouts, scan switches, and metadata provider settings. Remove the duplicate file management entry from import settings.
-- Deliver the Android APK, fnOS FPK, SHA-256 files, and amd64/arm64 Docker image together. Android retains its stable signing identity for data-preserving upgrades. The iOS source version is synchronized to 1.0.2 (build 3); this release does not include an IPA.
+- Deliver the Android APK, fnOS FPK, SHA-256 files, and amd64/arm64 Docker image together. Android retains its stable signing identity for data-preserving upgrades. An iPhone arm64 Release IPA for iOS 1.0.2 (build 3), requiring iOS 17 or later, and its SHA-256 checksum are also provided. Users must sign the IPA themselves before installation; it cannot be installed directly. This supplementary package fixes only two Swift references to Kotlin-exported enum names, with no business logic changes; the original v1.0.2 tag is unchanged. Physical-device installation and runtime acceptance of this supplementary package have not yet been completed.
 
 ## v1.0.1
 

@@ -2,6 +2,8 @@
 
 [返回首页](Home) · [English](en-US-Installation) · [快速开始](zh-CN-Quick-Start)
 
+> v1.0.3 仅更新 Docker／fnOS，不构建或提供新的 APK／IPA；手机端继续使用已有安装包。
+
 ## Android v1.0.2 安装
 
 正式包名为 `com.ermao.library`，版本 1.0.2（versionCode 3），最低 Android 8.0 / API 26。从 [GitHub Releases](https://github.com/GMD170629/ermao-library/releases) 下载正式 APK 与同名 .sha256 文件并校验，再允许下载工具安装该 APK。连接同版本服务端并登录。
@@ -10,7 +12,7 @@ Beta 使用 `com.ermao.library.beta`，与正式版可共存，需独立登录�
 
 1.0 验收面向全新应用数据，不承诺从 0.x 直接升级。请保留旧存储，使用独立的数据目录初始化。先部署匹配的后端，再安装新版客户端；卷册源文件删除接口应先更新。
 
-v1.0.0 正式 Android 可直接覆盖升级至 v1.0.2，保留应用数据。fnOS 在同一 Release 下载 `ermao-books-1.0.2-all.fpk` 及 SHA-256；Docker 版本镜像为 `gamersgu/shuku-starship-web:1.0.2`，支持 amd64/arm64。
+v1.0.0 正式 Android 可直接覆盖升级至 v1.0.2，保留应用数据。fnOS 在 v1.0.3 Release 下载 `ermao-books-1.0.3-all.fpk` 及 SHA-256；Docker 版本镜像为 `gamersgu/shuku-starship-web:1.0.3`，支持 amd64/arm64。
 
 ## 部署要求
 

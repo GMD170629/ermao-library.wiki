@@ -2,6 +2,8 @@
 
 [Home](Home) · [简体中文](zh-CN-Installation) · [Quick Start](en-US-Quick-Start)
 
+> v1.0.3 updates Docker/fnOS only. It does not build or provide new APKs/IPAs; mobile users keep their existing installers.
+
 ## Android v1.0.2 installation
 
 The stable package is `com.ermao.library`, version 1.0.2 (versionCode 3), requiring Android 8.0 / API 26 or later. Download the APK and matching .sha256 file from [GitHub Releases](https://github.com/GMD170629/ermao-library/releases), verify the checksum, allow installation from your download app, then connect to the matching server and sign in.
@@ -10,7 +12,7 @@ Beta uses `com.ermao.library.beta`, can coexist with stable, and requires a sepa
 
 The 1.0 acceptance scope uses fresh application data and does not promise direct 0.x upgrades. Retain old storage and initialize a separate data directory. Deploy the matching backend before new clients, including the updated volume source-file deletion endpoint.
 
-Stable Android v1.0.0 can upgrade to v1.0.2 while retaining app data. Download `ermao-books-1.0.2-all.fpk` and its SHA-256 from the same Release for fnOS. The Docker image `gamersgu/shuku-starship-web:1.0.2` supports amd64/arm64.
+Stable Android v1.0.0 can upgrade to v1.0.2 while retaining app data. Download `ermao-books-1.0.3-all.fpk` and its SHA-256 from the v1.0.3 Release for fnOS. The Docker image `gamersgu/shuku-starship-web:1.0.3` supports amd64/arm64.
 
 ## Requirements
 
