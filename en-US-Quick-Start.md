@@ -1,31 +1,24 @@
 # Quick Start
 
-[Home](Home) · [简体中文](zh-CN-Quick-Start) · [Full installation guide](en-US-Installation)
+[Home](Home) · [简体中文](zh-CN-Quick-Start)
 
-Docker Compose is the recommended deployment method. The production image supports both `linux/amd64` and `linux/arm64`.
+Already have an Ermao Books server? Open its address and sign in, or follow [Using your phone](en-US-User-Guide#using-your-phone). For fnOS, see [Installation and Updates](en-US-Installation).
 
-See [Installation](en-US-Installation) for v1.0.2 release APKs, fresh setup, and existing-data limitations.
+## 1. Prepare folders
 
-## 1. Prepare directories
+Create a deployment folder on your server containing:
 
-```bash
-mkdir -p ermao-library/library ermao-library/data/storage
-cd ermao-library
-```
+- `library`: your ebooks, comics, PDFs, and audiobooks.
+- `data/storage`: accounts, progress, settings, and other app data. Keep this entire folder.
 
-- `library` stores original ebooks, PDFs, comics, and audiobooks.
-- `data/storage` stores the SQLite database, cover cache, logs, session keys, and other application data.
+## 2. Start Docker
 
-## 2. Create `compose.yaml`
+Docker Compose must be installed on the server. Both amd64 and arm64 are supported. Create `compose.yaml` in the deployment folder:
 
 ```yaml
-name: shuku-starship
-
 services:
   web:
     image: gamersgu/shuku-starship-web:prod
-    pull_policy: always
-    container_name: shuku-prod-web
     restart: unless-stopped
     user: "${PUID:-1000}:${PGID:-1000}"
     environment:
@@ -33,58 +26,28 @@ services:
       PORT: 3000
       HOSTNAME: 0.0.0.0
     ports:
-      - "${WEB_PORT:-3000}:3000"
+      - "3000:3000"
     volumes:
-      - ${STORAGE_PATH:-./data/storage}:/app/storage
+      - ./data/storage:/app/storage
       - ./library:/libraries/books
-      # Add any other host directories as needed, for example:
-      # - /srv/comics:/libraries/comics
-    command: ["./scripts/start-unified-app.sh"]
-    healthcheck:
-      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
-      interval: 30s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
+    stop_grace_period: 60s
 ```
 
-## 3. Start the application
+Run this command in that folder:
 
 ```bash
 docker compose up -d
-docker compose ps
 ```
 
-Open:
+Open `http://server-address:3000`, for example `http://192.168.1.10:3000`. The first startup may take a while.
 
-```text
-http://your-server-address:3000
-```
+To use an existing collection, replace `./library` with its folder. For ports, folder permissions, or startup problems, see [Configuration](en-US-Configuration).
 
-## 4. Complete first-time setup
+## 3. Add a library and start reading
 
-1. Follow the setup wizard to create the initial administrator.
-2. Select a mounted, readable library directory from the path tree as a watched folder.
-3. Put reading files in the corresponding host library directory, or upload them from **All Books**.
-4. Check file recognition and import results in **Import History**.
-5. Configure metadata providers, SMTP, and a Kindle address as needed.
+1. Create an administrator account in the setup wizard. There is no default account or password.
+2. Add `/libraries/books` as a library and choose how files are organized; see the [folder examples](en-US-Import-Guide#choose-how-files-are-organized).
+3. Put books in the server's `library` folder and wait for scanning. Use **Continue import** to load remaining content.
+4. Open a book in your library and choose the file or volume to read.
 
-There is no default username or password. An empty database must be initialized through the setup wizard.
-
-## 5. Check the service
-
-```bash
-docker compose logs --tail=100 web
-curl http://127.0.0.1:3000/api/health
-```
-
-For permission, restart, or import problems, see [Troubleshooting](en-US-Troubleshooting).
-
-## Update
-
-```bash
-docker compose pull
-docker compose up -d
-```
-
-Updating or recreating the container does not erase data when application storage and every library directory remain mounted at their previous container paths.
+Next: [Importing and Organizing](en-US-Import-Guide) · [Reading and Listening](en-US-User-Guide)

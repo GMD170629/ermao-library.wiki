@@ -1,43 +1,21 @@
 # Supported Formats
 
-[Home](Home) · [简体中文](zh-CN-Supported-Formats) · [User Guide](en-US-User-Guide)
+[Home](Home) · [简体中文](zh-CN-Supported-Formats)
 
-| Media type | Formats | Processing |
+| Content | Common formats | Tips |
 | --- | --- | --- |
-| Ebooks | EPUB, MOBI, AZW, AZW3, PRC, FB2, TXT | Imported unchanged and opened with the reflowable reader |
-| Ebook documents | PDF | Imported and read directly as e-book media |
-| Comics | CBZ, ZIP, CBR, RAR image archives | Read as ordered image pages |
-| Audiobooks (common) | M4B, M4A, M4R, MP3, MP2, AAC, FLAC, WAV, RF64, W64, OGG, OGA, OPUS, WEBA | Original encoding is retained; chapter/track metadata is imported |
-| Audiobooks (compatible import) | AC3, E-AC-3, AIFF, AMR, APE, CAF, DTS, DSD, MKA, WMA, WavPack, and others | Importable when recognized by ffprobe; playback depends on the client |
+| Ebooks | EPUB, MOBI, AZW, AZW3, PRC, FB2, TXT | Open supported files directly; no EPUB conversion is needed |
+| Documents | PDF | Reading options vary by device |
+| Comics | CBZ, ZIP, CBR, RAR, or image folders | Use images such as JPEG, PNG, or WebP, named in page order |
+| Audiobooks | M4B, M4A, MP3, AAC, FLAC, WAV, OGG, OPUS, and others | Keep ordered tracks in the same folder |
 
-## DRM
+This lists common formats. Files must also meet the library's extension, size, and ignored-file rules.
 
-DRM-protected Kindle and other protected files are not supported. The project does not remove or bypass DRM.
+## When choosing files
 
-## Books and resources
+- DRM-protected ebooks and audio are unsupported, as are encrypted comic archives and multi-part RAR files.
+- Importing audio does not guarantee playback on every browser or phone. The server does not convert audio for you; try a compatible file or device if playback fails.
+- Number comic images `001.jpg`, `002.jpg`, and so on to keep pages in order.
+- Renaming an extension does not convert a file. Damaged or incomplete files, or files whose contents do not match their extension, may fail to open.
 
-Directory structure determines books and their readable resources. Progress is independent per resource; there is no media-version layer. See the [Import Guide](en-US-Import-Guide) for flat and volume organization.
-
-## No format conversion
-
-Import keeps each file in its original format. It does not automatically convert MOBI, AZW, AZW3, PRC, FB2, or TXT into EPUB, and it does not create a derived EPUB volume for those files. The reader opens supported source formats directly. Renaming a file extension does not change or convert the content.
-
-## Comic recommendations
-
-- Use browser-readable PNG, JPEG, or WebP images inside ZIP/CBZ or RAR/CBR.
-- Use consistently zero-padded names such as `001.jpg`, `002.jpg`.
-- Avoid unnecessary nested directories, system files, and damaged images.
-- Very large images or archives increase extraction and initial load time.
-
-## Audiobook recommendations
-
-- Keep multi-track books in one work directory with ordered filenames.
-- Embedded M4B chapters generally provide the best chapter experience.
-- Consistent title, author, album, and track numbers improve identification.
-- Actual codec playback depends on the client browser and operating system.
-- The server does not transcode audiobooks; successful import does not guarantee decoding on every device.
-- General video containers and DRM audio containers are not imported as audiobooks.
-
-## Recognition failures
-
-Make sure the extension matches the real file content. Check **Settings → Library Sources and Import → Import History** and **Settings → System Logs** for the exact failure.
+For folder layouts, see [Importing and Organizing](en-US-Import-Guide). For opening problems, see [Troubleshooting](en-US-Troubleshooting).

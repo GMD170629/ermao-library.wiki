@@ -1,113 +1,55 @@
 # Installation and Updates
 
-[Home](Home) · [简体中文](zh-CN-Installation) · [Quick Start](en-US-Quick-Start)
+[Home](Home) · [简体中文](zh-CN-Installation)
 
-> v1.1.0 updates Docker/fnOS only. It does not build or provide new APKs/IPAs; mobile users keep their existing installers.
+## Choose an installation
 
-## Android v1.0.2 installation
+| Where you use it | How to install |
+| --- | --- |
+| NAS or home server | Follow the Docker [Quick Start](en-US-Quick-Start) |
+| fnOS | Download the `.fpk` from the [latest release](https://github.com/GMD170629/ermao-library/releases/latest) and install it manually in App Center |
+| Android phone | Choose a stable release with an `.apk` attachment in the [release list](https://github.com/GMD170629/ermao-library/releases) |
+| Computer, iPhone, or iPad | Open your server's address in a browser |
 
-The stable package is `com.ermao.library`, version 1.0.2 (versionCode 3), requiring Android 8.0 / API 26 or later. Download the APK and matching .sha256 file from [GitHub Releases](https://github.com/GMD170629/ermao-library/releases), verify the checksum, allow installation from your download app, then connect to the matching server and sign in.
+The Android app connects to a server; it does not replace the server. As of September 16, 2026, the latest stable server is v1.1.0, and the latest stable Android APK is on the [v1.0.2 release page](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.2). Server releases do not always include an APK. No public iOS IPA is currently available.
 
-Beta uses `com.ermao.library.beta`, can coexist with stable, and requires a separate sign-in. A development build with the stable package name may have an incompatible signature. Preserve its data and establish a backup plan before uninstalling. The synchronized iOS version does not imply an IPA delivery.
+## First installation on fnOS
 
-The 1.0 acceptance scope uses fresh application data and does not promise direct 0.x upgrades. Retain old storage and initialize a separate data directory. Deploy the matching backend before new clients, including the updated volume source-file deletion endpoint.
+1. Manually install the downloaded `.fpk` in App Center. Choose an unused port; the default is `3000`.
+2. Open Ermao Books from its desktop shortcut and create an account.
+3. Put books in the fnOS `shuku.library` shared folder.
+4. Add `/libraries/books` in Ermao Books, choose an organization mode, and start importing.
 
-Stable Android v1.0.0 can upgrade to v1.0.2 while retaining app data. Download `ermao-books-1.1.0-all.fpk` and its SHA-256 from the v1.1.0 Release for fnOS. The Docker image `gamersgu/shuku-starship-web:1.1.0` supports amd64/arm64.
+**Fresh install erases accounts, settings, reading progress, and other app data without making a backup. Original library files are retained.** [Back up](en-US-Backup-and-Recovery) existing data first. Moving from 0.x to 1.x requires a fresh installation; do not reuse the old app data directly.
 
-## Requirements
+## Update the server
 
-- Docker Engine and Docker Compose v2
-- A `linux/amd64` or `linux/arm64` host
-- Persistent directories for application data and original reading files
-- A web port reachable from the devices that will use the application
+Back up first, and pause reading and listening.
 
-For production, use [`docker-compose.prod.yml`](https://github.com/GMD170629/ermao-library/blob/main/docker-compose.prod.yml) and the `gamersgu/shuku-starship-web:prod` image.
+On deployments that support in-app updates, an administrator can:
 
-## Directories and permissions
+1. Open **Settings → About → Updates and version history** and select **Refresh update status**.
+2. Select **Download update** when a new version is available. Wait until the package is ready.
+3. Select **Update now**, check the version, and confirm.
+4. Wait for the service to return. Check the actual version in **About**, then check your library and reading progress.
 
-| Host directory | Container directory | Purpose |
-| --- | --- | --- |
-| Your library directory | `/libraries/books` (example) | Original reading files and watched folders |
-| `${STORAGE_PATH:-./data/storage}` | `/app/storage` | SQLite, cache, logs, session keys, and other application data |
+Downloading does not install the update automatically. The service will be temporarily unavailable during installation. Do not shut down the container or device. If the buttons are missing or updating is unsupported, follow the displayed message and the target release's instructions.
 
-Add any number of library mounts, such as `/srv/books:/libraries/books` and `/srv/comics:/libraries/comics`, then select those container paths from the application path tree.
-
-The container runs as `1000:1000` by default. `PUID` and `PGID` can change this identity. The selected user needs read/write access to application storage and upload destinations; read-only access is sufficient for an existing library that is only scanned and read.
-
-Linux example:
-
-```bash
-id
-sudo chown -R 1000:1000 ./library ./data/storage
-sudo chmod -R u+rwX ./library ./data/storage
-```
-
-Avoid making the data directories world-writable. On a NAS, grant access to the selected UID/GID through the NAS permission manager.
-
-## `.env`
-
-Create `.env` next to `compose.yaml`:
-
-```dotenv
-WEB_PORT=3000
-PUID=1000
-PGID=1000
-STORAGE_PATH=./data/storage
-```
-
-## Start and stop
-
-```bash
-docker compose up -d
-docker compose ps
-docker compose logs -f web
-```
-
-Stop the stack while retaining data:
-
-```bash
-docker compose down
-```
-
-## In-app updates
-
-On supported deployments, administrators can open Settings → About and select Download update in the orange status bar. Once downloading, verification and extraction finish, select Update now, check the versions and confirm. Downloads keep services running. Installation pauses queue processing, waits for running tasks to finish and restarts application services. Do not stop the container or device during installation. Refreshing the page restores its status.
-
-Older deployments must first upgrade manually to v1.1.0 through Docker or the fnOS package. Later in-app updates download versioned resources anonymously from GHCR; no GitHub account is needed. Allow access to ghcr.io and pkg-containers.githubusercontent.com. Follow the displayed guidance for incompatible environments.
-
-## Update
-
-Create an application backup and back up the full `STORAGE_PATH` before updating.
+For older Docker installations that need a new image, run these commands in the original deployment folder:
 
 ```bash
 docker compose pull
 docker compose up -d
-docker compose ps
 ```
 
-After updating, verify that:
+Keep the original app-data and library mounts. **On deployments with in-app updates, pulling an image alone does not guarantee that the running app is upgraded.** Use the in-app update process above and check **About** afterward.
 
-- the container becomes `healthy`;
-- `/api/health` succeeds;
-- sign-in, library browsing, and readers still work;
-- the import worker processes a new file.
+On fnOS, install the newer `.fpk` in App Center and select **Update** to retain data. After an in-app update, fnOS may show a different package version; use the actual running version in Ermao Books **About**.
 
-## Move to another host
+## Update Android
 
-1. Stop the container on the old host.
-2. Copy the complete `STORAGE_PATH` and every configured host library directory.
-3. Keep `/app/storage` and every library's original container mount target on the new host. The database stores these absolute container paths.
-4. Correct UID/GID ownership and permissions.
-5. Start the container and verify the database, covers, and reading files.
+Download and install the newer stable APK over the existing app, following that release's upgrade notes. Stable and Beta are separate apps and require separate sign-ins. Updating the server does not update the phone app.
 
-## Reverse proxy
+## Stop or uninstall
 
-For a domain with HTTPS:
-
-- proxy to `http://server-address:WEB_PORT`;
-- forward `Host`, `X-Forwarded-For`, and `X-Forwarded-Proto`;
-- do not expose the internal FastAPI port `8000` directly to the internet.
-
-## Uninstall
-
-`docker compose down` removes containers and networks but does not remove mounted host directories. Back up and explicitly confirm the data is no longer needed before deleting `STORAGE_PATH` or any library mount.
+For Docker, run `docker compose down` in the original deployment folder. The `data/storage` and `library` folders in our example are retained. Before uninstalling on fnOS, make a backup and check any data-removal options. Keep at least one copy of your app data and original books.

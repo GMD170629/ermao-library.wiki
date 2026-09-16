@@ -1,68 +1,54 @@
-# 配置说明
+# 常用设置
 
-[返回首页](Home) · [English](en-US-Configuration) · [安装与更新](zh-CN-Installation)
+[首页](Home) · [English](en-US-Configuration)
 
-生产部署主要由 Compose 挂载和应用内“设置”共同管理。不要把旧版 `.env` 示例中出现过的变量直接当成当前功能；以下只列出当前部署流程实际使用的项目。
+## 在应用里设置
 
-## Compose 变量
+以下为网页入口，部分选项需要管理员或系统管理权限。
 
-| 变量 | 默认值 | 说明 |
-| --- | --- | --- |
-| `WEB_PORT` | `3000` | 宿主机对外提供的 Web 端口 |
-| `PUID` | `1000` | 容器进程使用的用户 ID |
-| `PGID` | `1000` | 容器进程使用的组 ID |
-| `STORAGE_PATH` | `./data/storage` | 宿主机上的持久化应用数据目录 |
+| 想做什么 | 入口 |
+| --- | --- |
+| 添加书库、修改扫描规则、查看导入记录 | 设置 → 书库来源和导入 |
+| 自动补充书名、作者和封面 | 设置 → 智能整理 |
+| 设置发件邮箱和 Kindle 收件地址 | 设置 → 邮件与 Kindle |
+| 连接第三方阅读器 | 设置 → OPDS |
+| 创建或恢复备份 | 设置 → 数据和系统 |
+| 管理账户与书库访问权限 | 设置 → 用户管理 |
+| 检查更新和当前版本 | 设置 → 关于 |
+| 查看运行问题 | 设置 → 系统健康检查 / 系统日志 |
 
-可在 `compose.yaml` 同目录创建 `.env`：
+阅读字号、主题及翻页选项在阅读器里调整。发送 Kindle 和连接阅读器的步骤见[用户指南](zh-CN-User-Guide)。
 
-```dotenv
-WEB_PORT=3000
-PUID=1000
-PGID=1000
-STORAGE_PATH=./data/storage
-```
+## 更改 Docker 端口
 
-统一镜像会在持久化应用存储中生成并复用会话密钥；迁移时必须复制完整的 `STORAGE_PATH`，不要只复制数据库文件。
+使用[快速开始](zh-CN-Quick-Start)的 `compose.yaml` 时，将 `"3000:3000"` 左边改成空闲端口，例如 `"3080:3000"`。保存后运行 `docker compose up -d`，访问 `http://服务器地址:3080`。
 
-## 应用存储与书库挂载
+fnOS 用户在应用设置中修改端口。
 
-容器内的 `STORAGE_ROOT` 默认为 `/app/storage`，用于数据库、会话密钥、缓存、日志和其他应用数据。它不是书库目录。
+## 使用已有书籍文件夹
 
-每个宿主机书库都需要先挂载到容器可见的路径，例如：
+将 `compose.yaml` 的书库挂载改为实际文件夹，例如：
 
 ```yaml
 volumes:
-  - ${STORAGE_PATH:-./data/storage}:/app/storage
+  - ./data/storage:/app/storage
   - /srv/books:/libraries/books
   - /srv/comics:/libraries/comics
 ```
 
-随后在路径树中选择相应的容器路径作为监控文件夹。监控文件夹可以是应用运行环境中任意真实存在、可读的绝对目录；浏览器上传的目标目录还必须可写，并位于已启用的监控文件夹内。Docker 部署中不要填写只在宿主机存在、但没有映射进容器的路径。
+保存后运行 `docker compose up -d`。在应用中分别添加 `/libraries/books`、`/libraries/comics`，不要填写左侧的服务器路径。保留原有数据挂载；仅添加新书库无需更换 `data/storage`。
 
-## 应用内设置
+## 目录权限
 
-当前界面中的主要配置入口如下：
+应用需能读写 `data/storage`、读取书库；上传和删除原文件还需书库写权限。快速开始默认使用 `1000:1000`。如 NAS 的目录属于其他用户，在 `compose.yaml` 同目录新建 `.env`，填写实际用户和用户组编号：
 
-- “设置 → 书库来源和导入”：监控文件夹、文件管理、导入记录、文件稳定性、允许后缀和忽略规则
-- “设置 → 智能整理”：本地元数据顺序、外部元数据来源和旁车 OPF/封面写回
-- “设置 → 邮件与 Kindle”：当前用户的 Kindle 邮箱和发送记录；系统管理员可配置全局 SMTP
-- “设置 → OPDS”：服务开关和第三方阅读器可访问的公开 URL
-- “设置 → 数据和系统”：数据库备份与恢复
-- “设置 → 系统健康检查 / 系统日志”：运行状态与诊断信息
-
-SMTP、Kindle 收件地址和 OPDS 公开 URL 应在上述页面保存，不需要在 Compose 示例中重复声明。
-
-## 反向代理
-
-将反向代理目标指向 `http://服务器地址:WEB_PORT`，并转发 `Host`、`X-Forwarded-For` 和 `X-Forwarded-Proto`。外部只需暴露 Web 端口；不要把容器内 FastAPI 端口 `8000` 直接开放到公网。
-
-使用 OPDS 时，请在“设置 → OPDS”中填写第三方阅读器实际能够访问的 HTTPS 地址。OPDS 使用二毛图书账户进行 HTTP Basic 认证，不要在日志、截图或公开配置中泄露地址和凭据。
-
-## 修改后生效
-
-应用内设置保存后按界面提示立即或由后台任务生效。修改 Compose 或 `.env` 后执行：
-
-```bash
-docker compose up -d
-docker compose logs --tail=100 web
+```dotenv
+PUID=1000
+PGID=1000
 ```
+
+同时在 NAS 文件权限中授予对应访问权限，再运行 `docker compose up -d`。
+
+## 使用域名或安装网页应用
+
+在 NAS 的反向代理设置中，将 HTTPS 域名转发到二毛图书的访问端口。先确认域名能正常登录、打开书籍，再用于手机或 OPDS。HTTPS 是完整网页安装与缓存能力的前提；只在局域网普通浏览时，可以继续使用 HTTP 地址。

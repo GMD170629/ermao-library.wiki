@@ -1,35 +1,53 @@
-# Import Guide
+# Importing and Organizing
 
-[Home](Home) · [简体中文](zh-CN-Import-Guide) · [User Guide](en-US-User-Guide)
+[Home](Home) · [简体中文](zh-CN-Import-Guide)
 
-## Roots and organization
+## Add a library
 
-Mount NAS or computer directories into the application and select absolute paths visible in its filesystem tree. If host /volume1/books is mounted at /libraries/books, use the latter in the app. Upload targets must be writable, authorized, and inside enabled roots.
+On the web, open **Settings → Library Sources & Imports → Library**, add a library, and choose its folder and file organization. With our Docker Quick Start, select `/libraries/books`.
 
-| Mode | Book placement |
-| --- | --- |
-| FLAT | Each detected file or directory resource at any depth becomes a separate book. |
-| VOLUMES | Files at the root become separate books. Each first-level folder becomes a book containing resources at any depth below it. |
+Try a few books before importing your whole collection. Once the library contains imported entries, its root path and organization mode cannot be changed directly.
 
-Audiobooks are not a third mode. Ordinary audiobook directories form separate resources. CD, Disc, Disk, 碟, 盘 and numbered variants may act as transparent track directories; ordinary subdirectories are not absorbed by their parent.
+## Choose how files are organized
 
-For “Three Body/Chinese/Proofread/02.epub”, VOLUMES places the resource under “Three Body” and preserves intermediate folders for navigation; FLAT makes it a separate book. There is no media-version hierarchy and no automatic title-similarity merging.
+| Mode | Best for | What you see |
+| --- | --- | --- |
+| Single books | Showing each file as a separate book | Files in subfolders also appear separately; an image or audio folder can form one comic or audiobook |
+| Volumes | Keeping a series or multiple volumes together | Each first-level folder becomes a book with files and folders to browse inside; individual files at the root remain separate books |
 
-In v1.0.2, Docker directory pickers browse mounted folders and identify mount locations. Web library creation and editing share the same form; new libraries show expanded scan rules with a 10 KB minimum file size. Import settings no longer include the duplicate file management tab.
+For example:
 
-## Import steps
+```text
+library/
+  Essays.epub
+  Long Novel/
+    01.epub
+    02.epub
+  Audio Story/
+    001.mp3
+    002.mp3
+```
 
-1. Add a library root and choose its organization mode.
-2. Use Continue Import to discover files, identify resources, and process tasks. Initial discovery and later completion share this entry point.
-3. Inspect import activity and allow subsequent metadata processing to update titles, authors, resource names, and covers.
-4. Check format, permissions, and filters for failed items, then retry or rescan through the existing interface.
+With **Volumes**, open “Long Novel” to choose either volume. With **Single books**, the two EPUBs appear separately. Put audiobook tracks in the same folder and number them `001`, `002`, and so on. Multi-disc tracks can use subfolders such as `CD1` and `CD2`; keep different stories in separate folders.
 
-Browser uploads target a valid root and follow its layout, extension, and ignore rules. Renaming an extension does not convert a file.
+Number comic images as `001.jpg`, `002.jpg`, and so on, or use CBZ/ZIP or CBR/RAR image archives. See [Supported Formats](en-US-Supported-Formats).
 
-## Originals and rescanning
+## Add or upload files
 
-Scanning and reading preserve originals without persisting derived EPUBs, ZIPs, or unpacked publications. Automatic scans retain historical nodes not found in that pass. Manual scans remove missing entries only after successful traversal. Symbolic links are recorded but not followed. Moving or renaming a file does not automatically migrate its identity.
+- **Files already on the server:** put them in an added library folder and wait for scanning.
+- **Upload from your computer:** use the web upload action and choose a folder inside an enabled, writable library.
+- **Content is incomplete:** use **Continue import** for that content, then check **Import Record** for progress or errors.
 
-Roots with existing source nodes cannot change organization mode in place. Try representative samples before bulk import. Check whether a deletion includes original files and retain backups.
+Titles, authors, and covers may appear after the files become visible. A missing cover does not necessarily mean the import failed.
 
-See the [repository layout specification](https://github.com/GMD170629/ermao-library/blob/develop/docs/library-root-layout.md).
+## Organize and rescan
+
+Search and filter your library, and add books to shelves. Open a book's management actions to edit its title, author, tags, or cover. Configure automatic information sources in **Settings → Smart Organization**.
+
+Rescanning updates changes in your folders; it does not move or rename original files. Both automatic and manual scans can remove entries for files confirmed missing. If a NAS folder disconnects, restore access before scanning. Records are retained for folders that could not be read.
+
+Moving or renaming files does not guarantee that their progress and associated information will follow. Back up before bulk changes. When deleting a book or file, check whether the confirmation includes deleting original files.
+
+## A file is missing
+
+Check that the library is enabled, the file is in the correct folder, and its size and extension meet the library's scan rules. Check ignored-file rules and **Import Record**, then retry. Avoid repeatedly uploading the same file or simply changing its extension. See [Troubleshooting](en-US-Troubleshooting).

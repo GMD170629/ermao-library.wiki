@@ -1,114 +1,67 @@
 # Troubleshooting
 
-[Home](Home) · [简体中文](zh-CN-Troubleshooting) · [Configuration](en-US-Configuration)
+[Home](Home) · [简体中文](zh-CN-Troubleshooting)
 
-Start with:
+## The server will not open or my phone cannot connect
+
+Check that Ermao Books is running and that the address and port are correct. Use your NAS or computer's address on your phone, such as `http://192.168.1.10:3000`, not `localhost`. At home, first connect to the same local network. Away from home, you need an externally reachable address or a connection to your home network.
+
+If only the domain fails, try the local address, then check domain forwarding and certificates on the NAS.
+
+## Startup fails
+
+Check for an occupied port, a full disk, or missing read/write access to the app-data folder. Docker users can run these commands in the deployment folder:
 
 ```bash
 docker compose ps
-docker compose logs --tail=200 web
-curl -i http://127.0.0.1:3000/api/health
+docker compose logs --tail=100 web
 ```
 
-When reporting an issue, include the application version, host architecture, deployment method, browser, and reproduction steps. Remove email addresses, paths, tokens, and other private information from logs.
+See [Common Settings](en-US-Configuration) for ports and permissions. Do not empty the data folder to try to fix startup.
 
-## Container fails to start or keeps restarting
+## I cannot find my library folder
 
-Check that:
+On Docker, mount the folder first, then select the corresponding path inside the app. With the Quick Start, enter `/libraries/books`, not the server's `library` path. On fnOS, put books in the `shuku.library` shared folder and likewise choose `/libraries/books` in the app.
 
-- `STORAGE_PATH` exists and is writable;
-- `PUID`/`PGID` match directory permissions;
-- `WEB_PORT` is not already in use;
-- the disk has free space;
-- the host is `amd64` or `arm64`.
+## Files are missing or only partly imported
 
-```bash
-docker compose config
-docker inspect shuku-prod-web --format '{{.State.Status}} {{.State.Health.Status}}'
-```
+1. Check that the library is enabled and its original folder is accessible.
+2. Check its allowed extensions, minimum file size, and ignored-file rules.
+3. Open **Settings → Library Sources & Imports → Import Record** to check task status.
+4. Fix the problem, then rescan or use **Continue import** for incomplete content.
 
-## The site is unreachable
+Do not repeatedly copy the same files. If volumes are split into separate books or unrelated books are grouped together, check your organization mode against the [folder examples](en-US-Import-Guide#choose-how-files-are-organized).
 
-- Local access: check the port mapping in `docker compose ps`.
-- LAN access: allow `WEB_PORT` through the firewall.
-- Domain access: check the reverse proxy, certificate, and the `Host`, `X-Forwarded-For`, and `X-Forwarded-Proto` headers.
-- One-browser failure: clear site data and check whether an installed PWA still points to an old URL.
+## A listed book will not open
 
-## 502 or unavailable API
+Check that the original file is still in place, complete, undamaged, and free of DRM. Try another book in the same format first; if only one fails, check that file. Ebooks may need time to download on first opening. Comic archives must be complete and unencrypted. If imported audio will not play, try another device or audio format.
 
-The unified container runs Next.js, FastAPI, and the worker together. Check logs for API startup failures, database permissions, or worker exceptions. External clients use web port `3000`; internal port `8000` is not the primary entry point.
+## Progress has not synced
 
-## Watched directory cannot be added or read
+Check that both devices use the same server and account and are opening the same file or volume. Restore connectivity and allow progress to save before continuing on another device. Third-party OPDS readers do not sync progress back to Ermao Books.
 
-- The path must be an existing absolute directory visible to the application runtime.
-- Under Docker, first map the host directory to any container path, such as `/srv/books:/libraries/books`, then select `/libraries/books` in the application.
-- Watching and scanning require read access; browser uploads to that directory also require write access.
-- NAS permissions, ACLs, and network-share mounts can each impose restrictions.
+## My Kindle has not received a book
 
-```bash
-docker compose exec web sh -lc 'id && ls -ld /libraries/books /app/storage'
-```
+Check the sending history for errors. Verify the sending account, Kindle recipient address, and Amazon's approved-sender list. Send only EPUB or PDF files, within the configured limit, the email provider's limit, and 50 MB. Kindle processing and delivery may take time after a successful send.
 
-Replace `/libraries/books` with the configured container path. Do not test a host-only path from inside the container.
+## A third-party reader cannot connect
 
-## Files are not imported automatically
-
-1. Confirm that the folder is enabled under **Settings → Library Sources and Import**.
-2. Confirm that the file is inside the enabled folder.
-3. Review queued and failed import tasks.
-4. Review worker logs.
-5. Use the rescan action instead of repeatedly copying the same file.
-
-If a library directory is unmounted, renamed, or removed, restore the original mount and permissions before rescanning through the existing import interface. Do not use v1.0.0 with an old database as a repair attempt; this acceptance scope uses fresh application data.
-
-## MOBI, AZW, AZW3, PRC, FB2, or TXT will not import/open
-
-- The current import flow does not convert these files to EPUB; do not troubleshoot a conversion queue or conversion switch.
-- Confirm that the extension is enabled under **Settings → Library Sources and Import → Preferences**.
-- Confirm that the extension matches the content and that the file is not corrupt, encrypted, or DRM-protected.
-- Check **Import History** for recognition errors. If the file imported but will not open, check the browser console and system logs.
-- Try another known-good file in the same format to distinguish a file problem from a reader problem.
-
-## EPUB, PDF, or comic does not open
-
-- Confirm the source file still exists at the mounted path.
-- Check for an empty, corrupted, or DRM-protected file.
-- Review browser developer tools and server logs.
-- Compare with a known-good file to distinguish file and reader problems.
-- Make sure the reverse proxy supports streaming and range requests.
-- Available PDF modes depend on the current client controls. Check that the file is complete and inspect the actual error message.
-- RAR/CBR does not support encrypted archives or multi-volume RAR sets. Confirm that the archive is complete and contains at least one supported image.
-
-## OPDS cannot connect
-
-- Confirm that an administrator enabled the service under **Settings → OPDS**.
-- Confirm that the public URL is an HTTPS address reachable by the third-party reader, not a container-internal address.
-- Sign in using an Ermao Books account through HTTP Basic authentication.
-- Check that the reverse proxy forwards `/opds/*` requests to the Web service.
-- For repeated 401 responses, re-enter the account password and inspect OPDS authentication entries in system events.
-
-## Reading/listening progress does not synchronize
-
-- Use the same account and server on every device.
-- Check whether the client is offline.
-- Allow progress to save before closing the page.
-- Check system clocks and proxy cache rules.
-
-## SMTP or Kindle delivery fails
-
-- Verify host, port, username, and password.
-- Verify STARTTLS/SSL mode.
-- Confirm sender verification with the mail provider.
-- Confirm the sender is approved by Kindle.
-- Check format and attachment-size limits.
-- Review delivery history and system logs.
+Check that **Settings → OPDS** is enabled, and copy the OPDS address provided on that page. The reader must be able to reach it; use your Ermao Books account and password. First confirm server access on the same device, then check the reader's settings.
 
 ## Forgotten password
 
-After requesting a reset, find `STORAGE_ROOT/password-reset/reset-password.html`. It always stays in application storage and is not written to a watched folder.
+1. Select the password-reset link beside the password field on the sign-in page and submit the requested information.
+2. Ask the server administrator to find `password-reset/reset-password.html` inside the app-data folder. With the Quick Start, this is `data/storage/password-reset/reset-password.html` on the server. On fnOS, look in the application's `storage` data folder, not the shared library.
+3. Open the link in that file and set a new password. It expires after 30 minutes and can only be used once.
 
-The token expires after 30 minutes and can be used only once.
+Contact your administrator if you cannot access server files. Do not share the reset file or link publicly.
 
-## Still unresolved
+## An update failed or the version did not change
 
-Open a [GitHub Issue](https://github.com/GMD170629/ermao-library/issues) with minimal reproduction details and sanitized logs. Never post secrets, passwords, or a complete production environment file.
+Refresh the status in **Settings → About** and follow the error message to check connectivity, disk space, or permissions. After downloading, select **Update now** and confirm; downloading alone does not install. See [Update the server](en-US-Installation#update-the-server).
+
+If installation fails and the service does not return, keep the data, check container logs, and contact the administrator or report the problem. Do not delete app data, manually remove update markers, or repeatedly reinstall. The fnOS package version may differ from the running app; check Ermao Books **About**.
+
+## Get help
+
+In [GitHub Issues](https://github.com/GMD170629/ermao-library/issues), include the version, device, installation method, steps, and the error text or a screenshot. Attach only relevant log excerpts and hide passwords, reset links, and other private information. QQ group: `154560969`.

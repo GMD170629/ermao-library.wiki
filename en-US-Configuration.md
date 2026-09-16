@@ -1,68 +1,54 @@
-# Configuration
+# Common Settings
 
-[Home](Home) · [简体中文](zh-CN-Configuration) · [Installation and Updates](en-US-Installation)
+[Home](Home) · [简体中文](zh-CN-Configuration)
 
-Production configuration is split between Compose mounts and the in-application **Settings** pages. Do not treat variables left in an older `.env` example as proof of a current feature. Only settings used by the current deployment flow are documented below.
+## Settings in the app
 
-## Compose variables
+These are web navigation paths. Some options require administrator or system-management permissions.
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `WEB_PORT` | `3000` | Host port for the Web application |
-| `PUID` | `1000` | User ID used by the container process |
-| `PGID` | `1000` | Group ID used by the container process |
-| `STORAGE_PATH` | `./data/storage` | Persistent application-data directory on the host |
+| What you want to do | Where to go |
+| --- | --- |
+| Add libraries, change scan rules, view imports | Settings → Library Sources & Imports |
+| Fill in titles, authors, and covers automatically | Settings → Smart Organization |
+| Set sending email and Kindle recipient addresses | Settings → Email & Kindle |
+| Connect a third-party reader | Settings → OPDS |
+| Create or restore a backup | Settings → Data & System |
+| Manage accounts and library access | Settings → User Management |
+| Check updates and the current version | Settings → About |
+| Investigate a problem | Settings → System health check / System Logs |
 
-An `.env` file next to `compose.yaml` can contain:
+Adjust font size, themes, and page-turning options inside the reader. For Kindle and other readers, see the [User Guide](en-US-User-Guide).
 
-```dotenv
-WEB_PORT=3000
-PUID=1000
-PGID=1000
-STORAGE_PATH=./data/storage
-```
+## Change the Docker port
 
-The unified image creates and reuses a session secret in persistent application storage. Copy the complete `STORAGE_PATH`, not only the database file, when moving the application.
+With the [Quick Start](en-US-Quick-Start) `compose.yaml`, change the left side of `"3000:3000"` to an unused port, such as `"3080:3000"`. Save, run `docker compose up -d`, and open `http://server-address:3080`.
 
-## Application storage and library mounts
+On fnOS, change the port in the application's settings.
 
-`STORAGE_ROOT` defaults to `/app/storage` in the container and stores the database, session secret, caches, logs, and other application data. It is not a library directory.
+## Use existing book folders
 
-Expose every host library at a container-visible path, for example:
+Change the library mounts in `compose.yaml` to your actual folders, for example:
 
 ```yaml
 volumes:
-  - ${STORAGE_PATH:-./data/storage}:/app/storage
+  - ./data/storage:/app/storage
   - /srv/books:/libraries/books
   - /srv/comics:/libraries/comics
 ```
 
-Then select the matching container path in the path tree. A watched folder may be any existing, readable absolute directory visible to the application. A browser-upload destination must also be writable and inside an enabled watched folder. In Docker, do not enter a host-only path that has not been mounted into the container.
+Save and run `docker compose up -d`. Add `/libraries/books` and `/libraries/comics` in the app, rather than the server paths on the left. Keep the original app-data mount; adding another library does not require replacing `data/storage`.
 
-## In-application settings
+## Folder permissions
 
-The current configuration surfaces are:
+The app needs read/write access to `data/storage` and read access to libraries. Uploading and deleting original files also require library write access. The Quick Start uses `1000:1000`. If your NAS folders belong to another user, create `.env` beside `compose.yaml` with the actual user and group IDs:
 
-- **Settings → Library Sources and Import**: watched folders, file manager, import history, file stability, allowed extensions, and ignore rules
-- **Settings → Smart Organization**: local metadata priority, external metadata providers, and sidecar OPF/cover writing
-- **Settings → Email and Kindle**: the current user's Kindle address and delivery history; system administrators can configure shared SMTP
-- **Settings → OPDS**: service toggle and the public URL reachable by third-party readers
-- **Settings → Data and System**: database backup and restore
-- **Settings → System Health / System Logs**: runtime status and diagnostics
-
-Save SMTP, the Kindle recipient, and the OPDS public URL on those pages. They do not need to be repeated in the Compose example.
-
-## Reverse proxy
-
-Proxy to `http://server-address:WEB_PORT` and forward `Host`, `X-Forwarded-For`, and `X-Forwarded-Proto`. Only the Web port needs to be public; do not expose the internal FastAPI port `8000` directly to the internet.
-
-For OPDS, enter the HTTPS URL that a third-party reader can actually reach under **Settings → OPDS**. OPDS uses an Ermao Books account with HTTP Basic authentication. Do not expose its URL or credentials in logs, screenshots, or public configuration.
-
-## Apply changes
-
-In-application settings take effect immediately or through their documented background task. After changing Compose or `.env`, run:
-
-```bash
-docker compose up -d
-docker compose logs --tail=100 web
+```dotenv
+PUID=1000
+PGID=1000
 ```
+
+Grant the matching access in the NAS folder permissions, then run `docker compose up -d`.
+
+## Use a domain or install the web app
+
+In your NAS reverse-proxy settings, forward an HTTPS domain to the Ermao Books access port. Check that you can sign in and open books through it before using it on your phone or in OPDS. HTTPS is required for full web-app installation and caching; HTTP remains usable for ordinary local browsing.
