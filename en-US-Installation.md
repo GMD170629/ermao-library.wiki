@@ -2,7 +2,7 @@
 
 [Home](Home) · [简体中文](zh-CN-Installation) · [Quick Start](en-US-Quick-Start)
 
-> v1.0.3 updates Docker/fnOS only. It does not build or provide new APKs/IPAs; mobile users keep their existing installers.
+> v1.1.0 updates Docker/fnOS only. It does not build or provide new APKs/IPAs; mobile users keep their existing installers.
 
 ## Android v1.0.2 installation
 
@@ -12,7 +12,7 @@ Beta uses `com.ermao.library.beta`, can coexist with stable, and requires a sepa
 
 The 1.0 acceptance scope uses fresh application data and does not promise direct 0.x upgrades. Retain old storage and initialize a separate data directory. Deploy the matching backend before new clients, including the updated volume source-file deletion endpoint.
 
-Stable Android v1.0.0 can upgrade to v1.0.2 while retaining app data. Download `ermao-books-1.0.3-all.fpk` and its SHA-256 from the v1.0.3 Release for fnOS. The Docker image `gamersgu/shuku-starship-web:1.0.3` supports amd64/arm64.
+Stable Android v1.0.0 can upgrade to v1.0.2 while retaining app data. Download `ermao-books-1.1.0-all.fpk` and its SHA-256 from the v1.1.0 Release for fnOS. The Docker image `gamersgu/shuku-starship-web:1.1.0` supports amd64/arm64.
 
 ## Requirements
 
@@ -68,6 +68,12 @@ Stop the stack while retaining data:
 ```bash
 docker compose down
 ```
+
+## In-app updates
+
+On supported deployments, administrators can open Settings → About and select Download update in the orange status bar. Once downloading, verification and extraction finish, select Update now, check the versions and confirm. Downloads keep services running. Installation pauses queue processing, waits for running tasks to finish and restarts application services. Do not stop the container or device during installation. Refreshing the page restores its status.
+
+If an older version has no update action, first upgrade through the existing Docker or fnOS method. Follow the displayed guidance for incompatible environments.
 
 ## Update
 

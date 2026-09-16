@@ -2,7 +2,34 @@
 
 [Home](Home) · [简体中文](zh-CN-Release-Notes)
 
-Documentation is synchronized with v1.0.3 (2026-09-14). [Stable release](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.3).
+Documentation is synchronized with v1.1.0 (2026-09-16). [Stable release](https://github.com/GMD170629/ermao-library/releases/tag/v1.1.0).
+
+## v1.1.0
+
+### Features and improvements
+
+- Download and install application updates from the About page. Administrators can prepare an update without stopping services, then separately confirm installation and an application service restart.
+- Update checks, download progress, verification, installation results and errors now share one status bar. New versions appear in orange; once the package is downloaded and verified, Update now becomes available. Refreshing the page restores the update status.
+- Installation confirmation explains that queue processing will pause, running tasks must finish and services will be temporarily unavailable. Cancelling does not install anything. After a connection loss, the app checks the installation outcome instead of submitting it again.
+- Compatible deployments reuse unchanged dependencies and download only dependency packages that need to change. Updates verify packages and the runtime environment before installation, then back up the database after application activity stops.
+
+### Upgrade notes
+
+- If your current version has no in-app update action, first upgrade through your existing Docker or fnOS deployment method while retaining your data and library mounts. In-app updates require a supported deployment and a compatible runtime environment.
+- Installation temporarily interrupts service. Do not stop the container or device. If the environment is incompatible or installation fails, follow the deployment and log guidance rather than clearing the database.
+
+## v1.0.4
+
+### Fixes and improvements
+
+- Improve image-directory and audiobook-directory imports by reducing repeated work across large collections of pages or tracks. Adding or changing files reuses import results for unchanged files.
+- Fix library and directory Continue import actions failing to recover after temporary read errors or process interruptions when files have not changed. Valid saved results are reused, and one failed file does not force every successful file to be processed again.
+- Improve scanning of added, moved, and deleted files, as well as changes to directory metadata and covers. Incomplete directory reads preserve existing content instead of treating temporary access failures as deletions.
+- Fix smart-shelf filtering and rule editing.
+
+### Upgrade notes
+
+- Pending legacy import tasks are migrated automatically while preserving libraries, resources, valid assets, and reading progress. Libraries do not need to be rebuilt. When the previously processed file version cannot be established, the next import of that resource may conservatively process its files once more.
 
 ## v1.0.3
 
