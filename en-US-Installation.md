@@ -73,7 +73,7 @@ docker compose down
 
 On supported deployments, administrators can open Settings → About and select Download update in the orange status bar. Once downloading, verification and extraction finish, select Update now, check the versions and confirm. Downloads keep services running. Installation pauses queue processing, waits for running tasks to finish and restarts application services. Do not stop the container or device during installation. Refreshing the page restores its status.
 
-If an older version has no update action, first upgrade through the existing Docker or fnOS method. Follow the displayed guidance for incompatible environments.
+Older deployments must first upgrade manually to v1.1.0 through Docker or the fnOS package. Later in-app updates download versioned resources anonymously from GHCR; no GitHub account is needed. Allow access to ghcr.io and pkg-containers.githubusercontent.com. Follow the displayed guidance for incompatible environments.
 
 ## Update
 

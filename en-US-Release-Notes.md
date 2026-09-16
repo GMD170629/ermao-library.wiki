@@ -8,15 +8,7 @@ Documentation is synchronized with v1.1.0 (2026-09-16). [Stable release](https:/
 
 ### Features and improvements
 
-- Download and install application updates from the About page. Administrators can prepare an update without stopping services, then separately confirm installation and an application service restart.
-- Update checks, download progress, verification, installation results and errors now share one status bar. New versions appear in orange; once the package is downloaded and verified, Update now becomes available. Refreshing the page restores the update status.
-- Installation confirmation explains that queue processing will pause, running tasks must finish and services will be temporarily unavailable. Cancelling does not install anything. After a connection loss, the app checks the installation outcome instead of submitting it again.
-- Compatible deployments reuse unchanged dependencies and download only dependency packages that need to change. Updates verify packages and the runtime environment before installation, then back up the database after application activity stops.
-
-### Upgrade notes
-
-- If your current version has no in-app update action, first upgrade through your existing Docker or fnOS deployment method while retaining your data and library mounts. In-app updates require a supported deployment and a compatible runtime environment.
-- Installation temporarily interrupts service. Do not stop the container or device. If the environment is incompatible or installation fails, follow the deployment and log guidance rather than clearing the database.
+- In-app updates are now available. Administrators can check for and download new versions in Settings → About, then select Update now and confirm to install.
 
 ## v1.0.4
 
