@@ -20,6 +20,6 @@ Organize, read, and listen to ebooks, comics, PDFs, and audiobooks stored on you
 
 ## 下载与帮助 · Downloads and Help
 
-[下载与更新记录 · Releases](https://github.com/GMD170629/ermao-library/releases) · [问题反馈 · Report a problem](https://github.com/GMD170629/ermao-library/issues) · QQ：`154560969`
+[官网 · Official site](https://embook.xyz/) · [下载与更新记录 · Releases](https://github.com/GMD170629/ermao-library/releases) · [问题反馈 · Report a problem](https://github.com/GMD170629/ermao-library/issues) · QQ：`154560969`
 
 本指南按当前功能维护；升级前查看目标版本的发布说明。This guide follows current features; check the target release notes before upgrading.

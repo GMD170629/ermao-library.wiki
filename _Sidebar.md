@@ -22,4 +22,4 @@
 - [Backup and Recovery](en-US-Backup-and-Recovery)
 - [Troubleshooting](en-US-Troubleshooting)
 
-[下载与更新 · Releases](https://github.com/GMD170629/ermao-library/releases)
+[官网 · Official site](https://embook.xyz/) · [下载与更新 · Releases](https://github.com/GMD170629/ermao-library/releases)
