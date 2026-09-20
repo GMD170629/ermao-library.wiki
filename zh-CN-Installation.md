@@ -11,7 +11,7 @@
 | Android 手机 | 从[发布列表](https://github.com/GMD170629/ermao-library/releases)选择带 `.apk` 附件的正式版本 |
 | 电脑、iPhone、iPad | 在浏览器中打开已部署的服务器地址 |
 
-Android 客户端需要连接服务器，不能代替 NAS 上的服务。截至 2026-09-16，服务端最新正式版为 v1.1.0，最新正式 Android APK 在 [v1.0.2 发布页](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.2)。并非每次服务端发布都附带 APK；iOS 暂无公开 IPA 安装包。
+Android 客户端需要连接服务器，不能代替 NAS 上的服务。截至 2026-09-20，服务端最新正式版为 v1.2.0，最新正式 Android APK 在 [v1.0.2 发布页](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.2)。并非每次服务端发布都附带 APK；iOS 暂无公开 IPA 安装包。
 
 ## fnOS 首次安装
 
@@ -25,6 +25,8 @@ Android 客户端需要连接服务器，不能代替 NAS 上的服务。截至 
 ## 更新服务端
 
 更新前先备份，并暂停阅读和收听。
+
+从 v1.1.0 升级到 [v1.2.0](https://github.com/GMD170629/ermao-library/releases/tag/v1.2.0) 需要更新 Docker 镜像或 fnOS 应用，保留现有数据与图书挂载；本次不支持直接在线升级。
 
 支持在线更新的部署可由管理员操作：
 

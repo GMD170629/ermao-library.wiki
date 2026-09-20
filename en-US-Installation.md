@@ -11,7 +11,7 @@
 | Android phone | Choose a stable release with an `.apk` attachment in the [release list](https://github.com/GMD170629/ermao-library/releases) |
 | Computer, iPhone, or iPad | Open your server's address in a browser |
 
-The Android app connects to a server; it does not replace the server. As of September 16, 2026, the latest stable server is v1.1.0, and the latest stable Android APK is on the [v1.0.2 release page](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.2). Server releases do not always include an APK. No public iOS IPA is currently available.
+The Android app connects to a server; it does not replace the server. As of September 20, 2026, the latest stable server is v1.2.0, and the latest stable Android APK is on the [v1.0.2 release page](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.2). Server releases do not always include an APK. No public iOS IPA is currently available.
 
 ## First installation on fnOS
 
@@ -25,6 +25,8 @@ The Android app connects to a server; it does not replace the server. As of Sept
 ## Update the server
 
 Back up first, and pause reading and listening.
+
+To upgrade from v1.1.0 to [v1.2.0](https://github.com/GMD170629/ermao-library/releases/tag/v1.2.0), update the Docker image or fnOS application and keep existing data and book mounts. This upgrade is not available directly through in-app updates.
 
 On deployments that support in-app updates, an administrator can:
 
