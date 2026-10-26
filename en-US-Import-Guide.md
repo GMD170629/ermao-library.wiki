@@ -32,6 +32,8 @@ With **Volumes**, open “Long Novel” to choose either volume. With **Single b
 
 Number comic images as `001.jpg`, `002.jpg`, and so on, or use CBZ/ZIP or CBR/RAR image archives. See [Supported Formats](en-US-Supported-Formats).
 
+To supply a title and author through a name, use an explicit marker such as `Book Author：Alex Smith.epub`. For complete book, volume, comic, and audiobook layouts, plus OPF, ComicInfo, and embedded-metadata support, see [Naming and Metadata](en-US-Naming-and-Metadata).
+
 ## Add or upload files
 
 - **Files already on the server:** put them in an added library folder and wait for scanning.

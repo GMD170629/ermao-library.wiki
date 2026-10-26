@@ -11,6 +11,8 @@
 
 This lists common formats. Files must also meet the library's extension, size, and ignored-file rules.
 
+An openable file does not guarantee that all its metadata is recognized. For each format's title, author, cover, and metadata-file support, plus OPF examples, see [Naming and Metadata](en-US-Naming-and-Metadata).
+
 ## When choosing files
 
 - DRM-protected ebooks and audio are unsupported, as are encrypted comic archives and multi-part RAR files.

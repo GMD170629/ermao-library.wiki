@@ -5,7 +5,7 @@
 ## 简体中文
 
 - **第一次使用**：[快速开始](zh-CN-Quick-Start) · [安装与更新](zh-CN-Installation)
-- **添加藏书**：[导入与整理](zh-CN-Import-Guide) · [支持格式](zh-CN-Supported-Formats)
+- **添加藏书**：[导入与整理](zh-CN-Import-Guide) · [命名与元数据](zh-CN-Naming-and-Metadata) · [支持格式](zh-CN-Supported-Formats)
 - **开始阅读**：[阅读、收听与手机使用](zh-CN-User-Guide)
 - **日常维护**：[常用设置](zh-CN-Configuration) · [备份与恢复](zh-CN-Backup-and-Recovery) · [常见问题](zh-CN-Troubleshooting)
 
@@ -14,7 +14,7 @@
 Organize, read, and listen to ebooks, comics, PDFs, and audiobooks stored on your NAS or home server.
 
 - **Getting started:** [Quick Start](en-US-Quick-Start) · [Installation and Updates](en-US-Installation)
-- **Add books:** [Importing and Organizing](en-US-Import-Guide) · [Supported Formats](en-US-Supported-Formats)
+- **Add books:** [Importing and Organizing](en-US-Import-Guide) · [Naming and Metadata](en-US-Naming-and-Metadata) · [Supported Formats](en-US-Supported-Formats)
 - **Start reading:** [Reading, Listening, and Mobile Use](en-US-User-Guide)
 - **Maintenance:** [Common Settings](en-US-Configuration) · [Backup and Recovery](en-US-Backup-and-Recovery) · [Troubleshooting](en-US-Troubleshooting)
 

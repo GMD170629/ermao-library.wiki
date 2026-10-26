@@ -32,6 +32,8 @@ library/
 
 漫画图片同样按 `001.jpg`、`002.jpg` 排序，也可以使用 CBZ/ZIP 或 CBR/RAR 图片包。完整范围见[支持格式](zh-CN-Supported-Formats)。
 
+需要让名称提供标题和作者时，可参考 `三体 作者：刘慈欣.epub`。整本、单卷、漫画和有声书的完整布局，以及 OPF、ComicInfo 和内嵌信息的识别范围，见[命名与元数据](zh-CN-Naming-and-Metadata)。
+
 ## 放入或上传文件
 
 - **已有服务器文件**：将读物放到已添加的书库目录，等待扫描。
