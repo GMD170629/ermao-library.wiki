@@ -1,57 +1,33 @@
-# Installation and Updates
+# Installation and updates
 
 [Home](Home) · [简体中文](zh-CN-Installation)
 
-## Choose an installation
+Open the assets in [Releases](https://github.com/GMD170629/ermao-library/releases). Choose `.fpk` for fnOS or `.apk` for Android. Some releases only update the server. For a standalone container, see [Docker quick start](en-US-Quick-Start).
 
-| Where you use it | How to install |
-| --- | --- |
-| NAS or home server | Follow the Docker [Quick Start](en-US-Quick-Start) |
-| fnOS | Download the `.fpk` from the [latest release](https://github.com/GMD170629/ermao-library/releases/latest) and install it manually in App Center |
-| Android phone | Choose a stable release with an `.apk` attachment in the [release list](https://github.com/GMD170629/ermao-library/releases) |
-| Computer, iPhone, or iPad | Open your server's address in a browser |
+## Install on fnOS
 
-The Android app connects to a server; it does not replace the server. As of September 20, 2026, the latest stable server is v1.2.0, and the latest stable Android APK is on the [v1.0.2 release page](https://github.com/GMD170629/ermao-library/releases/tag/v1.0.2). Server releases do not always include an APK. No public iOS IPA is currently available.
+1. Install the FPK manually in App Center. Choose an available port. The default is `3000`.
+2. In fnOS, open **App Settings → Accessible Files**. Add one or more regular folders. Grant read access for existing books and write access where you plan to upload.
+3. Save and **restart Ermao Books**. Open the desktop shortcut and create the administrator account.
+4. In **Add Library**, select the authorized folder. A NAS folder at `/vol2/1000/media/books` appears as `/libraries/vol2/1000/media/books`.
 
-## First installation on fnOS
+Without folder access the site still opens, but the folder list is empty. Save and restart after changing folders or permissions.
 
-1. Manually install the downloaded `.fpk` in App Center. Choose an unused port; the default is `3000`.
-2. Open Ermao Books from its desktop shortcut and create an account.
-3. Put books in the fnOS `shuku.library` shared folder.
-4. Add `/libraries/books` in Ermao Books, choose an organization mode, and start importing.
+## Move from the old fnOS share
 
-**Fresh install erases accounts, settings, reading progress, and other app data without making a backup. Original library files are retained.** [Back up](en-US-Backup-and-Recovery) existing data first. Moving from 0.x to 1.x requires a fresh installation; do not reuse the old app data directly.
+> **Copy your books before upgrading.** If you used `/shuku.library`, copy the originals to a regular folder. Compare counts and open a few copies. [Back up application data](en-US-Backup-and-Recovery) separately.
 
-## Update the server
+Choose **Update** when installing the new FPK. The installer leaves books in place and keeps the old `/libraries/books` records unchanged. Grant access, restart and select the new path. If a populated library has a locked path, add a new library and check books and progress before making changes to old records.
 
-Back up first, and pause reading and listening.
+A fresh install clears application data without making a backup. Moving from 0.x to 1.x requires a fresh install. Plan for loss of accounts and progress before proceeding.
 
-To upgrade from v1.1.0 to [v1.2.0](https://github.com/GMD170629/ermao-library/releases/tag/v1.2.0), update the Docker image or fnOS application and keep existing data and book mounts. This upgrade is not available directly through in-app updates.
+## Update a running server
 
-On deployments that support in-app updates, an administrator can:
+Back up first and read the target release notes. Pause uploads, reading and playback during the restart.
 
-1. Open **Settings → About → Updates and version history** and select **Refresh update status**.
-2. Select **Download update** when a new version is available. Wait until the package is ready.
-3. Select **Update now**, check the version, and confirm.
-4. Wait for the service to return. Check the actual version in **About**, then check your library and reading progress.
+- **Web updates** — Open **Settings → About** and check for updates. If a download is offered, wait for it to finish, select **Update now** and confirm. Keep the server powered on.
+- **Docker image** — When the release requires an image update, run `docker compose pull web` followed by `docker compose up -d web` in the original deployment folder. Keep the same mounts.
+- **fnOS package** — Update the FPK in App Center to get folder permissions. A web update alone leaves the fnOS mounts unchanged.
+- **Android** — Install the new APK from the same channel over the existing app. The server and phone update separately.
 
-Downloading does not install the update automatically. The service will be temporarily unavailable during installation. Do not shut down the container or device. If the buttons are missing or updating is unsupported, follow the displayed message and the target release's instructions.
-
-For older Docker installations that need a new image, run these commands in the original deployment folder:
-
-```bash
-docker compose pull
-docker compose up -d
-```
-
-Keep the original app-data and library mounts. **On deployments with in-app updates, pulling an image alone does not guarantee that the running app is upgraded.** Use the in-app update process above and check **About** afterward.
-
-On fnOS, install the newer `.fpk` in App Center and select **Update** to retain data. After an in-app update, fnOS may show a different package version; use the actual running version in Ermao Books **About**.
-
-## Update Android
-
-Download and install the newer stable APK over the existing app, following that release's upgrade notes. Stable and Beta are separate apps and require separate sign-ins. Updating the server does not update the phone app.
-
-## Stop or uninstall
-
-For Docker, run `docker compose down` in the original deployment folder. The `data/storage` and `library` folders in our example are retained. Before uninstalling on fnOS, make a backup and check any data-removal options. Keep at least one copy of your app data and original books.
+After restart, verify the running version in **Settings → About** and resume a book you recognize.

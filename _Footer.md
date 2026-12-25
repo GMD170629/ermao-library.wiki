@@ -1,1 +1,1 @@
-[官网 · Official site](https://embook.xyz/) · [首页 · Home](Home) · [反馈 · Help](https://github.com/GMD170629/ermao-library/issues) · [项目文档 · Project docs](https://github.com/GMD170629/ermao-library/blob/main/docs/README.md)
+[首页 · Home](Home)　[官网 · Website](https://embook.xyz/)　[下载 · Releases](https://github.com/GMD170629/ermao-library/releases)　[反馈 · Issues](https://github.com/GMD170629/ermao-library/issues)　QQ 群 154560969

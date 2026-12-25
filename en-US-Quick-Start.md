@@ -1,19 +1,21 @@
-# Quick Start
+# Docker quick start
 
 [Home](Home) · [简体中文](zh-CN-Quick-Start)
 
-Already have an Ermao Books server? Open its address and sign in, or follow [Using your phone](en-US-User-Guide#using-your-phone). For fnOS, see [Installation and Updates](en-US-Installation).
+Already have a server address and account? [Start reading](en-US-User-Guide). For the fnOS App Center, follow the [fnOS installation guide](en-US-Installation).
 
-## 1. Prepare folders
+## 1. Make room for books and reading history
 
-Create a deployment folder on your server containing:
+On a server with Docker and Compose, choose a permanent deployment folder. Run `mkdir -p data/storage library` there.
 
-- `library`: your ebooks, comics, PDFs, and audiobooks.
-- `data/storage`: accounts, progress, settings, and other app data. Keep this entire folder.
+- **`library`** holds your originals. Add a DRM-free EPUB or TXT file for a first read.
+- **`data/storage`** keeps accounts, progress, covers and settings. Keep this folder across container updates.
 
-## 2. Start Docker
+To use an existing collection, replace `./library` below with its absolute path, such as `/srv/books`. Leave `/libraries/books` on the right as it is.
 
-Docker Compose must be installed on the server. Both amd64 and arm64 are supported. Create `compose.yaml` in the deployment folder:
+## 2. Start the server
+
+Save this as `compose.yaml` in the deployment folder. The default user `1000:1000` needs read/write access to the data folder and read access to the books. [Adjust permissions](en-US-Configuration) first if your NAS uses different IDs.
 
 ```yaml
 services:
@@ -30,24 +32,17 @@ services:
     volumes:
       - ./data/storage:/app/storage
       - ./library:/libraries/books
-    stop_grace_period: 60s
 ```
 
-Run this command in that folder:
+Run `docker compose up -d` in the same folder. Allow time for the first image download and setup. The web page may take a while to respond after the container starts.
 
-```bash
-docker compose up -d
-```
+## 3. Open a book
 
-Open `http://server-address:3000`, for example `http://192.168.1.10:3000`. The first startup may take a while.
+Visit `http://192.168.1.10:3000` in a browser, replacing the example IP with your server’s LAN address.
 
-To use an existing collection, replace `./library` with its folder. For ports, folder permissions, or startup problems, see [Configuration](en-US-Configuration).
+1. Enter a display name, login account and password. Choose **Create Account**. Keep the login account handy for signing in.
+2. Add a library named Study. Enter `/libraries/books` and select **Single books**.
+3. Choose **Add**, then **Confirm** on the list. Allow a little time for the first import.
+4. Open the home page, select the cover among recent additions and choose **Start reading**.
 
-## 3. Add a library and start reading
-
-1. Create an administrator account in the setup wizard. There is no default account or password.
-2. Add `/libraries/books` as a library and choose how files are organized; see the [folder examples](en-US-Import-Guide#choose-how-files-are-organized).
-3. Put books in the server's `library` folder and wait for scanning. Use **Continue import** to load remaining content.
-4. Open a book in your library and choose the file or volume to read.
-
-Next: [Importing and Organizing](en-US-Import-Guide) · [Reading and Listening](en-US-User-Guide)
+Before adding a whole series, [compare the two folder layouts](en-US-Import-Guide).

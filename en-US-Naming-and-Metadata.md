@@ -1,17 +1,31 @@
-# Naming and Metadata
+# Titles, authors and covers
 
-[Home](Home) · [Importing and Organizing](en-US-Import-Guide) · [Supported Formats](en-US-Supported-Formats) · [简体中文](zh-CN-Naming-and-Metadata)
+[Home](Home) · [简体中文](zh-CN-Naming-and-Metadata)
 
-To correct titles, authors, and covers, you can name files and folders consistently, add an OPF sidecar, edit information in the app, or apply results from an online search. This page explains what each method changes and which metadata files scanning actually reads.
+If the book opens and you only need to fix a typo, choose **Edit** from the book menu and save. The original filename stays the same.
 
-- [Books, resources, and tracks](#books-resources-and-tracks)
-- [Defining titles and authors](#defining-titles-and-authors)
-- [Folder layouts](#folder-layouts-to-copy)
-- [Metadata support by format](#what-scanning-reads-for-each-format)
-- [App editing, online recognition, and OPF examples](#adding-and-correcting-information)
-- [Source priority](#which-source-wins)
-- [Applying changes and saving to files](#applying-changes-and-saving-to-files)
-- [Troubleshooting](#why-information-is-missing-or-unchanged)
+## Choose where the change should appear
+
+| What needs fixing | Where to edit |
+| --- | --- |
+| Title, author, series, tags or cover in the library | Choose **Edit** on the whole book. |
+| Title, number, description or publication details of volume two | Open the work and choose **Edit** on the second volume. |
+| Cover of volume two only | Choose **Upload cover** on that volume. |
+| Audiobook narrator | Edit the audio resource. Keep the author on the whole book. |
+
+Manually saved fields are protected, even if you deliberately cleared them. Edit them again to change your choice. A rescan usually preserves it.
+
+## Before you import
+
+For a plain text book, try `Seaside Author：Lin Zhou.txt`. Putting the author on the first line of the story won’t populate the author field.
+
+For a series, put `metadata.opf` in the work folder and save volume-specific details in files matching each volume, such as `Spring.opf` beside `Spring.epub`. For a few isolated corrections, editing in the app is usually quicker.
+
+## Find an example
+
+- [Books, resources and tracks](#books-resources-and-tracks) · [Names](#defining-titles-and-authors) · [Folder layouts](#folder-layouts-to-copy)
+- [Online results and OPF examples](#adding-and-correcting-information) · [Source priority](#which-source-wins) · [Saving to files](#applying-changes-and-saving-to-files)
+- [Format reference](#what-scanning-reads-for-each-format) · [Missing information](#why-information-is-missing-or-unchanged)
 
 ## Books, resources, and tracks
 
@@ -154,99 +168,19 @@ Story A is a single-file resource; Story B's tracks form one folder resource. `C
 
 Consecutive, equally padded page and track numbers are convenient in file managers and other software; zero padding is not mandatory for import. Audio can also contain disc and track number tags, so keep those consistent with filenames.
 
-## What scanning reads for each format
-
-**Embedded metadata** lives inside the publication. A **sidecar** is a separate metadata file beside it. This table describes scanning and import; individual fields must actually exist and be readable.
-
-| Format | Embedded information automatically read by scanning | Sidecar support | Main fields and limits |
-| --- | --- | --- | --- |
-| EPUB | OPF inside the EPUB | OPF | Title, authors, description, tags, language, publisher, publication date, identifier/ISBN, series/index, and cover references. The package OPF is located through EPUB container information, not an arbitrary XML placed beside it |
-| FB2 | title-info, publish-info, document-info, and related elements in description | OPF | Title, authors, description, genre tags, language, publication information, identifier, and series/index; author information is not extracted from body text |
-| MOBI / AZW / AZW3 / PRC | Readable publication metadata inside the file | OPF | Can supply title, authors, language, publication information, identifier/ISBN, description, tags, covers, and other available fields; availability varies by file. DRM is unsupported |
-| TXT | Encoding and limited language detection; no title, author, or description extraction from the body | OPF | Supply title and author through names, OPF, or app editing. Writing “Author: Someone” at the start of the text does not populate the author field |
-| PDF | Info dictionary and XMP | OPF | Title, authors, description, and keywords; XMP can also supply language, publisher, publication date, identifier/ISBN. No OCR or body-text search is used |
-| CBZ / comic ZIP | `ComicInfo.xml` inside the archive | OPF | Title, Writer (Penciller if missing), Summary, Series, Publisher, and Tags (Genre if missing). Volume/Number are parsed, but not every parsed value is applied to displayed book fields |
-| CBR / comic RAR | Current scanning does not extract archived `ComicInfo.xml` | OPF | Importable pages do not imply readable embedded metadata; use names or OPF for titles and authors |
-| Image comic folder | Folder name; the first image in reading order can supply a cover when no valid metadata cover exists | Directory OPF | Scanning does not automatically read a `ComicInfo.xml` beside the images, or use image EXIF/IPTC as book information |
-| Audio files / multi-track audiobooks | Supported audio tags, artwork, and chapters | File or directory OPF | Album, author, narrator, series/volume number, track titles, and other available fields. Format and tag-version support varies; unreadable or absent optional information remains unknown |
-
-### PDF field mapping
-
-| PDF information | Use in the app |
-| --- | --- |
-| Info `/Title`; XMP `dc:title` | Title |
-| Info `/Author`; XMP `dc:creator` (or PDF Author) | Authors |
-| Info `/Subject`; XMP `dc:description` | Description |
-| Info `/Keywords`; XMP `dc:subject` | Tag candidates; do not assume every keyword string becomes separate tags |
-| XMP `dc:language`, `dc:publisher`, `dc:date`, `dc:identifier` | Language, publisher, valid publication date, and identifier; an ISBN-marked identifier can supply ISBN |
-
-Each valid XMP field takes priority over its Info counterpart; missing values fall back to Info. Blank titles and placeholders such as “Untitled” may be ignored.
-
-### Audiobook tags
-
-| Information to supply | Common readable tag keys |
-| --- | --- |
-| Album / work-title candidate for a single-file audiobook | `album`, MP4 `©alb`, ID3 `TALB` |
-| Track title | `title`, MP4 `©nam`, ID3 `TIT2` |
-| Author candidate | `albumartist` / `album artist`, MP4 `aART` / `©ART`, `artist`, ID3 `TPE1` / `TPE2` |
-| Narrator | `narrator`, `readby`, `reader`, `composer`, ID3 `TCOM` |
-| Disc / track number | `discnumber` / `disk` / `TPOS`; `tracknumber` / `trkn` / `TRCK` |
-| Series / volume number | Readable `series`, `series_name`, `seriesname`, and `volume`, `series_index`, and related tags |
-
-Current import has tag readers for supported MP3, FLAC, M4A/M4B, WAV, AIFF, and related inputs. Importing audio such as AAC, OGG, or OPUS does not guarantee that scanning reads its tags. These are candidate keys used across different formats, not a requirement to write every key into every file.
-
-**A multi-track folder's title comes from its folder name or directory OPF, not one track's `album`.** A single audio file can use `album` as a title candidate; `title` primarily labels the track. Valid, non-generic, unique track titles can appear in the list; otherwise filenames are used. Author and narrator are separate fields. If artist contains a voice actor, that person may be recognized as the author; correct it through OPF or app editing.
-
-### Minimal `ComicInfo.xml` example
-
-Save this as UTF-8 `ComicInfo.xml` **inside** a CBZ/ZIP together with the page images:
-
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<ComicInfo>
-  <Title>Example Comic Vol.1</Title>
-  <Series>Example Comic</Series>
-  <Number>1</Number>
-  <Writer>Alex Smith</Writer>
-  <Penciller>Jamie Lee</Penciller>
-  <Summary>The first volume's description.</Summary>
-  <Publisher>Example Press</Publisher>
-  <Tags>Adventure, Fantasy</Tags>
-</ComicInfo>
-```
-
-Current scanning takes Writer as the author candidate, falling back to Penciller; it does not merge every creative role into the author field. Parsing Number and related fields does not mean every value is applied to book or resource display fields. Use resource editing or OPF to specify a volume number reliably. Putting the same XML inside a CBR, in an image folder, or naming it `Book.xml` does not produce the same automatic import behavior.
-
-### Explicit reading, writing, and scanning are different operations
-
-The app's **Recognize** action searches online sources and applies candidates; it is not an importer for arbitrary XML/JSON files. Explicit file-metadata interfaces can read files such as a directory's `ComicInfo.xml` or write selected formats. That does not extend automatic scanning support, or imply a matching button exists on every page. For ordinary use, follow the app editing, online recognition, and OPF methods below.
-
-`.nfo`, `metadata.json`, and arbitrary `Notes.txt` / `Book.xml` files are not universal automatic metadata sources. If a TXT file meets scan rules, it may become another publication instead of describing the adjacent book. Use the exact OPF names below; on NAS/Linux, match the illustrated case rather than relying on Windows case tolerance.
-
 ## Adding and correcting information
 
-### Method 1: Edit in the app
+### Find a cover or description online
 
-These instructions use the web interface and require the relevant management permission.
+1. Configure sources under **Account & Settings → Smart Organization**. In the development build, open **Identification Settings**.
+2. Choose **Recognize** on a book or volume and search by title. Compare author, edition and cover.
+3. Select only the fields you want. To replace the cover, leave your existing title and description unchecked. Fields marked as belonging to the whole book, such as author, series and tags, affect the entire work.
 
-1. Open the whole book's action menu and choose **Edit** to open its metadata editor. Enter title, author, series name/index, tags, and description. Select or remove a custom cover, then save.
-2. To change only one volume, use that resource's **Edit** action. Enter its volume title/number, description, publisher, publication date, language, ISBN, and identifier; audio resources also expose narrator. This form has no independent author or tag input; those fields belong to the whole book.
-3. Use **Upload cover** on the resource menu to replace that resource's cover. Editing the whole book's cover does not replace this action. An ordinary intermediate folder's editor mainly changes that folder's title, description, and cover; it is not the whole-book editor.
+Automatic processing of new additions starts when you enable it. Schedule older books separately. With local metadata preferred, automatic enrichment generally fills gaps. AI may still correct unprotected titles and authors.
 
-Manually saved fields, including deliberately cleared values, are protected from simple replacement by later local recognition or rescanning. Correct a manual value by saving it again in the appropriate editor, or explicitly selecting and applying the required field in online recognition. Changing a displayed title does not rename the source file.
+### Save details beside the book
 
-### Method 2: Search online and select fields
-
-1. Open **Settings → Smart Organization**, configure and enable the required sources, and check their global order. AI requires additional configuration and enabling.
-2. Choose **Recognize** from the whole book or selected resource's action menu. Check the target, enter title keywords, and search.
-3. Compare candidate titles, authors, covers, and other information. Choose the correct result, select the fields to apply, and apply them. Resource recognition can also show explicitly labeled whole-book author, series, and tag fields. Selecting those changes the whole book, not an independent resource author.
-4. Configure scheduled recognition or automatic processing of newly added books if needed. Scanning files is not the same as online recognition, and enabling processing for new additions does not immediately process the entire historical library.
-
-With **Prefer local metadata** enabled, automatic organization mainly fills missing values in other fields; AI can correct unprotected titles and authors. Manual application follows your selected fields, so review the default selection before applying. Check organization records for recognition failures and import records for import failures; they are separate tasks.
-
-### Method 3: Add an OPF sidecar
-
-OPF is a separate UTF-8 XML file that supplies metadata to the formats above without rebuilding the original book. Minimal title/author example:
+OPF is a separate UTF-8 XML file that adds details alongside the original book. This example supplies a title and author.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -339,7 +273,7 @@ Keep OPF files within 2 MiB and omit DOCTYPE/entity declarations. Escape `&` and
 
 ## Which source wins?
 
-The default local order is **OPF file → embedded metadata → file path (the object's own name)**. Adjust and save it under **Settings → Smart Organization → Local metadata recognition order**. “File path” does not mean inferring an author from the entire ancestor path.
+The default local order is **OPF file → embedded metadata → file path (the object's own name)**. Adjust and save it under **Settings → Smart Organization → Identification Settings → Local metadata recognition order**. “File path” does not mean inferring an author from the entire ancestor path.
 
 Each field independently takes the first valid value in priority order, falling back only when missing. For example, `Collected Stories.epub` embeds title “Collected Stories” and author “Alex Smith,” while `Collected Stories.opf` supplies only title “Collected Stories (Collector's Edition)”:
 
@@ -357,7 +291,7 @@ Manual field protection, whole-book/resource ownership, and online fill-missing 
 ### After adding OPF or changing files
 
 1. Finish writing the OPF, publication, and referenced images into the actual library directory. Confirm that the server can read them; in Docker this must be the mounted library location.
-2. Wait for automatic scanning or start a scan in library settings. To complete or retry an import, use **Continue import** at the corresponding content entry and check **Import Record**.
+2. Wait for the automatic scan or [scan manually and check import history](en-US-Import-Guide).
 3. Wait for import and local recognition to finish, then refresh the whole-book and target-resource details. A visible file does not mean all metadata processing has completed.
 4. Run **Recognize** or check organization records if you also need online enrichment. Rescanning does not mean querying every online source again.
 
@@ -372,6 +306,75 @@ Use the editor when only display information needs correction. Moving or renamin
 | Explicit file-metadata writeback | A separate operation modifying selected files or sidecar targets, limited by supported formats, fields, and permissions. Read support does not imply write support |
 
 Automatic OPF saving observes changes after enabling; it does not immediately export the whole library. Already queued work continues after disabling it. If queue capacity is exceeded, system metadata can still be saved while that batch's OPF work is discarded with a system warning. “Saved in the app” therefore does not prove the OPF exists on disk. A read-only library cannot accept sidecar writes; check processing results and logs.
+
+## What scanning reads for each format
+
+**Embedded metadata** lives inside the publication. A **sidecar** is a separate metadata file beside it. This table describes scanning and import; individual fields must actually exist and be readable.
+
+| Format | Embedded information automatically read by scanning | Sidecar support | Main fields and limits |
+| --- | --- | --- | --- |
+| EPUB | OPF inside the EPUB | OPF | Title, authors, description, tags, language, publisher, publication date, identifier/ISBN, series/index, and cover references. The package OPF is located through EPUB container information, not an arbitrary XML placed beside it |
+| FB2 | title-info, publish-info, document-info, and related elements in description | OPF | Title, authors, description, genre tags, language, publication information, identifier, and series/index; author information is not extracted from body text |
+| MOBI / AZW / AZW3 / PRC | Readable publication metadata inside the file | OPF | Can supply title, authors, language, publication information, identifier/ISBN, description, tags, covers, and other available fields; availability varies by file. DRM is unsupported |
+| TXT | Encoding and limited language detection; no title, author, or description extraction from the body | OPF | Supply title and author through names, OPF, or app editing. Writing “Author: Someone” at the start of the text does not populate the author field |
+| PDF | Info dictionary and XMP | OPF | Title, authors, description, and keywords; XMP can also supply language, publisher, publication date, identifier/ISBN. No OCR or body-text search is used |
+| CBZ / comic ZIP | `ComicInfo.xml` inside the archive | OPF | Title, Writer (Penciller if missing), Summary, Series, Publisher, and Tags (Genre if missing). Volume/Number are parsed, but not every parsed value is applied to displayed book fields |
+| CBR / comic RAR | Current scanning does not extract archived `ComicInfo.xml` | OPF | Importable pages do not imply readable embedded metadata; use names or OPF for titles and authors |
+| Image comic folder | Folder name; the first image in reading order can supply a cover when no valid metadata cover exists | Directory OPF | Scanning does not automatically read a `ComicInfo.xml` beside the images, or use image EXIF/IPTC as book information |
+| Audio files / multi-track audiobooks | Supported audio tags, artwork, and chapters | File or directory OPF | Album, author, narrator, series/volume number, track titles, and other available fields. Format and tag-version support varies; unreadable or absent optional information remains unknown |
+
+### PDF field mapping
+
+| PDF information | Use in the app |
+| --- | --- |
+| Info `/Title`; XMP `dc:title` | Title |
+| Info `/Author`; XMP `dc:creator` (or PDF Author) | Authors |
+| Info `/Subject`; XMP `dc:description` | Description |
+| Info `/Keywords`; XMP `dc:subject` | Tag candidates; do not assume every keyword string becomes separate tags |
+| XMP `dc:language`, `dc:publisher`, `dc:date`, `dc:identifier` | Language, publisher, valid publication date, and identifier; an ISBN-marked identifier can supply ISBN |
+
+Each valid XMP field takes priority over its Info counterpart; missing values fall back to Info. Blank titles and placeholders such as “Untitled” may be ignored.
+
+### Audiobook tags
+
+| Information to supply | Common readable tag keys |
+| --- | --- |
+| Album / work-title candidate for a single-file audiobook | `album`, MP4 `©alb`, ID3 `TALB` |
+| Track title | `title`, MP4 `©nam`, ID3 `TIT2` |
+| Author candidate | `albumartist` / `album artist`, MP4 `aART` / `©ART`, `artist`, ID3 `TPE1` / `TPE2` |
+| Narrator | `narrator`, `readby`, `reader`, `composer`, ID3 `TCOM` |
+| Disc / track number | `discnumber` / `disk` / `TPOS`; `tracknumber` / `trkn` / `TRCK` |
+| Series / volume number | Readable `series`, `series_name`, `seriesname`, and `volume`, `series_index`, and related tags |
+
+Current import has tag readers for supported MP3, FLAC, M4A/M4B, WAV, AIFF, and related inputs. Importing audio such as AAC, OGG, or OPUS does not guarantee that scanning reads its tags. These are candidate keys used across different formats, not a requirement to write every key into every file.
+
+**A multi-track folder's title comes from its folder name or directory OPF, not one track's `album`.** A single audio file can use `album` as a title candidate; `title` primarily labels the track. Valid, non-generic, unique track titles can appear in the list; otherwise filenames are used. Author and narrator are separate fields. If artist contains a voice actor, that person may be recognized as the author; correct it through OPF or app editing.
+
+### Minimal `ComicInfo.xml` example
+
+Save this as UTF-8 `ComicInfo.xml` **inside** a CBZ/ZIP together with the page images:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<ComicInfo>
+  <Title>Example Comic Vol.1</Title>
+  <Series>Example Comic</Series>
+  <Number>1</Number>
+  <Writer>Alex Smith</Writer>
+  <Penciller>Jamie Lee</Penciller>
+  <Summary>The first volume's description.</Summary>
+  <Publisher>Example Press</Publisher>
+  <Tags>Adventure, Fantasy</Tags>
+</ComicInfo>
+```
+
+Current scanning takes Writer as the author candidate, falling back to Penciller; it does not merge every creative role into the author field. Parsing Number and related fields does not mean every value is applied to book or resource display fields. Use resource editing or OPF to specify a volume number reliably. Putting the same XML inside a CBR, in an image folder, or naming it `Book.xml` does not produce the same automatic import behavior.
+
+### Explicit reading, writing, and scanning are different operations
+
+The app's **Recognize** action searches online sources and applies candidates; it is not an importer for arbitrary XML/JSON files. Explicit file-metadata interfaces can read files such as a directory's `ComicInfo.xml` or write selected formats. That does not extend automatic scanning support, or imply a matching button exists on every page. For ordinary use, follow the app editing, online recognition, and OPF methods above.
+
+`.nfo`, `metadata.json`, and arbitrary `Notes.txt` / `Book.xml` files are not universal automatic metadata sources. If a TXT file meets scan rules, it may become another publication instead of describing the adjacent book. Follow the [OPF naming rules](#opf-names-and-lookup-order). Match the example capitalization on NAS and Linux.
 
 ## Why information is missing or unchanged
 

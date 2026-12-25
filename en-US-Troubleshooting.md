@@ -2,66 +2,54 @@
 
 [Home](Home) · [简体中文](zh-CN-Troubleshooting)
 
-## The server will not open or my phone cannot connect
+## My phone won’t connect or sign-in stalls
 
-Check that Ermao Books is running and that the address and port are correct. Use your NAS or computer's address on your phone, such as `http://192.168.1.10:3000`, not `localhost`. At home, first connect to the same local network. Away from home, you need an externally reachable address or a connection to your home network.
+Open the computer’s server URL in your phone browser. Replace `localhost` with the server’s LAN address and include the port.
 
-If only the domain fails, try the local address, then check domain forwarding and certificates on the NAS.
+- **The page won’t open** — Join the same LAN and check the port. If the local IP works but the domain fails, check the proxy and certificate.
+- **The sign-in page opens** — Enter your login account. The username shown in the sidebar can be different.
+- **The scanner keeps waiting** — Check the computer for the device name and **Allow sign-in**. Generate a new code if it expired. If QR sign-in is missing, [check both versions](en-US-Installation).
 
-## Startup fails
+## Docker started but the page won’t open
 
-Check for an occupied port, a full disk, or missing read/write access to the app-data folder. Docker users can run these commands in the deployment folder:
+First startup takes time to prepare files. Check the service and recent output in the deployment folder.
 
 ```bash
 docker compose ps
 docker compose logs --tail=100 web
 ```
 
-See [Common Settings](en-US-Configuration) for ports and permissions. Do not empty the data folder to try to fix startup.
+Check for a port conflict, low disk space or missing write access to `data/storage`. [Review ports and permissions](en-US-Configuration) and keep the data folder intact.
 
-## I cannot find my library folder
+## A folder or book is missing
 
-On Docker, mount the folder first, then select the corresponding path inside the app. With the Quick Start, enter `/libraries/books`, not the server's `library` path. On fnOS, put books in the `shuku.library` shared folder and likewise choose `/libraries/books` in the app.
+| Symptom | First check |
+| --- | --- |
+| Empty folder picker | In Docker, check the right side of the mount. On fnOS, save Accessible Files permissions and restart. |
+| Empty library after an upgrade | Pause scanning. Check the [old fnOS share migration](en-US-Installation). Paths stay unchanged. |
+| A few files missing | Search [import history](en-US-Import-Guide) for the filename. Check extensions, minimum size and exclusions. |
+| One work split into many books | Compare first-level folders with the selected layout. |
+| Book listed but unreadable | Check access to the original, then try another [file of the same type](en-US-Supported-Formats). |
+| Wrong author or cover | Check [metadata sources](en-US-Naming-and-Metadata) and whether you edited the work or a volume. |
 
-## Files are missing or only partly imported
+In the development build, **Library health** also lists missing files, damaged files, missing information and gaps in a series. Compare originals before acting on duplicate titles. They may be different editions.
 
-1. Check that the library is enabled and its original folder is accessible.
-2. Check its allowed extensions, minimum file size, and ignored-file rules.
-3. Open **Settings → Library Sources & Imports → Import Record** to check task status.
-4. Fix the problem, then rescan or use **Continue import** for incomplete content.
+## My position is different on another device
 
-Do not repeatedly copy the same files. If volumes are split into separate books or unrelated books are grouped together, check your organization mode against the [folder examples](en-US-Import-Guide#choose-how-files-are-organized).
+Check the server, account and volume on both devices. Let the first save online, then open **Continue** on the second. Third-party readers keep their own progress for OPDS downloads.
 
-## A listed book will not open
+## Kindle delivery or OPDS fails
 
-Check that the original file is still in place, complete, undamaged, and free of DRM. Try another book in the same format first; if only one fails, check that file. Ebooks may need time to download on first opening. Comic archives must be complete and unencrypted. If imported audio will not play, try another device or audio format.
+Check the sending queue, then [verify the approved sender, delivery address and size limit](en-US-User-Guide). For OPDS, copy the full URL from settings and check the server is reachable from the reader’s network.
 
-## Progress has not synced
+## I forgot my password
 
-Check that both devices use the same server and account and are opening the same file or volume. Restore connectivity and allow progress to save before continuing on another device. Third-party OPDS readers do not sync progress back to Ermao Books.
+Request a reset on the sign-in page. Ask the administrator to find `password-reset/reset-password.html` in the application data folder. With the Docker example the path is `data/storage/password-reset/reset-password.html`.
 
-## My Kindle has not received a book
+Follow the link in the file to set a new password. It works **once within 30 minutes**. Keep the file, link and screenshots private.
 
-Check the sending history for errors. Verify the sending account, Kindle recipient address, and Amazon's approved-sender list. Send only EPUB or PDF files, within the configured limit, the email provider's limit, and 50 MB. Kindle processing and delivery may take time after a successful send.
+## The version didn’t change
 
-## A third-party reader cannot connect
+Check the running version in **About**. A downloaded update still needs installation. The fnOS package version may differ. If the service stays down, keep the data and startup logs and [review the update steps](en-US-Installation).
 
-Check that **Settings → OPDS** is enabled, and copy the OPDS address provided on that page. The reader must be able to reach it; use your Ermao Books account and password. First confirm server access on the same device, then check the reader's settings.
-
-## Forgotten password
-
-1. Select the password-reset link beside the password field on the sign-in page and submit the requested information.
-2. Ask the server administrator to find `password-reset/reset-password.html` inside the app-data folder. With the Quick Start, this is `data/storage/password-reset/reset-password.html` on the server. On fnOS, look in the application's `storage` data folder, not the shared library.
-3. Open the link in that file and set a new password. It expires after 30 minutes and can only be used once.
-
-Contact your administrator if you cannot access server files. Do not share the reset file or link publicly.
-
-## An update failed or the version did not change
-
-Refresh the status in **Settings → About** and follow the error message to check connectivity, disk space, or permissions. After downloading, select **Update now** and confirm; downloading alone does not install. See [Update the server](en-US-Installation#update-the-server).
-
-If installation fails and the service does not return, keep the data, check container logs, and contact the administrator or report the problem. Do not delete app data, manually remove update markers, or repeatedly reinstall. The fnOS package version may differ from the running app; check Ermao Books **About**.
-
-## Get help
-
-In [GitHub Issues](https://github.com/GMD170629/ermao-library/issues), include the version, device, installation method, steps, and the error text or a screenshot. Attach only relevant log excerpts and hide passwords, reset links, and other private information. QQ group: `154560969`.
+When [reporting an issue](https://github.com/GMD170629/ermao-library/issues), include the version, deployment method, device, steps and exact error. Hide credentials, QR codes and private paths in screenshots and log excerpts.

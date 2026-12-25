@@ -1,55 +1,55 @@
-# Importing and Organizing
+# Importing books and volumes
 
 [Home](Home) · [简体中文](zh-CN-Import-Guide)
 
-## Add a library
-
-On the web, open **Settings → Library Sources & Imports → Library**, add a library, and choose its folder and file organization. With our Docker Quick Start, select `/libraries/books`.
-
-Try a few books before importing your whole collection. Once the library contains imported entries, its root path and organization mode cannot be changed directly.
-
-## Choose how files are organized
-
-| Mode | Best for | What you see |
-| --- | --- | --- |
-| Single books | Showing each file as a separate book | Files in subfolders also appear separately; an image or audio folder can form one comic or audiobook |
-| Volumes | Keeping a series or multiple volumes together | Each first-level folder becomes a book with files and folders to browse inside; individual files at the root remain separate books |
-
-For example:
+Should two volumes sit side by side, or behind one cover? Try the same folder with either layout in mind.
 
 ```text
-library/
-  Essays.epub
-  Long Novel/
-    01.epub
-    02.epub
-  Audio Story/
-    001.mp3
-    002.mp3
+Study/
+  Seaside.txt
+  Mountain Walks/
+    01 Spring.epub
+    02 Summer.epub
 ```
 
-With **Volumes**, open “Long Novel” to choose either volume. With **Single books**, the two EPUBs appear separately. Put audiobook tracks in the same folder and number them `001`, `002`, and so on. Multi-disc tracks can use subfolders such as `CD1` and `CD2`; keep different stories in separate folders.
+| Layout for Study | What appears |
+| --- | --- |
+| Single books | Three books. Each EPUB gets its own entry, even in a subfolder. |
+| Volumes | Two books. Open Seaside directly or choose a volume inside Mountain Walks. |
 
-Number comic images as `001.jpg`, `002.jpg`, and so on, or use CBZ/ZIP or CBR/RAR image archives. See [Supported Formats](en-US-Supported-Formats).
+**Volumes groups by the first folder below the library root.** If those folders are categories like Fiction and History, choose Single books. Alternatively, add Fiction as a library with one folder per work. Try a small sample first. A populated library locks its path and layout.
 
-To supply a title and author through a name, use an explicit marker such as `Book Author：Alex Smith.epub`. For complete book, volume, comic, and audiobook layouts, plus OPF, ComicInfo, and embedded-metadata support, see [Naming and Metadata](en-US-Naming-and-Metadata).
+## Add a folder
 
-## Add or upload files
+Choose **Add library** during setup. From the home page, open **Account & Settings** at the bottom left.
 
-- **Files already on the server:** put them in an added library folder and wait for scanning.
-- **Upload from your computer:** use the web upload action and choose a folder inside an enabled, writable library.
-- **Content is incomplete:** use **Continue import** for that content, then check **Import Record** for progress or errors.
+- **v1.8.0** — Library Sources & Imports → Library → Add library.
+- **Development build** — Library settings → Library sources → Add library.
 
-Titles, authors, and covers may appear after the files become visible. A missing cover does not necessarily mean the import failed.
+Enter a name such as Study, select a folder the server can read and pick the layout above. In the wizard, select **Add**, then **Confirm** on the library list.
 
-## Organize and rescan
+## Bring in the books
 
-Search and filter your library, and add books to shelves. Open a book's management actions to edit its title, author, tags, or cover. Configure automatic information sources in **Settings → Smart Organization**.
+If the files are already in the folder, wait for the scan. For files on your computer, choose **Upload Books** and a writable destination. You only need to do one of these.
 
-Rescanning updates changes in your folders; it does not move or rename original files. Both automatic and manual scans can remove entries for files confirmed missing. If a NAS folder disconnects, restore access before scanning. Records are retained for folders that could not be read.
+**Seeing zero books at first?** Scanning and importing are separate jobs. Look up the filename, wait for its import to finish and check the recent additions on the home page. Before scanning manually, check that the disk is online and the folder opens. A scan can remove entries confirmed missing.
 
-Moving or renaming files does not guarantee that their progress and associated information will follow. Back up before bulk changes. When deleting a book or file, check whether the confirmation includes deleting original files.
+| Task | v1.8.0 | Development build |
+| --- | --- | --- |
+| Check progress or failures | Library Sources & Imports → Import Record | Tasks and history |
+| Scan a folder | Library Sources & Imports → Library → Scan | Library settings → Library sources → Scanning and indexing → Scan now |
 
-## A file is missing
+## Comics and audiobooks
 
-Check that the library is enabled, the file is in the correct folder, and its size and extension meet the library's scan rules. Check ignored-file rules and **Import Record**, then retry. Avoid repeatedly uploading the same file or simply changing its extension. See [Troubleshooting](en-US-Troubleshooting).
+Keep the pages or tracks of one book together. Even with Single books, a folder of images or tracks can form one book.
+
+```text
+Comics/Small Town/001.jpg
+Comics/Small Town/002.jpg
+
+Audiobooks/Night Flight/CD1/001.mp3
+Audiobooks/Night Flight/CD1/002.mp3
+Audiobooks/Night Flight/CD2/001.mp3
+```
+
+Add Comics and Audiobooks as separate libraries. Pad numbers to the same width and give each story its own folder. If the grouping looks right but a title or cover is wrong, [edit the book details](en-US-Naming-and-Metadata).

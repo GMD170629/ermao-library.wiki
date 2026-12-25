@@ -1,56 +1,44 @@
-# Reading and Listening
+# Mobile sign-in, reading and listening
 
 [Home](Home) · [简体中文](zh-CN-User-Guide)
 
-## Find a book or continue reading
+Already signed in on a computer? Scan a code to connect your phone without retyping the server address and password.
 
-Search by title or author, and narrow the results with filters and shelves. Open a book and choose its file or volume. Use **Continue reading** for something you have already started. To add books, see [Importing and Organizing](en-US-Import-Guide).
+## Connect an Android phone
 
-## Ebooks, PDFs, and comics
+1. **On the computer**, open **Account & Settings → Personal Information → Connect a phone**. Leave the code on screen.
+2. **On the phone**, open the [updated Android app](https://github.com/GMD170629/ermao-library/releases), choose QR sign-in and allow camera access. You can also select a QR image from your photos.
+3. **Back on the computer**, check the device name. If you recognize the phone and started this request, choose **Allow sign-in**. The library opens on the phone.
 
-Open the reading menu to browse the contents, jump to a position, add a bookmark, or change display settings. Ebooks offer font size and theme options; PDFs and comics have their own zoom, paging, and reading modes. Available options vary by format and device.
+The upload code transfers books. For sign-in, always use **Connect a phone**.
 
-On a computer, use the onscreen controls or keyboard to turn pages. On a phone, tap or swipe. A large ebook may need time to finish downloading the first time you open it; keep the connection available.
+**Away from your computer?** Enter the server address, login account and password. Try the address in a mobile browser first, for example `http://192.168.1.10:3000`. Replace the IP with your server’s address. On a phone, `localhost` means the phone itself.
 
-Sign in to the same server and account to sync reading and listening positions between the web and the app. When another device has newer progress, follow the prompt to choose whether to jump there. Read status is separate from your reading position; marking a book unread does not erase the position.
+**On iPhone or iPad**, open the same address in Safari and choose **Share → Add to Home Screen**. Full web app installation and caching require HTTPS. Away from home, use a connection back to your home network or a reachable HTTPS address.
 
-## Listen to audiobooks
+## Pick up where you left off
 
-Choose an audiobook and start playback. You can pause, skip forward or back, switch chapters and tracks, change speed, and set a sleep timer. For books with multiple volumes, select the volume you want; each saves its own progress.
+Select a **cover** among the recent additions on the home page. Choose a volume if needed, then **Start reading**. Next time, look under **Continue** on the home page.
 
-If an imported file will not play, try another audio file or device. See [Supported Formats](en-US-Supported-Formats) for compatibility.
+- **Ebooks** — Open the reading menu to jump between chapters, change text size or theme and bookmark a passage.
+- **Comics and PDFs** — Check how a full page fits before changing zoom or page turning options.
+- **Audiobooks** — Choose a volume, start playback and jump by chapter or track. Try a slower speed and a sleep timer at night.
 
-## Using your phone
+Let the first device save progress online. Open the same volume under the same account on the second device and accept the newer position when prompted. Clearing the read flag preserves your place.
 
-- **Android app:** download the APK from [Installation](en-US-Installation), enter a server address your phone can reach, such as `http://192.168.1.10:3000`, and sign in. Do not use the phone's own `localhost`.
-- **Mobile browser:** open the same server address. On iPhone or iPad, use Safari.
-- **Add to your home screen:** choose **Install app** in a supported browser, or **Share → Add to Home Screen** in Safari. Full web-app installation and caching require HTTPS. A local HTTP address still works for ordinary browsing and reading.
+## Try reading offline before a trip
 
-Away from home, the local network address is usually unreachable. You need an externally reachable server address or a way to connect to your home network first.
+Download the volumes on the device you plan to take. Wait for completion in the download list, then disconnect briefly and open a volume. Later volumes still need their own downloads. The web app and Android app keep separate downloads. Browsers can clear cached data. Reconnect to sync progress.
 
-## Downloads and offline use
+## Send a book to Kindle
 
-Use a book or file's download action, then check the download list for progress, errors, and retry options. A pending download is not a saved file.
+1. An administrator sets up SMTP in **Email & Kindle → System SMTP**. In the development build, look under **External services**.
+2. Save your Kindle delivery address in **Email & Kindle → Kindle Settings**. The development build uses **Send to Kindle**.
+3. Add the sender to Amazon’s approved personal document email list.
+4. From the book details, send one EPUB or PDF at a time. Check the sending queue for the result.
 
-On Android, make sure the required files have fully downloaded before reading offline. Downloads cover only the saved files; signing in, finding new books on the server, and syncing progress still require a connection. Downloading one book or installing the web app does not make the entire library available offline.
+The attachment limit is 50 MB. Your server or email provider may set a lower limit. Kindle processing can take time after the email is sent.
 
-Browsers may clear cached reading files. Explicitly download and save files you want to keep. Web and Android download records are managed separately.
+## Browse with another reader
 
-## Send to Kindle
-
-1. On the web, open **Settings → Email & Kindle**. An administrator configures the sending email account's SMTP settings; each user enters their own Kindle email address.
-2. Add the sending address to Amazon's approved personal-document email list.
-3. Use a book's Kindle action and select an EPUB or PDF, one file per send.
-4. Check the sending history, then check your Kindle for delivery.
-
-Attachments are limited to 50 MB at most, and your configured limit or email provider may allow less. A successful send does not mean the Kindle has received the file yet.
-
-## Use another reading app
-
-An administrator enables **Settings → OPDS**, enters a public address the reading app can reach, and saves it. Copy the OPDS address shown on the page, add it as a catalog in a compatible reader, and sign in with your Ermao Books account.
-
-Third-party readers can browse, search, and download books. Their reading progress does not sync back to Ermao Books.
-
-## Accounts and permissions
-
-Use **Settings → Personal Information** to change your profile and password. Administrators use **User Management** to manage accounts and library access. Contact your administrator if you cannot see a management menu. For a forgotten password, see [Troubleshooting](en-US-Troubleshooting#forgotten-password).
+Ask the administrator to enable **OPDS** and save a public address the reader can reach. In the development build, look under **External services**. Copy the generated OPDS URL into your reader’s catalog settings and sign in with your Ermao Books account and password. You can browse, search and download. Progress in third-party readers stays in those readers.

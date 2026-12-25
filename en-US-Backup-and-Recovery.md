@@ -1,47 +1,30 @@
-# Backup and Recovery
+# Backup and recovery
 
 [Home](Home) · [简体中文](zh-CN-Backup-and-Recovery)
 
-## What to back up
+When moving disks, it’s easy to leave reading history behind. Your originals and your reading records live in separate places. Take both.
 
-| Content | Location in the Quick Start example |
-| --- | --- |
-| Accounts, settings, progress, and other app data | The entire `data/storage` folder |
-| Original ebooks, comics, PDFs, and audiobooks | `library` and every additional book folder |
-| Docker configuration | `compose.yaml` and `.env`, if present |
+| Keep | Docker quick start | fnOS package |
+| --- | --- | --- |
+| Accounts, settings, progress and covers | Entire `data/storage` folder | `storage` in the persistent app directory, `TRIM_PKGVAR/storage` |
+| Books, tracks, images and OPF files | `library` and every additional mount | All authorized book folders and any originals still in the old share |
+| Deployment details | `compose.yaml`, `.env` and running version | Version, port, folder paths and permissions |
 
-On fnOS, back up both the application's `storage` data folder and the `shuku.library` shared folder. App data is stored in the fnOS application's persistent-data location, separate from the shared library; confirm its location on your NAS.
+## Make a portable backup
 
-Keep a copy on another disk or device, rather than only on the same drive.
+1. Record the running version from **About**. Note the volume and position of a book you’ve read so you can check it later.
+2. Wait for uploads and imports to finish. Pause reading and playback. Run `docker compose stop web` in the deployment folder or stop the app in fnOS App Center.
+3. Copy everything in the table to another disk or device. Preserve paths and permissions. A database file alone is incomplete.
+4. Check the copies and run `docker compose start web` or start the app in App Center. Restrict access to backups because they contain private data and keys.
 
-## Create an in-app backup
+## Restore on the same server or a new one
 
-On the web, open **Settings → Data & System → Backup and Restore**, create a backup, and confirm that it appears successfully in the list.
+Stop the service and keep a separate copy of the current data. Restore the complete folders and configuration using the version recorded above. Check that each library path seen by the app still matches. On fnOS, pay attention to volume numbers after a disk change.
 
-This saves records such as book information, account permissions, reading progress, bookmarks, and settings. **It does not include original books or cover image files**, so it cannot replace a full folder backup. Backup files are stored inside the app-data directory; a disk failure may also destroy backups on that disk.
+Start the service, sign in, compare library counts and open the volume you noted earlier. Check your reading position. If a folder looks empty, verify mounts and permissions before scanning. For a rollback, restore the data saved before the upgrade.
 
-## Make a full backup
+## What the v1.8.0 web backup includes
 
-1. Pause imports and reading, then stop Ermao Books. For Docker, run this in the original deployment folder:
+Open **Account & Settings → Data & System → Backup and Restore** and choose **Backup**. It saves records such as metadata, tags, progress, configuration and cover indexes. **Original books and cover images are excluded.** The backup stays in the server’s data folder.
 
-   ```bash
-   docker compose stop web
-   ```
-
-2. Copy all app data, original book folders, and deployment configuration to your backup location.
-3. Start the app again:
-
-   ```bash
-   docker compose start web
-   ```
-
-On fnOS, stop and start the app through App Center. Do not copy just an individual database file while the app is running.
-
-## Restore
-
-**Keep a copy of your current data first. An in-app restore overwrites existing book information, progress, and related settings.**
-
-- **Restore an in-app backup:** select it under **Backup and Restore** and follow the confirmation prompts. Original book files are neither restored nor deleted by this operation. If an old backup is unsupported, keep it and restore it in a matching older installation first; do not force repeated imports.
-- **Restore complete folders:** stop the app, restore all app data, book folders, and deployment configuration, and use an app version matching the backup. Keep the same library paths used inside the app and check permissions before starting it.
-
-Afterward, check sign-in, book counts, file opening, and reading progress. To return to an older version, restore its matching full backup from before the update; do not open newer data directly with an older app.
+Restoring overwrites related records and requires compatible backup and database schema versions. Save current data first, then select or upload a backup and confirm. The development build has removed this feature. Use a complete backup when moving disks or changing versions.

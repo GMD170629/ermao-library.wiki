@@ -1,25 +1,25 @@
-# 二毛图书使用指南 · Ermao Books Guide
+# 二毛图书 · Ermao Books
 
-把 NAS 或家庭服务器里的电子书、漫画、PDF 和有声书，放在一起整理、阅读和收听。
+第一次用，先挑一本熟悉的书。等你能在电脑上打开它、换到手机接着读，再把整柜藏书加进来。
 
-## 简体中文
+| 从哪里开始 | 简体中文 | English |
+| --- | --- | --- |
+| 01 | [用 Docker 搭建书库](zh-CN-Quick-Start) | [Start with Docker](en-US-Quick-Start) |
+| 02 | [在飞牛上安装，或更新已有服务](zh-CN-Installation) | [Install on fnOS or update a server](en-US-Installation) |
+| 03 | [导入第一本书，整理分卷和音轨](zh-CN-Import-Guide) | [Import books, volumes and tracks](en-US-Import-Guide) |
+| 04 | [扫码登录手机，接着读或听](zh-CN-User-Guide) | [Pair a phone and resume reading or listening](en-US-User-Guide) |
 
-- **第一次使用**：[快速开始](zh-CN-Quick-Start) · [安装与更新](zh-CN-Installation)
-- **添加藏书**：[导入与整理](zh-CN-Import-Guide) · [命名与元数据](zh-CN-Naming-and-Metadata) · [支持格式](zh-CN-Supported-Formats)
-- **开始阅读**：[阅读、收听与手机使用](zh-CN-User-Guide)
-- **日常维护**：[常用设置](zh-CN-Configuration) · [备份与恢复](zh-CN-Backup-and-Recovery) · [常见问题](zh-CN-Troubleshooting)
+## 整理藏书 · Organize your collection
 
-## English
+- [哪些文件能打开？](zh-CN-Supported-Formats) · [Which formats work?](en-US-Supported-Formats)
+- [书名、作者或封面不对，怎么改？](zh-CN-Naming-and-Metadata) · [How do I fix titles, authors or covers?](en-US-Naming-and-Metadata)
 
-Organize, read, and listen to ebooks, comics, PDFs, and audiobooks stored on your NAS or home server.
+## 管理服务器 · Manage your server
 
-- **Getting started:** [Quick Start](en-US-Quick-Start) · [Installation and Updates](en-US-Installation)
-- **Add books:** [Importing and Organizing](en-US-Import-Guide) · [Naming and Metadata](en-US-Naming-and-Metadata) · [Supported Formats](en-US-Supported-Formats)
-- **Start reading:** [Reading, Listening, and Mobile Use](en-US-User-Guide)
-- **Maintenance:** [Common Settings](en-US-Configuration) · [Backup and Recovery](en-US-Backup-and-Recovery) · [Troubleshooting](en-US-Troubleshooting)
+- [添加硬盘目录、调整权限和端口](zh-CN-Configuration) · [Folders, permissions and ports](en-US-Configuration)
+- [换盘、备份与恢复](zh-CN-Backup-and-Recovery) · [Move or restore a library](en-US-Backup-and-Recovery)
+- [连不上、缺书或忘记密码](zh-CN-Troubleshooting) · [Connection, import and sign-in problems](en-US-Troubleshooting)
 
-## 下载与帮助 · Downloads and Help
+网页步骤以 [v1.8.0](https://github.com/GMD170629/ermao-library/releases/tag/v1.8.0) 为准。开发版有差异的地方单独标出。
 
-[官网 · Official site](https://embook.xyz/) · [下载与更新记录 · Releases](https://github.com/GMD170629/ermao-library/releases) · [问题反馈 · Report a problem](https://github.com/GMD170629/ermao-library/issues) · QQ：`154560969`
-
-本指南按当前功能维护；升级前查看目标版本的发布说明。This guide follows current features; check the target release notes before upgrading.
+Web instructions follow v1.8.0. Notes for the development build are marked separately.

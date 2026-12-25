@@ -1,54 +1,49 @@
-# Common Settings
+# Library and server settings
 
 [Home](Home) · [简体中文](zh-CN-Configuration)
 
-## Settings in the app
+Open **Account & Settings** at the bottom left of the web app. For text size or page turns, use the menu while reading.
 
-These are web navigation paths. Some options require administrator or system-management permissions.
+## Where to find a setting
 
-| What you want to do | Where to go |
-| --- | --- |
-| Add libraries, change scan rules, view imports | Settings → Library Sources & Imports |
-| Fill in titles, authors, and covers automatically | Settings → Smart Organization |
-| Set sending email and Kindle recipient addresses | Settings → Email & Kindle |
-| Connect a third-party reader | Settings → OPDS |
-| Create or restore a backup | Settings → Data & System |
-| Manage accounts and library access | Settings → User Management |
-| Check updates and the current version | Settings → About |
-| Investigate a problem | Settings → System health check / System Logs |
+| Task | v1.8.0 | Development build |
+| --- | --- | --- |
+| Connect a phone, change password or language | Personal Information | Personal Information |
+| Share selected libraries | User Management | Users and permissions |
+| Add folders or schedule scans | Library Sources & Imports | Library settings |
+| Find failed imports | Library Sources & Imports → Import Record | Tasks and history |
+| Adjust metadata sources | Smart Organization | Identification Settings |
+| Set up email or OPDS | Email & Kindle, OPDS | External services |
+| Check the running version | About | About |
 
-Adjust font size, themes, and page-turning options inside the reader. For Kindle and other readers, see the [User Guide](en-US-User-Guide).
+Ask an administrator about permissions if system settings are hidden. Separate accounts let family members keep their own reading positions.
 
-## Change the Docker port
+## Add a comics folder to Docker
 
-With the [Quick Start](en-US-Quick-Start) `compose.yaml`, change the left side of `"3000:3000"` to an unused port, such as `"3080:3000"`. Save, run `docker compose up -d`, and open `http://server-address:3080`.
-
-On fnOS, change the port in the application's settings.
-
-## Use existing book folders
-
-Change the library mounts in `compose.yaml` to your actual folders, for example:
+Suppose books live in `/srv/books` and comics in `/srv/comics`. Replace the `volumes` section under `web` in the [quick start](en-US-Quick-Start) file. Keep the original data mount.
 
 ```yaml
-volumes:
-  - ./data/storage:/app/storage
-  - /srv/books:/libraries/books
-  - /srv/comics:/libraries/comics
+    volumes:
+      - ./data/storage:/app/storage
+      - /srv/books:/libraries/books
+      - /srv/comics:/libraries/comics
 ```
 
-Save and run `docker compose up -d`. Add `/libraries/books` and `/libraries/comics` in the app, rather than the server paths on the left. Keep the original app-data mount; adding another library does not require replacing `data/storage`.
+Run `docker compose up -d`. Add **`/libraries/comics`** in the web app. The left side is the server path and the right side is the path Ermao Books sees. [On fnOS, grant folder access instead](en-US-Installation).
 
-## Folder permissions
+## Reading works but uploads fail
 
-The app needs read/write access to `data/storage` and read access to libraries. Uploading and deleting original files also require library write access. The Quick Start uses `1000:1000`. If your NAS folders belong to another user, create `.env` beside `compose.yaml` with the actual user and group IDs:
+The container user needs read/write access to `data/storage`. Grant read access to existing books and write access where uploads should go.
+
+The quick start defaults to `1000:1000`. For a NAS user with ID 1026 and group ID 100, put these lines in `.env` beside `compose.yaml`. Substitute your actual IDs.
 
 ```dotenv
-PUID=1000
-PGID=1000
+PUID=1026
+PGID=100
 ```
 
-Grant the matching access in the NAS folder permissions, then run `docker compose up -d`.
+Run `docker compose up -d` to apply changes. Check that the new user can still read and write existing data.
 
-## Use a domain or install the web app
+## Change the port
 
-In your NAS reverse-proxy settings, forward an HTTPS domain to the Ermao Books access port. Check that you can sign in and open books through it before using it on your phone or in OPDS. HTTPS is required for full web-app installation and caching; HTTP remains usable for ordinary local browsing.
+Change `"3000:3000"` to `"3080:3000"` and run `docker compose up -d`. Visit `http://your-server:3080`. If you use a reverse proxy, update its destination and test sign-in and reading from your phone.

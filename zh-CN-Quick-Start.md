@@ -1,19 +1,21 @@
-# 快速开始
+# Docker 快速开始
 
 [首页](Home) · [English](en-US-Quick-Start)
 
-已有二毛图书服务器？直接打开服务器地址登录，或按[手机使用说明](zh-CN-User-Guide#手机上使用)连接。需要在 NAS 上安装？fnOS 用户可先看[安装与更新](zh-CN-Installation)。
+如果家里已经有人搭好了二毛图书，拿到服务器地址和账号就能[开始阅读](zh-CN-User-Guide)。想从飞牛应用中心安装，请看 [fnOS 安装步骤](zh-CN-Installation)。
 
-## 1. 准备文件夹
+## 1. 给书和阅读记录各留一个位置
 
-在服务器上准备一个部署文件夹，其中放置：
+在装有 Docker 和 Compose 的服务器上，进入准备长期使用的部署目录，运行 `mkdir -p data/storage library`。
 
-- `library`：存放电子书、漫画、PDF 和有声书。
-- `data/storage`：保存账户、进度、设置等应用数据，请保留整个文件夹。
+- **`library`** 放原书。先放一本无 DRM 的 EPUB 或 TXT，稍后用它试读。
+- **`data/storage`** 保存账号、进度、封面和设置。更新容器时保留这个目录。
 
-## 2. 启动 Docker
+已有藏书可以直接用。把下面的 `./library` 换成原书目录的绝对路径，例如 `/srv/books`，右侧的 `/libraries/books` 保持不变。
 
-服务器需已安装 Docker Compose，支持 amd64 和 arm64。在部署文件夹中新建 `compose.yaml`，填入：
+## 2. 启动服务
+
+将下面的内容保存为部署目录下的 `compose.yaml`。默认用户 `1000:1000` 需要能读写数据目录、读取原书。NAS 上的用户编号不同时，先[设置目录权限](zh-CN-Configuration)。
 
 ```yaml
 services:
@@ -30,24 +32,17 @@ services:
     volumes:
       - ./data/storage:/app/storage
       - ./library:/libraries/books
-    stop_grace_period: 60s
 ```
 
-在该文件夹运行：
+在同一目录运行 `docker compose up -d`。首次启动需要下载镜像并准备运行文件，容器刚启动时网页可能还打不开。
 
-```bash
-docker compose up -d
-```
+## 3. 打开第一本书
 
-打开 `http://服务器地址:3000`，例如 `http://192.168.1.10:3000`。首次启动需要一些时间。
+假设服务器的局域网地址是 `192.168.1.10`，在电脑浏览器打开 `http://192.168.1.10:3000`。请换成自己服务器的地址。
 
-已有藏书可将 `./library` 换成实际书籍文件夹。启动失败或需要调整端口、目录权限，见[配置说明](zh-CN-Configuration)。
+1. 填写用户名、登录账号和密码，点「创建账户」。用户名用于显示，登录时用的是登录账号。
+2. 点「添加书库」，名称填「书房」，路径填 `/libraries/books`，组织方式选「单本」。
+3. 点「添加」，回到列表再点「确认」。首次导入可能需要一点时间。
+4. 回到首页，在「最近加入」点书的封面，选「开始阅读」。
 
-## 3. 添加书库并开始阅读
-
-1. 按首次设置向导创建管理员账户，没有默认账号或密码。
-2. 添加 `/libraries/books` 为书库，选择文件组织方式；先看[目录示例](zh-CN-Import-Guide#选择文件组织方式)。
-3. 将读物放入服务器的 `library` 文件夹，等待扫描；需要补齐内容时使用“继续导入”。
-4. 进入书库，打开一本书，再选择要读的文件或卷册。
-
-接下来：[导入与整理](zh-CN-Import-Guide) · [阅读与收听](zh-CN-User-Guide)
+准备导入整套漫画或有声书时，先看看[同一批文件在两种组织方式下的区别](zh-CN-Import-Guide)。

@@ -1,23 +1,18 @@
-# Supported Formats
+# Supported formats
 
 [Home](Home) · [简体中文](zh-CN-Supported-Formats)
 
-| Content | Common formats | Tips |
+If you have several editions, try one on the device you use most. Audiobooks are served in their original encoding, so playback depends on your device and browser.
+
+| Content | Common formats | Before importing |
 | --- | --- | --- |
-| Ebooks | EPUB, MOBI, AZW, AZW3, PRC, FB2, TXT | Open supported files directly; no EPUB conversion is needed |
-| Documents | PDF | Reading options vary by device |
-| Comics | CBZ, ZIP, CBR, RAR, or image folders | Use images such as JPEG, PNG, or WebP, named in page order |
-| Audiobooks | M4B, M4A, MP3, AAC, FLAC, WAV, OGG, OPUS, and others | Keep ordered tracks in the same folder |
+| Ebooks | EPUB, MOBI, AZW, AZW3, PRC, FB2, TXT | Give plain text files descriptive names. |
+| Fixed-layout documents | PDF | Check that a few pages are legible when zoomed on a phone. |
+| Comics | CBZ, ZIP, CBR, RAR, image folders | Number JPEG, PNG or WebP pages in order, such as `001.jpg` and `002.jpg`. |
+| Audiobooks | M4B, M4A, MP3, AAC, FLAC, WAV, OGG, OPUS and others | Number tracks in playback order and group them in a folder. |
 
-This lists common formats. Files must also meet the library's extension, size, and ignored-file rules.
+DRM-protected books, encrypted comic archives and multipart RAR files are unsupported. For a series, use a complete archive per volume and [group the volumes](en-US-Import-Guide).
 
-An openable file does not guarantee that all its metadata is recognized. For each format's title, author, cover, and metadata-file support, plus OPF examples, see [Naming and Metadata](en-US-Naming-and-Metadata).
-
-## When choosing files
-
-- DRM-protected ebooks and audio are unsupported, as are encrypted comic archives and multi-part RAR files.
-- Importing audio does not guarantee playback on every browser or phone. The server does not convert audio for you; try a compatible file or device if playback fails.
-- Number comic images `001.jpg`, `002.jpg`, and so on to keep pages in order.
-- Renaming an extension does not convert a file. Damaged or incomplete files, or files whose contents do not match their extension, may fail to open.
-
-For folder layouts, see [Importing and Organizing](en-US-Import-Guide). For opening problems, see [Troubleshooting](en-US-Troubleshooting).
+- **Missing file** — Check allowed extensions, minimum size and exclusion rules.
+- **Listed but unreadable** — Check that the download finished and try another file of the same type. Renaming the extension cannot convert a file.
+- **Missing author or cover** — Check [what each format supplies](en-US-Naming-and-Metadata).
