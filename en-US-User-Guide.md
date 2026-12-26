@@ -26,14 +26,18 @@ Select a **cover** among the recent additions on the home page. Choose a volume 
 
 Let the first device save progress online. Open the same volume under the same account on the second device and accept the newer position when prompted. Clearing the read flag preserves your place.
 
+## Listen to an ebook on the web
+
+In v1.8.1, open a supported ebook, go to the page you want to hear and select **Read aloud** in the reader menu. Adjust the voice and speed during playback. Listening continues as you visit other pages on the site.
+
 ## Try reading offline before a trip
 
 Download the volumes on the device you plan to take. Wait for completion in the download list, then disconnect briefly and open a volume. Later volumes still need their own downloads. The web app and Android app keep separate downloads. Browsers can clear cached data. Reconnect to sync progress.
 
 ## Send a book to Kindle
 
-1. An administrator sets up SMTP in **Email & Kindle → System SMTP**. In the development build, look under **External services**.
-2. Save your Kindle delivery address in **Email & Kindle → Kindle Settings**. The development build uses **Send to Kindle**.
+1. An administrator sets up SMTP in **Email & Kindle → System SMTP**. In v1.8.1, look under **External services**.
+2. Save your Kindle delivery address in **Email & Kindle → Kindle Settings**. v1.8.1 uses **Send to Kindle**.
 3. Add the sender to Amazon’s approved personal document email list.
 4. From the book details, send one EPUB or PDF at a time. Check the sending queue for the result.
 
@@ -41,4 +45,4 @@ The attachment limit is 50 MB. Your server or email provider may set a lower lim
 
 ## Browse with another reader
 
-Ask the administrator to enable **OPDS** and save a public address the reader can reach. In the development build, look under **External services**. Copy the generated OPDS URL into your reader’s catalog settings and sign in with your Ermao Books account and password. You can browse, search and download. Progress in third-party readers stays in those readers.
+Ask the administrator to enable **OPDS** and save a public address the reader can reach. In v1.8.1, look under **External services**. Copy the generated OPDS URL into your reader’s catalog settings and sign in with your Ermao Books account and password. You can browse, search and download. Progress in third-party readers stays in those readers.

@@ -23,8 +23,10 @@ Stop the service and keep a separate copy of the current data. Restore the compl
 
 Start the service, sign in, compare library counts and open the volume you noted earlier. Check your reading position. If a folder looks empty, verify mounts and permissions before scanning. For a rollback, restore the data saved before the upgrade.
 
+> **Before upgrading to v1.8.1**, restore any backup you need through the old web interface. Existing backup files are kept, but the web backup and restore controls are removed.
+
 ## What the v1.8.0 web backup includes
 
 Open **Account & Settings → Data & System → Backup and Restore** and choose **Backup**. It saves records such as metadata, tags, progress, configuration and cover indexes. **Original books and cover images are excluded.** The backup stays in the server’s data folder.
 
-Restoring overwrites related records and requires compatible backup and database schema versions. Save current data first, then select or upload a backup and confirm. The development build has removed this feature. Use a complete backup when moving disks or changing versions.
+Restoring overwrites related records and requires compatible backup and database schema versions. Save current data first, then select or upload a backup and confirm.

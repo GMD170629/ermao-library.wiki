@@ -20,6 +20,8 @@
 - [换盘、备份与恢复](zh-CN-Backup-and-Recovery) · [Move or restore a library](en-US-Backup-and-Recovery)
 - [连不上、缺书或忘记密码](zh-CN-Troubleshooting) · [Connection, import and sign-in problems](en-US-Troubleshooting)
 
-网页步骤以 [v1.8.0](https://github.com/GMD170629/ermao-library/releases/tag/v1.8.0) 为准。开发版有差异的地方单独标出。
+## v1.8.1
 
-Web instructions follow v1.8.0. Notes for the development build are marked separately.
+网页新增[图书管理与书库体检](zh-CN-Configuration)和[电子书朗读](zh-CN-User-Guide)。**如需通过网页恢复旧备份，请在升级前完成**。升级后请参考[完整目录备份步骤](zh-CN-Backup-and-Recovery)。
+
+Learn how to [manage and check your library](en-US-Configuration) or [listen to ebooks](en-US-User-Guide). **Restore any backup you need through the old web interface before upgrading.** After upgrading, follow the [full backup guide](en-US-Backup-and-Recovery).

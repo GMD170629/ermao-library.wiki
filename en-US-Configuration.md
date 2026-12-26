@@ -6,7 +6,7 @@ Open **Account & Settings** at the bottom left of the web app. For text size or 
 
 ## Where to find a setting
 
-| Task | v1.8.0 | Development build |
+| Task | v1.8.0 | v1.8.1 |
 | --- | --- | --- |
 | Connect a phone, change password or language | Personal Information | Personal Information |
 | Share selected libraries | User Management | Users and permissions |
@@ -15,6 +15,15 @@ Open **Account & Settings** at the bottom left of the web app. For text size or 
 | Adjust metadata sources | Smart Organization | Identification Settings |
 | Set up email or OPDS | Email & Kindle, OPDS | External services |
 | Check the running version | About | About |
+
+## Organize your collection in v1.8.1
+
+Open **Account & Settings → Books** and choose a page.
+
+- **Books and files** — Filter the table, check the selected books and edit them together. You can also restore books from Trash here.
+- **Metadata** — Organize authors, series and tags.
+- **Library health** — Check for duplicates, file problems, missing information and gaps in a series. Compare editions and paths before acting on matching titles.
+- **Analytics** — Review collection trends, storage use and your reading activity.
 
 Ask an administrator about permissions if system settings are hidden. Separate accounts let family members keep their own reading positions.
 

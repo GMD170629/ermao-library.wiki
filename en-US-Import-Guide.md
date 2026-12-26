@@ -24,7 +24,7 @@ Study/
 Choose **Add library** during setup. From the home page, open **Account & Settings** at the bottom left.
 
 - **v1.8.0** — Library Sources & Imports → Library → Add library.
-- **Development build** — Library settings → Library sources → Add library.
+- **v1.8.1** — Library settings → Library sources → Add library.
 
 Enter a name such as Study, select a folder the server can read and pick the layout above. In the wizard, select **Add**, then **Confirm** on the library list.
 
@@ -34,7 +34,7 @@ If the files are already in the folder, wait for the scan. For files on your com
 
 **Seeing zero books at first?** Scanning and importing are separate jobs. Look up the filename, wait for its import to finish and check the recent additions on the home page. Before scanning manually, check that the disk is online and the folder opens. A scan can remove entries confirmed missing.
 
-| Task | v1.8.0 | Development build |
+| Task | v1.8.0 | v1.8.1 |
 | --- | --- | --- |
 | Check progress or failures | Library Sources & Imports → Import Record | Tasks and history |
 | Scan a folder | Library Sources & Imports → Library → Scan | Library settings → Library sources → Scanning and indexing → Scan now |

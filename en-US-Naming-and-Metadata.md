@@ -172,7 +172,7 @@ Consecutive, equally padded page and track numbers are convenient in file manage
 
 ### Find a cover or description online
 
-1. Configure sources under **Account & Settings → Smart Organization**. In the development build, open **Identification Settings**.
+1. Configure sources under **Account & Settings → Smart Organization**. In v1.8.1, open **Identification Settings**.
 2. Choose **Recognize** on a book or volume and search by title. Compare author, edition and cover.
 3. Select only the fields you want. To replace the cover, leave your existing title and description unchecked. Fields marked as belonging to the whole book, such as author, series and tags, affect the entire work.
 

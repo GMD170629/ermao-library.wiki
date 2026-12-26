@@ -32,7 +32,7 @@ Check for a port conflict, low disk space or missing write access to `data/stora
 | Book listed but unreadable | Check access to the original, then try another [file of the same type](en-US-Supported-Formats). |
 | Wrong author or cover | Check [metadata sources](en-US-Naming-and-Metadata) and whether you edited the work or a volume. |
 
-In the development build, **Library health** also lists missing files, damaged files, missing information and gaps in a series. Compare originals before acting on duplicate titles. They may be different editions.
+In v1.8.1, **Library health** also lists missing files, damaged files, missing information and gaps in a series. Compare originals before acting on duplicate titles. They may be different editions.
 
 ## My position is different on another device
 

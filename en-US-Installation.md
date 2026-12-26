@@ -23,6 +23,8 @@ A fresh install clears application data without making a backup. Moving from 0.x
 
 ## Update a running server
 
+**Before upgrading to v1.8.1**, [restore any old backup](en-US-Backup-and-Recovery) you need through the web interface. The new fnOS package listens on IPv4 only for direct connections. If you use IPv6 directly, check access over IPv4 or through the fnOS gateway first.
+
 Back up first and read the target release notes. Pause uploads, reading and playback during the restart.
 
 - **Web updates** — Open **Settings → About** and check for updates. If a download is offered, wait for it to finish, select **Update now** and confirm. Keep the server powered on.
